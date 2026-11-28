@@ -1,0 +1,85 @@
+# Rush-0.3B
+
+Rush-0.3B is a 0.32B native full-duplex speech language model for consumer GPUs and on-device use. The architecture is residual DualFFN: a frozen text LLM plus a trainable audio path, so pure-text tokens satisfy `pure_text_max_abs_diff == 0.0`.
+
+This repository is the public landing page for v0.1.0. Weights and a Hugging Face Space will be added here as they are packed. The page is English-first.
+
+## VoiceBench MMSU Pareto
+
+The figure below is the public comparison: **VoiceBench MMSU only** (full set). It does not include OpenBookQA, AdvBench, three-metric averages, or a 0.8B sibling.
+
+![VoiceBench MMSU versus model size for Rush-0.3B and open peers](assets/pareto_mmsu.svg)
+
+Rush-0.3B sits on the undominated open frontier at the small-model end: 44.83 MMSU at 0.32B, above official DuplexJev-4B (41.3) and several 5.6B–9B speech models, and below MiniCPM-o, Kimi-Audio, Qwen3-Omni, and official DuplexJev-32B (70.8). The error bar is the 95% Wilson interval.
+
+## Results
+
+### VoiceBench MMSU (speech in, full set)
+
+| Model | Params (B) | MMSU | Notes |
+|---|---:|---:|---|
+| **Rush-0.3B** | **0.32** | **44.83** | n=3,074; 95% Wilson CI 43.08–46.59 (display 43.1–46.6) |
+| DuplexJev-4B-Para | 4 | 41.3 | Official, [adventists-ai/duplexjev](https://github.com/adventists-ai/duplexjev) |
+| Phi-4-multimodal | 5.6 | 42.19 | Public VoiceBench figure |
+| GLM-4-Voice | 9 | 39.75 | Public VoiceBench figure |
+| Qwen2-Audio | 8.2 | 35.72 | Public VoiceBench figure |
+| Freeze-Omni | 7 | 28.14 | Public VoiceBench figure |
+| Moshi | 7 | 24.04 | Public VoiceBench figure |
+| MiniCPM-o 2.6 | 8 | 54.78 | Public VoiceBench figure |
+| Kimi-Audio | 7 | 62.17 | Public VoiceBench figure |
+| Qwen3-Omni-30B-A3B | 30 | 68.10 | Public VoiceBench figure |
+| DuplexJev-32B-Para | 32 | 70.8 | Official, [adventists-ai/duplexjev](https://github.com/adventists-ai/duplexjev) |
+
+Peer point estimates come from the project comparison table (not re-fetched from the official leaderboard in this snapshot), except DuplexJev MMSU, which was checked against the official README.
+
+### RTX 4090, BF16 (2.0 s audio)
+
+| Metric | Rush-0.3B |
+|---|---|
+| Audio TTFT p50 | 28.47 ms |
+| Decode throughput | 79.65 tok/s |
+| Peak VRAM | 1.12 GB |
+| FastReflex | 0.151 ms |
+| Residual TTS self-echo FPR | 0.00% (0/32) |
+
+### Apple Silicon MLX (user-stated Apple M6, 16 GB / copizza5)
+
+From `mlx_m6_tps_bench.json` (`compiled=true`). The JSON has no chip field; the chip label is the authors' statement. 213.0 MB is core weights, not peak memory.
+
+| Precision | Weights | Decode | Audio prefill p50 | FastReflex | Peak memory |
+|---|---:|---:|---:|---:|---:|
+| FP16 | 751.4 MB | 188.3 tok/s | 3.50 ms | 0.147 ms | 1128.2 MB |
+| W8, group size 64 | 400.3 MB | 284.5 tok/s | 2.76 ms | 0.118 ms | 1152.1 MB |
+| W4, group size 64 | 213.0 MB | 388.9 tok/s | 2.48 ms | 0.116 ms | 1152.1 MB |
+
+A comparison of MLX W4 388.9 tok/s with the 4090 BF16 79.65 tok/s figure is 4-bit versus BF16 on different devices, not a same-setting speedup.
+
+### Speech-to-decision (Rush-Jev-0.3B)
+
+Ten-decision P50 latency is 110.4 ms on a consumer RTX 4090, with 96.00% ten-way accuracy / F1 0.9506 / ECE 0.0179, from project verifier measurements that should be independently reproduced. This is in the same latency range as official DuplexJev datacenter-GPU figures, at much lower VRAM (1.17 GB). It is not a claim of beating an H200. Official DuplexJev also reports a packed “10 decisions in 92 ms” line on an H200 that is not labeled as the 4B number in their README.
+
+## Base model
+
+Rush-0.3B is built on [MNN-Pocket-0.3B](https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B) from the MNN Team at the Taobao and Tmall Group of Alibaba (Apache 2.0). Please cite their technical report, [arXiv:2611.12311](https://arxiv.org/abs/2611.12311):
+
+```bibtex
+@misc{mnnteam2026mnnpocket03btechnicalreport,
+  title={MNN-Pocket-0.3B Technical Report},
+  author={MNN Team},
+  year={2026},
+  eprint={2611.12311},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2611.12311}
+}
+```
+
+## License
+
+Apache License 2.0. The text backbone MNN-Pocket-0.3B is also Apache 2.0.
+
+---
+
+## 中文摘要
+
+Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。
