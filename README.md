@@ -2,7 +2,14 @@
 
 Rush-0.3B is a 0.32B native full-duplex speech language model for consumer GPUs and on-device use. The architecture is residual DualFFN: a frozen text LLM plus a trainable audio path, so pure-text tokens satisfy `pure_text_max_abs_diff == 0.0`.
 
-This repository is the public landing page for v0.1.0. **Trained weights are not uploaded yet.** The Hugging Face model card is [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B); the interactive landing is [swmt/rush](https://huggingface.co/spaces/swmt/rush). The page is English-first.
+This repository is the public landing page for v0.1.0. Trained weights for Rush-0.3B are on [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B/tree/main). The model card is [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B); the interactive landing is [swmt/rush](https://huggingface.co/spaces/swmt/rush). The family collection is [Rush](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5). The page is English-first.
+
+| Model | Role | Hugging Face |
+|---|---|---|
+| **Rush-0.3B** | Full-duplex speech (v0.1.0 lead) | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
+| Rush-0.8B | Full-duplex speech | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
+| Rush-Jev-0.3B | Speech-to-decision | [swmt/Rush-Jev-0.3B](https://huggingface.co/swmt/Rush-Jev-0.3B) |
+| Rush-Jev-0.8B | Speech-to-decision | [swmt/Rush-Jev-0.8B](https://huggingface.co/swmt/Rush-Jev-0.8B) |
 
 ## VoiceBench MMSU Pareto
 
