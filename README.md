@@ -6,11 +6,27 @@ This repository is the public landing page for v0.1.0. **Trained weights are not
 
 ## VoiceBench MMSU Pareto
 
-The figure below is the public comparison: **VoiceBench MMSU only** (full set). It does not include OpenBookQA, AdvBench, three-metric averages, or a 0.8B sibling.
+The figure below is the public VoiceBench MMSU comparison (full set). It does not include OpenBookQA, AdvBench, three-metric averages, or a 0.8B sibling. A latency plot is in the next section. The interactive tabbed version is at [swmt/rush](https://huggingface.co/spaces/swmt/rush).
 
 ![VoiceBench MMSU versus model size for Rush-0.3B and open peers](assets/pareto_mmsu.svg)
 
 Rush-0.3B sits on the undominated open frontier at the small-model end: 44.83 MMSU at 0.32B, above official DuplexJev-4B (41.3) and several 5.6B–9B speech models, and below MiniCPM-o, Kimi-Audio, Qwen3-Omni, and official DuplexJev-32B (70.8). The error bar is the 95% Wilson interval.
+
+## Latency
+
+The figure below compares latency against model size. **Rush-0.3B is Audio TTFT p50 (28.47 ms on RTX 4090 BF16, 2.0 s audio).** Peer full-duplex points are from the project comparison chart and were not re-measured for this page: Moshi 1,160 ms and Freeze-Omni 1,420 ms are FDB stop latency, not TTFT; PersonaPlex 205 ms and Sophon-Realtime 280 ms are reported latency on that chart. These are not the same protocol. The plot does not include a 0.8B sibling. An interactive tabbed version (MMSU and latency) is at [swmt/rush](https://huggingface.co/spaces/swmt/rush).
+
+<p align="center">
+  <img src="assets/pareto_latency.png" alt="Latency versus model size for Rush-0.3B and full-duplex peers, with metric type labeled on each point" width="900"/>
+</p>
+
+| Model | Params (B) | Latency | Metric |
+|---|---:|---:|---|
+| **Rush-0.3B** | **0.32** | **28.47 ms** | Audio TTFT p50, RTX 4090 BF16, 2.0 s audio |
+| NVIDIA PersonaPlex | 7 | 205 ms | Reported latency, project comparison chart |
+| Sophon-Realtime | 32 | 280 ms | Reported latency, project comparison chart |
+| Moshi | 7 | 1,160 ms | FDB stop latency, project comparison chart |
+| Freeze-Omni | 7 | 1,420 ms | FDB stop latency, project comparison chart |
 
 ## Architecture
 
@@ -118,4 +134,4 @@ Apache License 2.0. The text backbone MNN-Pocket-0.3B is also Apache 2.0.
 
 ## 中文摘要
 
-Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。 结构上，它在冻结的 MNN-Pocket-0.3B（28 层 GQA）上接入 residual DualFFN：音频 token 走 `text_mlp + audio_mlp`，纯文本只走冻结的 `text_mlp`，因此 `pure_text_max_abs_diff == 0.0`。前端是冻结的 185M Qwen3-ASR 编码器，12.5 Hz 再 stack 到 6.25 Hz（每 160 ms 一拍）。双工语音头包含双通道 `[mic; tts]` 投影，以及约 0.8M 的 FastReflexHead——不经过 28 层 LLM，每拍输出 end-of-utterance、插话、紧急停止、回声/静音四个反射通道（4090 上 p50 为 0.151 ms）。
+Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。 结构上，它在冻结的 MNN-Pocket-0.3B（28 层 GQA）上接入 residual DualFFN：音频 token 走 `text_mlp + audio_mlp`，纯文本只走冻结的 `text_mlp`，因此 `pure_text_max_abs_diff == 0.0`。前端是冻结的 185M Qwen3-ASR 编码器，12.5 Hz 再 stack 到 6.25 Hz（每 160 ms 一拍）。双工语音头包含双通道 `[mic; tts]` 投影，以及约 0.8M 的 FastReflexHead——不经过 28 层 LLM，每拍输出 end-of-utterance、插话、紧急停止、回声/静音四个反射通道（4090 上 p50 为 0.151 ms）。帕里托可视化现含 MMSU 与延迟两张图。延迟图中 Rush-0.3B 为 RTX 4090 上的 Audio TTFT p50（28.47 ms）；同行全双工点来自项目对照图（Moshi 1,160 ms 与 Freeze-Omni 1,420 ms 为 FDB 停说延迟，与 TTFT 不是同一口径；PersonaPlex 205 ms 与 Sophon-Realtime 280 ms 为该图上的报告延迟），本页未重测。
