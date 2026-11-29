@@ -2,7 +2,7 @@
 
 Rush-0.3B is a 0.32B native full-duplex speech language model for consumer GPUs and on-device use. The architecture is residual DualFFN: a frozen text LLM plus a trainable audio path, so pure-text tokens satisfy `pure_text_max_abs_diff == 0.0`.
 
-This repository is the public landing page for v0.1.0. Weights and a Hugging Face Space will be added here as they are packed. The page is English-first.
+This repository is the public landing page for v0.1.0. **Trained weights are not uploaded yet.** The Hugging Face model card is [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B); the interactive landing is [swmt/rush](https://huggingface.co/spaces/swmt/rush). The page is English-first.
 
 ## VoiceBench MMSU Pareto
 
@@ -11,6 +11,42 @@ The figure below is the public comparison: **VoiceBench MMSU only** (full set). 
 ![VoiceBench MMSU versus model size for Rush-0.3B and open peers](assets/pareto_mmsu.svg)
 
 Rush-0.3B sits on the undominated open frontier at the small-model end: 44.83 MMSU at 0.32B, above official DuplexJev-4B (41.3) and several 5.6B–9B speech models, and below MiniCPM-o, Kimi-Audio, Qwen3-Omni, and official DuplexJev-32B (70.8). The error bar is the 95% Wilson interval.
+
+## Architecture
+
+Rush-0.3B attaches a residual DualFFN speech plugin to a frozen [MNN-Pocket-0.3B](https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B) text LLM (28-layer GQA, hidden size 896). The published 0.3B config uses a frozen 185M Qwen3-ASR encoder as the front-end. Parameter count is about 0.51B in total: 0.32B frozen text model + 185M frozen encoder + about 85M trainable DualFFN experts and heads.
+
+<p align="center">
+  <img src="assets/architecture.png" alt="Rush-0.3B residual DualFFN routing, 6.25 Hz duplex speech head, and FastReflexHead" width="900"/>
+</p>
+
+### Residual DualFFN routing
+
+Every one of the 28 frozen MLP blocks is wrapped with a parallel trainable SwiGLU `audio_mlp` (`audio_ffn_dim=1024`). The audio `down_proj` is zero-initialized, so step 0 starts on the pretrained text manifold.
+
+- Text and control tokens (`audio_mask` is false, or no mask): run only the frozen `text_mlp`. That is why `pure_text_max_abs_diff == 0.0`.
+- Audio tokens (`audio_mask` is true): residual path `text_mlp(x) + audio_mlp(x)`. They inherit the frozen text FFN and add a dedicated audio expert.
+
+Attention, LayerNorms, and base vocabulary rows 0–65,535 stay frozen. Because the MNN-Pocket tokenizer already fills the 65,536-row table, the embed and LM head are expanded to the next 16-aligned size, 65,552, and only the new duplex control-token rows receive gradients.
+
+### Duplex speech head (6.25 Hz)
+
+The stream is strictly causal at 160 ms ticks (2,560 samples at 16 kHz, one audio token per tick). Mic audio and a TTS playback reference are encoded in parallel:
+
+16 kHz PCM → frozen 185M Qwen3-ASR encoder at 12.5 Hz (d=896) → causal `stack=2` → 6.25 Hz features (d=1,792) → dual-channel projector `[h_mic; h_tts] → d=896` audio tokens.
+
+Each tick is one `<|aud|>` token plus one control token (12.5 tokens/s). Silence and ambient noise stay in the stream as active audio tokens. Control tokens include `<|aud|>`, `<|listen|>`, `<|backchannel|>`, `<|barge_in|>`, `<|estop|>`, `<|tool_call|>`, `<|speak|>`, `<|eot|>`, and speaker-conditioning tokens (`<|spk_ref|>`, `<|spk_lock|>`, `<|spk_release|>`, `<|spk_switch|>`).
+
+### FastReflexHead
+
+FastReflexHead is a ~0.8M-parameter classifier mounted directly on the concatenated encoder features `[h_mic; h_tts]`. It does not run the 28-layer LLM. The head is LayerNorm → Linear → SiLU → Linear → SiLU → Linear, producing four logits every 160 ms tick:
+
+1. end-of-utterance (`<|speak|>` / `<|tool_call|>`)
+2. barge-in (`<|barge_in|>` / `<|spk_switch|>`)
+3. emergency stop (`<|estop|>`)
+4. echo or silence (TTS self-echo, silence, or a non-target speaker → ignore)
+
+Measured FastReflex p50 on an RTX 4090 is 0.151 ms. Semantic turn-taking is decided later, at the 6.25 Hz control tokens through the residual DualFFN path. Serve uses this as a two-stage gate: acoustic reflex first, then the LLM if needed.
 
 ## Results
 
@@ -82,4 +118,4 @@ Apache License 2.0. The text backbone MNN-Pocket-0.3B is also Apache 2.0.
 
 ## 中文摘要
 
-Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。
+Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。 结构上，它在冻结的 MNN-Pocket-0.3B（28 层 GQA）上接入 residual DualFFN：音频 token 走 `text_mlp + audio_mlp`，纯文本只走冻结的 `text_mlp`，因此 `pure_text_max_abs_diff == 0.0`。前端是冻结的 185M Qwen3-ASR 编码器，12.5 Hz 再 stack 到 6.25 Hz（每 160 ms 一拍）。双工语音头包含双通道 `[mic; tts]` 投影，以及约 0.8M 的 FastReflexHead——不经过 28 层 LLM，每拍输出 end-of-utterance、插话、紧急停止、回声/静音四个反射通道（4090 上 p50 为 0.151 ms）。
