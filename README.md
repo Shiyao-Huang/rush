@@ -117,6 +117,21 @@ A comparison of MLX W4 388.9 tok/s with the 4090 BF16 79.65 tok/s figure is 4-bi
 
 Ten-decision P50 latency is 110.4 ms on a consumer RTX 4090, with 96.00% ten-way accuracy / F1 0.9506 / ECE 0.0179, from project verifier measurements that should be independently reproduced. This is in the same latency range as official DuplexJev datacenter-GPU figures, at much lower VRAM (1.17 GB). It is not a claim of beating an H200. Official DuplexJev also reports a packed “10 decisions in 92 ms” line on an H200 that is not labeled as the 4B number in their README.
 
+## Real-World Anti-Noise Benchmark & Zero-Drift Methods (`duplex-noise-bench`)
+
+For real-room deployment (office typing/AC, cafe babble, living-room TV, street commute, acoustic self-echo, far-field bystanders, equal-loudness cocktail-party speech, and same-volume side-conversations), we release a companion commercial-safe (zero `CC-BY-NC`) dataset pipeline, frozen 5-environment World-Noise Verification Gate, and four strictly decoupled zero-drift defense modules (`PreEncoderTSE`, `FastReflexHead`, `SemanticAddresseeHead`, `Surgical Diff-LoRA`):
+
+- **GitHub**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
+- **Hugging Face Dataset**: [swmt/duplex-noise-bench](https://huggingface.co/datasets/swmt/duplex-noise-bench)
+- **Hugging Face Model**: [swmt/duplex-noise-bench-heads](https://huggingface.co/swmt/duplex-noise-bench-heads)
+
+Audited Before vs. After decoupled `FastReflexHead` (`991,748` params) real-noise calibration on the frozen World-Noise Verification Gate (strictly disjoint OpenSLR SLR17 MUSAN `CC-BY-4.0` clips, `sha256_overlap == 0`, `frozen_generation_weights_max_abs_diff == 0.0`, `pure_text_max_abs_diff == 0.0`):
+
+| Model | Cal Time | Clean / `+8` / `+3` / `0 dB` EOU Recall | Noise-Only FPR (`n=64`) | Gate P50 | Pure-Text Drift |
+|---|---:|---|---:|---:|---:|
+| **`Edge-v2.3-0.3B-6L-Prod` (Before -> PostCal)** | `5.40 s` | `0%` -> **`96.88% / 100.00% / 99.22% / 98.44%`** | `18.75%` -> **`0.00%`** (`0/64`) | `3.27 ms` | **`0.0`** |
+| **`0.8B-LS-MOPD-V5-2` (Before -> PostCal)** | `13.21 s` | `46.9/17.2/14.1/18.0%` -> **`96.88% / 99.22% / 99.22% / 98.44%`** | `45.31%` -> **`6.25%`** (`-39.06 pp`) | `8.77 ms` | **`0.0`** |
+
 ## Base model
 
 Rush-0.3B is built on [MNN-Pocket-0.3B](https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B) from the MNN Team at the Taobao and Tmall Group of Alibaba (Apache 2.0). Please cite their technical report, [arXiv:2611.12311](https://arxiv.org/abs/2611.12311):
