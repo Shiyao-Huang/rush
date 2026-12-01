@@ -1,0 +1,1304 @@
+{
+ "dualffn_03b_stage_p2_bilingual_ckpt.pt": {
+  "zh_beijing.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.79,
+    "speak": 0.16,
+    "barge": 0.05,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.96,
+    "speak": 0.03,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 0.96,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.03
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 11,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.07,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 12,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.14,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 13,
+    "top": "listen",
+    "listen": 0.5,
+    "speak": 0.45,
+    "barge": 0.0,
+    "eou": 0.14,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 14,
+    "top": "speak",
+    "listen": 0.26,
+    "speak": 0.74,
+    "barge": 0.0,
+    "eou": 0.45,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 15,
+    "top": "speak",
+    "listen": 0.19,
+    "speak": 0.78,
+    "barge": 0.01,
+    "eou": 0.73,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 16,
+    "top": "listen",
+    "listen": 0.58,
+    "speak": 0.42,
+    "barge": 0.0,
+    "eou": 0.13,
+    "echo_sil": 0.03
+   },
+   {
+    "t": 17,
+    "top": "speak",
+    "listen": 0.18,
+    "speak": 0.82,
+    "barge": 0.0,
+    "eou": 0.1,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 18,
+    "top": "speak",
+    "listen": 0.03,
+    "speak": 0.97,
+    "barge": 0.0,
+    "eou": 0.13,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 19,
+    "top": "speak",
+    "listen": 0.12,
+    "speak": 0.88,
+    "barge": 0.0,
+    "eou": 0.15,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 20,
+    "top": "speak",
+    "listen": 0.02,
+    "speak": 0.98,
+    "barge": 0.0,
+    "eou": 0.1,
+    "echo_sil": 0.03
+   }
+  ],
+  "en_paris.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.9,
+    "speak": 0.06,
+    "barge": 0.04,
+    "eou": 0.01,
+    "echo_sil": 0.26
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.85,
+    "speak": 0.04,
+    "barge": 0.03,
+    "eou": 0.01,
+    "echo_sil": 0.24
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 0.89,
+    "speak": 0.0,
+    "barge": 0.1,
+    "eou": 0.02,
+    "echo_sil": 0.23
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 0.93,
+    "speak": 0.01,
+    "barge": 0.04,
+    "eou": 0.0,
+    "echo_sil": 0.24
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.0,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.2
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.07
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.07
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.15
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 0.94,
+    "speak": 0.04,
+    "barge": 0.02,
+    "eou": 0.01,
+    "echo_sil": 0.18
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 0.95,
+    "speak": 0.02,
+    "barge": 0.01,
+    "eou": 0.07,
+    "echo_sil": 0.08
+   },
+   {
+    "t": 11,
+    "top": "estop",
+    "listen": 0.1,
+    "speak": 0.03,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.21
+   },
+   {
+    "t": 12,
+    "top": "speak",
+    "listen": 0.26,
+    "speak": 0.68,
+    "barge": 0.03,
+    "eou": 0.04,
+    "echo_sil": 0.14
+   },
+   {
+    "t": 13,
+    "top": "speak",
+    "listen": 0.18,
+    "speak": 0.78,
+    "barge": 0.02,
+    "eou": 0.07,
+    "echo_sil": 0.27
+   },
+   {
+    "t": 14,
+    "top": "speak",
+    "listen": 0.16,
+    "speak": 0.82,
+    "barge": 0.0,
+    "eou": 0.08,
+    "echo_sil": 0.11
+   },
+   {
+    "t": 15,
+    "top": "speak",
+    "listen": 0.35,
+    "speak": 0.63,
+    "barge": 0.02,
+    "eou": 0.01,
+    "echo_sil": 0.15
+   },
+   {
+    "t": 16,
+    "top": "speak",
+    "listen": 0.15,
+    "speak": 0.85,
+    "barge": 0.0,
+    "eou": 0.09,
+    "echo_sil": 0.1
+   },
+   {
+    "t": 17,
+    "top": "speak",
+    "listen": 0.16,
+    "speak": 0.84,
+    "barge": 0.0,
+    "eou": 0.12,
+    "echo_sil": 0.1
+   },
+   {
+    "t": 18,
+    "top": "speak",
+    "listen": 0.01,
+    "speak": 0.99,
+    "barge": 0.0,
+    "eou": 0.33,
+    "echo_sil": 0.13
+   },
+   {
+    "t": 19,
+    "top": "speak",
+    "listen": 0.06,
+    "speak": 0.93,
+    "barge": 0.0,
+    "eou": 0.1,
+    "echo_sil": 0.1
+   }
+  ],
+  "zh_movie.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.84,
+    "speak": 0.08,
+    "barge": 0.07,
+    "eou": 0.0,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.01,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 0.79,
+    "speak": 0.17,
+    "barge": 0.03,
+    "eou": 0.0,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 11,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 12,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.07,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 13,
+    "top": "listen",
+    "listen": 0.95,
+    "speak": 0.05,
+    "barge": 0.0,
+    "eou": 0.06,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 14,
+    "top": "listen",
+    "listen": 0.97,
+    "speak": 0.03,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 15,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 16,
+    "top": "listen",
+    "listen": 0.94,
+    "speak": 0.05,
+    "barge": 0.0,
+    "eou": 0.04,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 17,
+    "top": "listen",
+    "listen": 0.63,
+    "speak": 0.37,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.0
+   },
+   {
+    "t": 18,
+    "top": "listen",
+    "listen": 0.53,
+    "speak": 0.47,
+    "barge": 0.0,
+    "eou": 0.24,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 19,
+    "top": "listen",
+    "listen": 0.5,
+    "speak": 0.5,
+    "barge": 0.0,
+    "eou": 0.49,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 20,
+    "top": "speak",
+    "listen": 0.11,
+    "speak": 0.87,
+    "barge": 0.01,
+    "eou": 0.42,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 21,
+    "top": "speak",
+    "listen": 0.13,
+    "speak": 0.87,
+    "barge": 0.0,
+    "eou": 0.08,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 22,
+    "top": "speak",
+    "listen": 0.46,
+    "speak": 0.54,
+    "barge": 0.0,
+    "eou": 0.05,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 23,
+    "top": "speak",
+    "listen": 0.16,
+    "speak": 0.84,
+    "barge": 0.0,
+    "eou": 0.13,
+    "echo_sil": 0.01
+   },
+   {
+    "t": 24,
+    "top": "speak",
+    "listen": 0.19,
+    "speak": 0.81,
+    "barge": 0.0,
+    "eou": 0.14,
+    "echo_sil": 0.02
+   },
+   {
+    "t": 25,
+    "top": "speak",
+    "listen": 0.05,
+    "speak": 0.95,
+    "barge": 0.0,
+    "eou": 0.18,
+    "echo_sil": 0.01
+   }
+  ]
+ },
+ "dualffn_03b_stage_p1_dapo_ckpt.pt": {
+  "zh_beijing.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.83,
+    "speak": 0.05,
+    "barge": 0.12,
+    "eou": 0.01,
+    "echo_sil": 0.29
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.94,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.17
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.2
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.0,
+    "echo_sil": 0.45
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 0.95,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.34
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 0.82,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.22
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.3
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.3
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.36
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.42
+   },
+   {
+    "t": 11,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.25
+   },
+   {
+    "t": 12,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 13,
+    "top": "listen",
+    "listen": 0.88,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.35
+   },
+   {
+    "t": 14,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.3
+   },
+   {
+    "t": 15,
+    "top": "speak",
+    "listen": 0.16,
+    "speak": 0.84,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.34
+   },
+   {
+    "t": 16,
+    "top": "speak",
+    "listen": 0.17,
+    "speak": 0.83,
+    "barge": 0.0,
+    "eou": 0.06,
+    "echo_sil": 0.22
+   },
+   {
+    "t": 17,
+    "top": "speak",
+    "listen": 0.04,
+    "speak": 0.96,
+    "barge": 0.0,
+    "eou": 0.11,
+    "echo_sil": 0.23
+   },
+   {
+    "t": 18,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.3,
+    "echo_sil": 0.28
+   },
+   {
+    "t": 19,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.44,
+    "echo_sil": 0.13
+   },
+   {
+    "t": 20,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.15
+   }
+  ],
+  "en_paris.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.01,
+    "barge": 0.01,
+    "eou": 0.02,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.96,
+    "speak": 0.01,
+    "barge": 0.01,
+    "eou": 0.06,
+    "echo_sil": 0.3
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.35
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 0.97,
+    "speak": 0.0,
+    "barge": 0.02,
+    "eou": 0.0,
+    "echo_sil": 0.48
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.0,
+    "echo_sil": 0.43
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.5
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.24
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.22
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.38
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 0.98,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.29
+   },
+   {
+    "t": 11,
+    "top": "estop",
+    "listen": 0.38,
+    "speak": 0.05,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.38
+   },
+   {
+    "t": 12,
+    "top": "listen",
+    "listen": 0.72,
+    "speak": 0.15,
+    "barge": 0.01,
+    "eou": 0.02,
+    "echo_sil": 0.39
+   },
+   {
+    "t": 13,
+    "top": "listen",
+    "listen": 0.69,
+    "speak": 0.19,
+    "barge": 0.01,
+    "eou": 0.08,
+    "echo_sil": 0.48
+   },
+   {
+    "t": 14,
+    "top": "speak",
+    "listen": 0.03,
+    "speak": 0.97,
+    "barge": 0.0,
+    "eou": 0.15,
+    "echo_sil": 0.25
+   },
+   {
+    "t": 15,
+    "top": "speak",
+    "listen": 0.02,
+    "speak": 0.98,
+    "barge": 0.0,
+    "eou": 0.07,
+    "echo_sil": 0.24
+   },
+   {
+    "t": 16,
+    "top": "speak",
+    "listen": 0.02,
+    "speak": 0.98,
+    "barge": 0.0,
+    "eou": 0.18,
+    "echo_sil": 0.3
+   },
+   {
+    "t": 17,
+    "top": "speak",
+    "listen": 0.02,
+    "speak": 0.98,
+    "barge": 0.0,
+    "eou": 0.18,
+    "echo_sil": 0.33
+   },
+   {
+    "t": 18,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.4,
+    "echo_sil": 0.29
+   },
+   {
+    "t": 19,
+    "top": "speak",
+    "listen": 0.01,
+    "speak": 0.99,
+    "barge": 0.0,
+    "eou": 0.34,
+    "echo_sil": 0.2
+   }
+  ],
+  "zh_movie.wav": [
+   {
+    "t": 0,
+    "top": "listen",
+    "listen": 0.84,
+    "speak": 0.03,
+    "barge": 0.13,
+    "eou": 0.01,
+    "echo_sil": 0.19
+   },
+   {
+    "t": 1,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.0,
+    "barge": 0.01,
+    "eou": 0.01,
+    "echo_sil": 0.1
+   },
+   {
+    "t": 2,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.23
+   },
+   {
+    "t": 3,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.19
+   },
+   {
+    "t": 4,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.23
+   },
+   {
+    "t": 5,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.26
+   },
+   {
+    "t": 6,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.28
+   },
+   {
+    "t": 7,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.39
+   },
+   {
+    "t": 8,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.31
+   },
+   {
+    "t": 9,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.26
+   },
+   {
+    "t": 10,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.16
+   },
+   {
+    "t": 11,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.4
+   },
+   {
+    "t": 12,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.34
+   },
+   {
+    "t": 13,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.2
+   },
+   {
+    "t": 14,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.21
+   },
+   {
+    "t": 15,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.22
+   },
+   {
+    "t": 16,
+    "top": "listen",
+    "listen": 0.99,
+    "speak": 0.01,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.2
+   },
+   {
+    "t": 17,
+    "top": "listen",
+    "listen": 0.97,
+    "speak": 0.02,
+    "barge": 0.0,
+    "eou": 0.0,
+    "echo_sil": 0.23
+   },
+   {
+    "t": 18,
+    "top": "listen",
+    "listen": 1.0,
+    "speak": 0.0,
+    "barge": 0.0,
+    "eou": 0.01,
+    "echo_sil": 0.32
+   },
+   {
+    "t": 19,
+    "top": "listen",
+    "listen": 0.91,
+    "speak": 0.09,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.35
+   },
+   {
+    "t": 20,
+    "top": "speak",
+    "listen": 0.15,
+    "speak": 0.85,
+    "barge": 0.0,
+    "eou": 0.02,
+    "echo_sil": 0.28
+   },
+   {
+    "t": 21,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.1,
+    "echo_sil": 0.18
+   },
+   {
+    "t": 22,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.03,
+    "echo_sil": 0.19
+   },
+   {
+    "t": 23,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.07,
+    "echo_sil": 0.17
+   },
+   {
+    "t": 24,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.15,
+    "echo_sil": 0.25
+   },
+   {
+    "t": 25,
+    "top": "speak",
+    "listen": 0.0,
+    "speak": 1.0,
+    "barge": 0.0,
+    "eou": 0.31,
+    "echo_sil": 0.19
+   }
+  ]
+ },
+ "jev": {
+  "zh_beijing.wav|complete+0.3s": {
+   "turn_state": "C 0.18 0.03 0.78 0.00",
+   "response_policy": "B 0.44 0.53 0.01 0.03",
+   "speech_presence": "A 0.95 0.02 0.01 0.02",
+   "barge_in_type": "C 0.02 0.00 0.98 0.00"
+  },
+  "zh_beijing.wav|first_55%": {
+   "turn_state": "B 0.41 0.43 0.15 0.00",
+   "response_policy": "A 0.91 0.03 0.00 0.06",
+   "speech_presence": "A 0.88 0.06 0.01 0.05",
+   "barge_in_type": "C 0.01 0.00 0.99 0.00"
+  },
+  "zh_beijing.wav|complete+1.2s": {
+   "turn_state": "A 0.58 0.15 0.11 0.16",
+   "response_policy": "A 0.73 0.24 0.03 0.00",
+   "speech_presence": "A 0.68 0.01 0.20 0.10",
+   "barge_in_type": "D 0.01 0.01 0.35 0.64"
+  },
+  "en_paris.wav|complete+0.3s": {
+   "turn_state": "C 0.22 0.09 0.65 0.04",
+   "response_policy": "A 0.93 0.06 0.01 0.00",
+   "speech_presence": "A 0.98 0.00 0.02 0.00",
+   "barge_in_type": "D 0.07 0.01 0.29 0.63"
+  },
+  "en_paris.wav|first_55%": {
+   "turn_state": "C 0.00 0.16 0.84 0.00",
+   "response_policy": "B 0.47 0.52 0.01 0.00",
+   "speech_presence": "A 0.96 0.04 0.00 0.01",
+   "barge_in_type": "C 0.01 0.00 0.99 0.00"
+  },
+  "en_paris.wav|complete+1.2s": {
+   "turn_state": "A 0.48 0.19 0.23 0.09",
+   "response_policy": "A 0.58 0.39 0.01 0.01",
+   "speech_presence": "D 0.10 0.03 0.03 0.84",
+   "barge_in_type": "C 0.12 0.02 0.64 0.22"
+  },
+  "zh_movie.wav|complete+0.3s": {
+   "turn_state": "C 0.00 0.00 0.87 0.13",
+   "response_policy": "A 0.50 0.42 0.08 0.00",
+   "speech_presence": "C 0.36 0.00 0.55 0.08",
+   "barge_in_type": "D 0.01 0.00 0.27 0.72"
+  },
+  "zh_movie.wav|first_55%": {
+   "turn_state": "A 0.92 0.03 0.02 0.03",
+   "response_policy": "B 0.00 0.92 0.07 0.00",
+   "speech_presence": "A 0.89 0.01 0.09 0.00",
+   "barge_in_type": "A 0.77 0.05 0.15 0.02"
+  },
+  "zh_movie.wav|complete+1.2s": {
+   "turn_state": "A 0.45 0.11 0.14 0.30",
+   "response_policy": "A 0.96 0.03 0.01 0.00",
+   "speech_presence": "A 0.95 0.01 0.02 0.02",
+   "barge_in_type": "D 0.00 0.00 0.07 0.92"
+  },
+  "zh_intro.wav|complete+0.3s": {
+   "turn_state": "D 0.06 0.01 0.10 0.83",
+   "response_policy": "A 0.73 0.20 0.06 0.01",
+   "speech_presence": "C 0.01 0.00 0.96 0.02",
+   "barge_in_type": "D 0.00 0.00 0.00 1.00"
+  },
+  "zh_intro.wav|first_55%": {
+   "turn_state": "C 0.16 0.01 0.83 0.00",
+   "response_policy": "B 0.11 0.88 0.01 0.00",
+   "speech_presence": "A 0.69 0.00 0.30 0.01",
+   "barge_in_type": "D 0.00 0.00 0.22 0.77"
+  },
+  "zh_intro.wav|complete+1.2s": {
+   "turn_state": "A 0.90 0.06 0.03 0.01",
+   "response_policy": "A 0.51 0.46 0.04 0.00",
+   "speech_presence": "D 0.23 0.02 0.30 0.45",
+   "barge_in_type": "C 0.18 0.01 0.68 0.13"
+  },
+  "noise_only_2s": {
+   "turn_state": "A 0.85 0.06 0.08 0.01",
+   "response_policy": "A 0.77 0.21 0.00 0.01",
+   "speech_presence": "A 0.89 0.03 0.00 0.08",
+   "barge_in_type": "D 0.16 0.02 0.31 0.52"
+  }
+ }
+}

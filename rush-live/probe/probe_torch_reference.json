@@ -1,0 +1,1251 @@
+{
+ "ckpt": "dualffn_03b_stage_p2_bilingual_ckpt.pt",
+ "offline": {
+  "en_ocean.wav": {
+   "ticks": 16,
+   "emb_len": 17,
+   "enc_ms": 5615.1,
+   "qa_contig": "Sure! Here's a fun fact: The ocean is home to over 100,000 species of fish. It's also home to an estimated 100,000 species of marine mammals, including whales and dolphins. The ocean is also known for its incredible biodiversity and the fact that it's the largest body of water on Earth. It's also known for its",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 6521.3,
+   "qa_inter": "Sure! Here's a fun fact about the ocean: The ocean is home to over 100,000 species of fish, and it's also home to more than 100,000 different types of coral reefs. It's also home to an estimated 100,000 species of marine mammals, including whales and dolphins. The ocean is a",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 5401.3,
+   "asr": "Sure! Here's a fun fact: The ocean is home to over 100,000 species of fish. It's also home to an estimated 100,000 species of marine mammals, including whales and dolphins. The ocean is also known for its incredible biodiversity and the fact that it's the largest body of water on Earth. It's also known for its",
+   "asr_ctrl": [],
+   "asr_ms": 4287.7,
+   "reflex_last": [
+    0.637,
+    0.002,
+    0.005,
+    0.13
+   ]
+  },
+  "en_paris.wav": {
+   "ticks": 12,
+   "emb_len": 13,
+   "enc_ms": 1183.0,
+   "qa_contig": "The capital of France is Paris. It is the political, cultural, and economic center of the country. Paris is known for its rich history, art, fashion, and cuisine. It is also a hub for international business and culture.",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 1779.1,
+   "qa_inter": "The capital of France is Paris.",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 312.5,
+   "asr": "The capital of France is Paris. It is the political, cultural, and economic center of the country. Paris is known for its rich history, art, fashion, and cuisine. It is also a hub for international business and culture. The city has a vibrant atmosphere and is home to many famous landmarks and museums. Paris is a city that has been a center of political and cultural development for centuries.",
+   "asr_ctrl": [],
+   "asr_ms": 4109.1,
+   "reflex_last": [
+    0.307,
+    0.004,
+    0.005,
+    0.197
+   ]
+  },
+  "zh_beijing.wav": {
+   "ticks": 13,
+   "emb_len": 14,
+   "enc_ms": 163.9,
+   "qa_contig": "北京是中国的首都。",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 757.9,
+   "qa_inter": "北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 3143.8,
+   "asr": "北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。北京是中国的首都。",
+   "asr_ctrl": [],
+   "asr_ms": 2744.3,
+   "reflex_last": [
+    0.534,
+    0.002,
+    0.002,
+    0.013
+   ]
+  },
+  "zh_intro.wav": {
+   "ticks": 23,
+   "emb_len": 24,
+   "enc_ms": 1212.2,
+   "qa_contig": "你好，我是一个AI助手，能够帮助你完成各种任务。无论是写故事、做数学题，还是回答问题，我都可以提供支持。有什么我可以帮你的吗？",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 1273.8,
+   "qa_inter": "你好，我是MNN-Pocket-0.3B，由MNN团队开发的端侧轻量语言模型。我能够在本地设备上离线运行，支持自然语言理解与生成、知识问答、逻辑推理、代码辅助等多种任务。你可以随时向我提问，我会尽力帮助你。有什么我可以帮你的吗？",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 2953.1,
+   "asr": "你好，我是MNN-Pocket-0.3B，由MNN团队开发的端侧轻量语言模型。我能够在本地设备上离线运行，支持自然语言理解与生成、知识问答、逻辑推理、代码辅助等多种任务。你可以随时向我提问，我会尽力帮助你。有什么我可以帮你的吗？",
+   "asr_ctrl": [],
+   "asr_ms": 2465.7,
+   "reflex_last": [
+    0.527,
+    0.0,
+    0.0,
+    0.005
+   ]
+  },
+  "zh_long_answer.wav": {
+   "ticks": 47,
+   "emb_len": 49,
+   "enc_ms": 1287.0,
+   "qa_contig": "计算机科学的一个分支是人工智能。它研究如何让计算机模拟人类的智能行为，比如学习、推理和决策。这个分支的计算机科学家会设计算法和模型，让机器能够理解、学习和适应环境。通过这些技术，计算机可以完成许多复杂任务，比如自然语言处理、图像识别、语音识别等。",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 2211.3,
+   "qa_inter": "计算机科学的一个分支是人工智能。它研究如何让计算机模拟人类的智能行为，比如学习、推理和决策。人工智能的典型应用包括自然语言处理、机器学习、计算机视觉和语音识别等。",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 2038.9,
+   "asr": "计算机科学的一个分支是人工智能。它研究如何让计算机模拟人类的智能行为，比如学习、推理、识别和决策。人工智能的典型应用包括自然语言处理、机器学习、计算机视觉、语音识别等。人工智能不仅帮助我们更好地理解世界，还推动了医疗、交通、金融等多个领域的创新。",
+   "asr_ctrl": [],
+   "asr_ms": 2610.3,
+   "reflex_last": [
+    0.702,
+    0.0,
+    0.0,
+    0.001
+   ]
+  },
+  "zh_math.wav": {
+   "ticks": 9,
+   "emb_len": 10,
+   "enc_ms": 166.6,
+   "qa_contig": "11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 =",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 4223.0,
+   "qa_inter": "11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 = 11\n11 =",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 3228.5,
+   "asr": "11 = 11",
+   "asr_ctrl": [],
+   "asr_ms": 283.1,
+   "reflex_last": [
+    0.48,
+    0.002,
+    0.004,
+    0.029
+   ]
+  },
+  "zh_movie.wav": {
+   "ticks": 18,
+   "emb_len": 19,
+   "enc_ms": 195.7,
+   "qa_contig": "当然，我来为你推荐一部电影。请告诉我你更喜欢哪种类型的电影，比如剧情、科幻、爱情、悬疑或喜剧。这样我才能给你更精准的推荐。",
+   "qa_contig_ctrl": [],
+   "qa_contig_ms": 1428.6,
+   "qa_inter": "当然，我可以帮你推荐一部你喜欢的电影。请告诉我你更喜欢哪种类型的电影，比如剧情、科幻、爱情、悬疑或喜剧。这样我就能更精准地为你推荐。",
+   "qa_inter_ctrl": [],
+   "qa_inter_ms": 1615.7,
+   "asr": "当然，可以！请告诉我你更喜欢哪种类型的电影，比如剧情、科幻、爱情、喜剧、悬疑或文艺片。这样我可以给你更精准的推荐。",
+   "asr_ctrl": [],
+   "asr_ms": 1289.5,
+   "reflex_last": [
+    0.855,
+    0.0,
+    0.001,
+    0.019
+   ]
+  }
+ },
+ "stream": {
+  "zh_beijing.wav": [
+   {
+    "t": 0.0,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.03,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 0.97
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.16,
+     "barge": 0.03,
+     "estop": 0.02,
+     "echo_sil": 0.03
+    }
+   },
+   {
+    "t": 0.16,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.13,
+     "barge": 0.04,
+     "estop": 0.05,
+     "echo_sil": 0.18
+    }
+   },
+   {
+    "t": 0.32,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.23,
+     "barge": 0.02,
+     "estop": 0.06,
+     "echo_sil": 0.2
+    }
+   },
+   {
+    "t": 0.48,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.34,
+     "barge": 0.01,
+     "estop": 0.04,
+     "echo_sil": 0.28
+    }
+   },
+   {
+    "t": 0.64,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.32,
+     "barge": 0.01,
+     "estop": 0.07,
+     "echo_sil": 0.19
+    }
+   },
+   {
+    "t": 0.8,
+    "rms": 0.153,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.02,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.11,
+     "tool_call": 0.0,
+     "speak": 0.87
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.15,
+     "barge": 0.05,
+     "estop": 0.56,
+     "echo_sil": 0.28
+    }
+   },
+   {
+    "t": 0.96,
+    "rms": 0.099,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.02,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.1,
+     "tool_call": 0.0,
+     "speak": 0.89
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.38,
+     "barge": 0.0,
+     "estop": 0.02,
+     "echo_sil": 0.06
+    }
+   },
+   {
+    "t": 1.12,
+    "rms": 0.14,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.64,
+     "barge": 0.01,
+     "estop": 0.02,
+     "echo_sil": 0.03
+    }
+   },
+   {
+    "t": 1.28,
+    "rms": 0.128,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.61,
+     "barge": 0.01,
+     "estop": 0.01,
+     "echo_sil": 0.05
+    }
+   },
+   {
+    "t": 1.44,
+    "rms": 0.116,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.35,
+     "barge": 0.0,
+     "estop": 0.02,
+     "echo_sil": 0.06
+    }
+   },
+   {
+    "t": 1.6,
+    "rms": 0.133,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.01,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 0.99
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.29,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 1.76,
+    "rms": 0.146,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.16,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.09
+    }
+   },
+   {
+    "t": 1.92,
+    "rms": 0.097,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.38,
+     "barge": 0.0,
+     "estop": 0.01,
+     "echo_sil": 0.07
+    }
+   },
+   {
+    "t": 2.08,
+    "rms": 0.137,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.3,
+     "barge": 0.01,
+     "estop": 0.02,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 2.24,
+    "rms": 0.149,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.07,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.92
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.2,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.05
+    }
+   },
+   {
+    "t": 2.4,
+    "rms": 0.15,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.06,
+     "backchannel": 0.0,
+     "barge_in": 0.01,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.92
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.29,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 2.56,
+    "rms": 0.064,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.41,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.01
+    }
+   },
+   {
+    "t": 2.72,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.06,
+     "backchannel": 0.0,
+     "barge_in": 0.01,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.93
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.89,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.01
+    }
+   },
+   {
+    "t": 2.88,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.56,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 3.04,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.75,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.07
+    }
+   },
+   {
+    "t": 3.2,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.39,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 3.36,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.45,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 3.52,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.34,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.03
+    }
+   },
+   {
+    "t": 3.68,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.26,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.03
+    }
+   },
+   {
+    "t": 3.84,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.47,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 4.0,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.27,
+     "barge": 0.02,
+     "estop": 0.0,
+     "echo_sil": 0.01
+    }
+   },
+   {
+    "t": 4.16,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.24,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   },
+   {
+    "t": 4.32,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.15,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.02
+    }
+   }
+  ],
+  "en_paris.wav": [
+   {
+    "t": 0.0,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.03,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 0.97
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.16,
+     "barge": 0.03,
+     "estop": 0.02,
+     "echo_sil": 0.03
+    }
+   },
+   {
+    "t": 0.16,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.13,
+     "barge": 0.04,
+     "estop": 0.05,
+     "echo_sil": 0.18
+    }
+   },
+   {
+    "t": 0.32,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.23,
+     "barge": 0.02,
+     "estop": 0.06,
+     "echo_sil": 0.2
+    }
+   },
+   {
+    "t": 0.48,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.34,
+     "barge": 0.01,
+     "estop": 0.04,
+     "echo_sil": 0.28
+    }
+   },
+   {
+    "t": 0.64,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.32,
+     "barge": 0.01,
+     "estop": 0.07,
+     "echo_sil": 0.19
+    }
+   },
+   {
+    "t": 0.8,
+    "rms": 0.177,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.98
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.11,
+     "barge": 0.11,
+     "estop": 0.72,
+     "echo_sil": 0.31
+    }
+   },
+   {
+    "t": 0.96,
+    "rms": 0.143,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.07,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.03,
+     "tool_call": 0.0,
+     "speak": 0.9
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.06,
+     "barge": 0.04,
+     "estop": 0.08,
+     "echo_sil": 0.67
+    }
+   },
+   {
+    "t": 1.12,
+    "rms": 0.111,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.02,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.97
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.24,
+     "barge": 0.09,
+     "estop": 0.2,
+     "echo_sil": 0.38
+    }
+   },
+   {
+    "t": 1.28,
+    "rms": 0.178,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.13,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.03,
+     "tool_call": 0.0,
+     "speak": 0.84
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.12,
+     "barge": 0.06,
+     "estop": 0.02,
+     "echo_sil": 0.11
+    }
+   },
+   {
+    "t": 1.44,
+    "rms": 0.124,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.02,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.01,
+     "tool_call": 0.0,
+     "speak": 0.98
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.18,
+     "barge": 0.02,
+     "estop": 0.02,
+     "echo_sil": 0.3
+    }
+   },
+   {
+    "t": 1.6,
+    "rms": 0.205,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 0.99
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.04,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.13
+    }
+   },
+   {
+    "t": 1.76,
+    "rms": 0.058,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.04,
+     "barge": 0.01,
+     "estop": 0.01,
+     "echo_sil": 0.23
+    }
+   },
+   {
+    "t": 1.92,
+    "rms": 0.181,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.01,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 0.99
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.02,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.04
+    }
+   },
+   {
+    "t": 2.08,
+    "rms": 0.133,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.09,
+     "barge": 0.0,
+     "estop": 0.01,
+     "echo_sil": 0.16
+    }
+   },
+   {
+    "t": 2.24,
+    "rms": 0.011,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.19,
+     "backchannel": 0.0,
+     "barge_in": 0.02,
+     "estop": 0.02,
+     "tool_call": 0.0,
+     "speak": 0.76
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.08,
+     "barge": 0.0,
+     "estop": 0.0,
+     "echo_sil": 0.2
+    }
+   },
+   {
+    "t": 2.4,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.16,
+     "backchannel": 0.0,
+     "barge_in": 0.02,
+     "estop": 0.02,
+     "tool_call": 0.0,
+     "speak": 0.81
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.03,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.24
+    }
+   },
+   {
+    "t": 2.56,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.53,
+     "barge": 0.01,
+     "estop": 0.01,
+     "echo_sil": 0.17
+    }
+   },
+   {
+    "t": 2.72,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.27,
+     "barge": 0.03,
+     "estop": 0.01,
+     "echo_sil": 0.26
+    }
+   },
+   {
+    "t": 2.88,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.28,
+     "barge": 0.01,
+     "estop": 0.01,
+     "echo_sil": 0.27
+    }
+   },
+   {
+    "t": 3.04,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.17,
+     "barge": 0.02,
+     "estop": 0.01,
+     "echo_sil": 0.24
+    }
+   },
+   {
+    "t": 3.2,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.43,
+     "barge": 0.01,
+     "estop": 0.0,
+     "echo_sil": 0.23
+    }
+   },
+   {
+    "t": 3.36,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.31,
+     "barge": 0.03,
+     "estop": 0.02,
+     "echo_sil": 0.2
+    }
+   },
+   {
+    "t": 3.52,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.06,
+     "barge": 0.02,
+     "estop": 0.0,
+     "echo_sil": 0.1
+    }
+   },
+   {
+    "t": 3.68,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.08,
+     "barge": 0.03,
+     "estop": 0.0,
+     "echo_sil": 0.1
+    }
+   },
+   {
+    "t": 3.84,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.17,
+     "barge": 0.02,
+     "estop": 0.0,
+     "echo_sil": 0.09
+    }
+   },
+   {
+    "t": 4.0,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.15,
+     "barge": 0.03,
+     "estop": 0.01,
+     "echo_sil": 0.1
+    }
+   },
+   {
+    "t": 4.16,
+    "rms": 0.0,
+    "ctrl": "<|speak|>",
+    "p": {
+     "listen": 0.0,
+     "backchannel": 0.0,
+     "barge_in": 0.0,
+     "estop": 0.0,
+     "tool_call": 0.0,
+     "speak": 1.0
+    },
+    "top_full_is_ctrl": true,
+    "reflex": {
+     "eou": 0.1,
+     "barge": 0.03,
+     "estop": 0.01,
+     "echo_sil": 0.09
+    }
+   }
+  ]
+ }
+}

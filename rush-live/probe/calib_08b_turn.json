@@ -1,0 +1,72 @@
+{
+ "asr|zh_beijing.wav": [
+  "END 0.96 0.98 0.99 0.99"
+ ],
+ "asr|en_paris.wav": [
+  "END 0.96 0.96 0.97 0.98"
+ ],
+ "asr|zh_movie.wav": [
+  "END 0.96 0.99 0.98 0.99"
+ ],
+ "asr|zh_intro.wav": [
+  "mid 0.29",
+  "END 0.92 0.96 0.98 0.99"
+ ],
+ "asr|en_ocean.wav": [
+  "END 0.97 0.92 0.99 0.98"
+ ],
+ "asr|zh_math.wav": [
+  "END 0.91 0.67 0.71 0.99"
+ ],
+ "asr|pause_zh_movie.wav": [
+  "mid 0.84 0.99 0.97 0.95",
+  "END 0.89 0.97 0.97 0.98"
+ ],
+ "asr|pause_zh_weather.wav": [
+  "mid 0.77 0.91 0.91 0.87",
+  "END 0.87 0.98 0.97 0.99"
+ ],
+ "asr|pause_en_paris.wav": [
+  "mid 0.37 0.51 0.52 0.71",
+  "END 0.94 0.83 0.78 0.41"
+ ],
+ "asr|pause_en_ocean.wav": [
+  "mid 0.96 0.83 0.84 0.65",
+  "END 0.93 0.95 0.92 0.97"
+ ],
+ "qa|zh_beijing.wav": [
+  "END 0.96 0.98 0.98 0.99"
+ ],
+ "qa|en_paris.wav": [
+  "END 0.96 0.96 0.95 0.98"
+ ],
+ "qa|zh_movie.wav": [
+  "END 0.98 0.98 0.99 0.98"
+ ],
+ "qa|zh_intro.wav": [
+  "mid 0.17",
+  "END 0.91 0.96 0.98 0.99"
+ ],
+ "qa|en_ocean.wav": [
+  "END 0.97 0.95 0.96 0.98"
+ ],
+ "qa|zh_math.wav": [
+  "END 0.88 0.77 0.97 0.99"
+ ],
+ "qa|pause_zh_movie.wav": [
+  "mid 0.86 0.98 0.98 0.95",
+  "END 0.89 0.97 0.97 0.99"
+ ],
+ "qa|pause_zh_weather.wav": [
+  "mid 0.78 0.77 0.97 0.97",
+  "END 0.88 0.97 0.98 0.97"
+ ],
+ "qa|pause_en_paris.wav": [
+  "mid 0.83 0.52 0.92 0.84",
+  "END 0.94 0.86 0.90 0.92"
+ ],
+ "qa|pause_en_ocean.wav": [
+  "mid 0.96 0.83 0.87 0.90",
+  "END 0.94 0.93 0.95 0.98"
+ ]
+}

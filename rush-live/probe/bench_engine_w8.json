@@ -1,0 +1,33 @@
+{
+ "quant": "w8",
+ "chip": "Apple M5 Pro",
+ "mlx": "0.29.3",
+ "os": "macOS-27.0.1-arm64-arm-64bit",
+ "weights_mb": 849.8,
+ "load_s": 0.58,
+ "features_ms": {
+  "5": 26.44,
+  "10": 36.51,
+  "20": 55.73,
+  "40": 43.27,
+  "75": 76.67
+ },
+ "turn_score_ms": {
+  "5": 17.92,
+  "10": 18.47,
+  "20": 26.62,
+  "40": 29.6,
+  "75": 46.43
+ },
+ "answer_en_ocean": {
+  "first_token_ms": 15.3,
+  "tokens": 76,
+  "tps": 166.1
+ },
+ "text_answer": {
+  "tokens": 70,
+  "tps": 191.8
+ },
+ "peak_mem_mb": 1919.6,
+ "active_mem_mb": 859.5
+}

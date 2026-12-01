@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050608" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+  <title>Rush Live</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='34%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%23FF8FB0'/%3E%3Cstop offset='.7' stop-color='%23A957F7'/%3E%3Cstop offset='1' stop-color='%232B66FF'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-session="idle" data-duplex="idle" data-drawer="closed">
+  <div class="edge" aria-hidden="true">
+    <div class="edge__soft"><i></i></div>
+    <div class="edge__mid"><i></i></div>
+    <div class="edge__crisp"><i></i></div>
+  </div>
+
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="wordmark">Rush Live</span>
+        <button type="button" class="pill pill--model" data-model-btn aria-haspopup="listbox" aria-expanded="false"
+                title="模型：选择、加载或卸载（对话中切换会在新模型上重新开始）">
+          <span data-model-pill>Rush-0.3B · MLX · on-device</span>
+          <svg class="pill__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <span class="pill pill--mock" data-mock hidden><i aria-hidden="true"></i>模拟引擎</span>
+      </div>
+      <div class="status">
+        <span class="pill pill--latency" data-latency hidden title="从你说完到 Rush 发出第一个声音的时间"><span data-latency-label>说完→出声</span> <b data-latency-val>—</b></span>
+        <span class="conn" data-conn data-state="checking" role="status"><i aria-hidden="true"></i><span data-conn-label>正在连接服务</span></span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="orb-wrap">
+        <canvas class="orb" data-orb aria-hidden="true"></canvas>
+      </div>
+      <p class="state-line" data-state-line></p>
+      <section class="exchange" data-exchange aria-label="对话">
+        <div class="you" data-you data-state="gone"></div>
+        <div class="caption-wrap" data-caption-wrap data-state="idle">
+          <p class="caption" data-caption></p>
+        </div>
+        <p class="sr-only" data-sr aria-live="polite"></p>
+      </section>
+      <section class="chat" data-chat aria-label="对话记录">
+        <ol class="chat__list" data-chat-list aria-live="polite"></ol>
+        <p class="chat__empty" data-chat-empty>开始后直接说话，Rush 用文字回复，不出声。</p>
+      </section>
+      <section class="onboard" data-onboard>
+        <p class="onboard__hint">点击开始 · 像平常一样说话，随时可以打断</p>
+        <div class="chips" data-onboard-chips></div>
+      </section>
+    </main>
+
+    <footer class="dock">
+      <div class="samples glass" data-samples hidden role="dialog" aria-label="示例语音">
+        <p class="samples__group">向 Rush 提问</p>
+        <div class="chips" data-chips-ask></div>
+        <p class="samples__group">在 Rush 说话时插话</p>
+        <div class="chips" data-chips-over></div>
+        <label class="switch">
+          <input type="checkbox" data-monitor checked>
+          <span class="switch__track" aria-hidden="true"></span>
+          <span>外放示例语音</span>
+        </label>
+      </div>
+      <div class="bar glass">
+        <button class="icon-btn" type="button" data-mute aria-pressed="false" aria-label="麦克风静音">
+          <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a3.2 3.2 0 0 0-3.2 3.2v5.4a3.2 3.2 0 0 0 6.4 0V6.4A3.2 3.2 0 0 0 12 3.2Z"/><path d="M18.4 11.4a6.4 6.4 0 0 1-12.8 0M12 17.8v3"/></svg>
+          <svg class="i-mic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 10.2V6.4a3.2 3.2 0 0 0-6.1-1.4M8.8 9.6v2.2a3.2 3.2 0 0 0 5.1 2.6"/><path d="M18.4 11.4a6.4 6.4 0 0 1-1 3.4M5.6 11.4a6.4 6.4 0 0 0 10 5.3M12 17.8v3M4 4l16 16"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-output-btn aria-pressed="false" aria-label="仅文字回复（不出声）"
+                title="仅文字回复：Rush 不出声，直接显示文字（T）">
+          <svg class="i-voice" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.6v4.8H8l4.6 3.9V5.7L8 9.6H4.5Z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+          <svg class="i-text" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 11.5h14M5 16.5h8.5"/></svg>
+        </button>
+        <button class="start" type="button" data-start>
+          <span class="start__dot" aria-hidden="true"></span>
+          <span data-start-label>开始</span>
+        </button>
+        <button class="icon-btn" type="button" data-samples-btn aria-expanded="false" aria-label="示例语音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5v3M8 7.5v9M12 4.5v15M16 8.5v7M20 11v2"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-inspector-btn aria-expanded="false" aria-label="检查器 (I)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="3.4"/><path d="M14.6 4.6v14.8M17 8.6h.01M17 11.6h.01"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="inspector glass" data-inspector data-open="false" aria-hidden="true" aria-label="检查器" inert>
+    <header class="insp-head">
+      <h2>检查器</h2>
+      <div class="seg" role="tablist" aria-label="检查器视图">
+        <button type="button" role="tab" data-tab="live" aria-selected="true">实时</button>
+        <button type="button" role="tab" data-tab="model" aria-selected="false">模型</button>
+        <button type="button" role="tab" data-tab="events" aria-selected="false">事件</button>
+      </div>
+      <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="关闭检查器">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+      </button>
+    </header>
+
+    <div class="insp-body">
+      <section class="pane" data-pane="live" role="tabpanel">
+        <div class="tl">
+          <canvas class="tl__canvas" data-timeline aria-label="最近 12 秒的双工时间线"></canvas>
+          <ul class="tl__legend">
+            <li><i class="sw sw--you"></i>你的声音</li>
+            <li><i class="sw sw--rush"></i>Rush 的声音</li>
+            <li><i class="sw sw--p"></i>P(接话)</li>
+            <li><i class="sw sw--barge"></i>打断</li>
+            <li><i class="sw sw--bc"></i>附和</li>
+          </ul>
+        </div>
+
+        <dl class="gauges">
+          <div class="gauge"><dt>每节拍 · 编码器</dt><dd><span class="num" data-metric="enc">—</span><span data-spark="enc"></span></dd><dd class="sub" data-metric="enc_note"></dd></div>
+          <div class="gauge"><dt>每节拍 · 语言模型</dt><dd><span class="num" data-metric="lm">—</span><span data-spark="lm"></span></dd><dd class="sub" data-metric="lm_note"></dd></div>
+          <div class="gauge"><dt>整个节拍</dt><dd><span class="num" data-metric="tick">—</span><span data-spark="tick"></span></dd><dd class="sub" data-metric="p50"></dd></div>
+          <div class="gauge"><dt>实时率</dt><dd><span class="num" data-metric="rtf">—</span></dd><dd class="sub">计算时间 ÷ 音频时长</dd></div>
+          <div class="gauge"><dt>显存</dt><dd><span class="num" data-metric="mem">—</span></dd><dd class="sub" data-metric="peak"></dd></div>
+          <div class="gauge"><dt>麦克风电平 / P(接话)</dt><dd><span class="num"><span data-metric="micdb">—</span> <span class="slash">/</span> <span data-metric="pspeak">—</span></span></dd></div>
+        </dl>
+
+        <h3>上一轮</h3>
+        <dl class="facts">
+          <div><dt>轮次结束</dt><dd data-metric="endpoint">—</dd></div>
+          <div><dt>判定耗时</dt><dd data-metric="decide">—</dd></div>
+          <div><dt>你的发言</dt><dd data-metric="utt">—</dd></div>
+          <div><dt>说完→首个词元</dt><dd data-metric="ttft">—</dd></div>
+          <div><dt>说完→首个声音</dt><dd data-metric="ttfa">—</dd></div>
+          <div><dt>说完→首字（仅文字）</dt><dd data-metric="ttxt">—</dd></div>
+          <div><dt>预解码提前</dt><dd data-metric="spec">—</dd></div>
+          <div><dt>语音合成首包</dt><dd data-metric="tts">—</dd></div>
+          <div><dt>解码速度</dt><dd data-metric="tps">—</dd></div>
+          <div><dt>回复长度</dt><dd data-metric="len">—</dd></div>
+          <div><dt>回复方式</dt><dd data-metric="mode">—</dd></div>
+          <div><dt>解码方式</dt><dd data-metric="decoding">—</dd></div>
+          <div><dt>音色</dt><dd data-metric="voice">—</dd></div>
+          <div><dt>回复结束原因</dt><dd data-metric="stop">—</dd></div>
+          <div><dt>打断反应</dt><dd data-metric="barge">—</dd></div>
+          <div><dt>工具</dt><dd data-metric="tool">—</dd></div>
+          <div><dt>会话音频</dt><dd data-metric="usage">—</dd></div>
+        </dl>
+        <h3>最近几轮</h3>
+        <div class="hist" data-history><p class="muted">还没有回复。</p></div>
+
+        <form class="type" data-text-form autocomplete="off">
+          <input type="text" name="text" placeholder="给 Rush 打字" aria-label="给 Rush 发文字消息" enterkeyhint="send">
+          <button type="submit">发送</button>
+        </form>
+        <p class="note">打字消息走纯文本通道：由冻结的基座模型回答，不经过音频适配器。</p>
+      </section>
+
+      <section class="pane" data-pane="model" role="tabpanel" hidden>
+        <div class="stack" data-stack><p class="muted">正在读取模型结构…</p></div>
+        <h3>系统提示词（Prompt）</h3>
+        <label class="field">
+          <span class="field__label">人设 / 回复风格</span>
+          <textarea data-instructions rows="3" maxlength="2000" placeholder="例如：你是简短幽默的私人语音助手，每次回答不超过两句话。" style="width:100%;resize:vertical;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:inherit;font:inherit;line-height:1.45;"></textarea>
+          <span class="field__help">实时生效：同步作用于语音回复、文字消息与联网搜索总结（0.8B 遵循度最强）。</span>
+        </label>
+        <h3>音色与轮次</h3>
+        <label class="field">
+          <span class="field__label">音色</span>
+          <select data-voice><option value="auto">自动（按回复语言）</option></select>
+        </label>
+        <label class="field">
+          <span class="field__label">说完判定置信度</span>
+          <output data-setting-out="eou_threshold"></output>
+          <input type="range" min="0.5" max="0.99" step="0.01" value="0.88" data-setting="eou_threshold">
+          <span class="field__help">Rush 的轮次头确信你说完到这个程度，才开始回复。</span>
+        </label>
+        <label class="field">
+          <span class="field__label">最长等待停顿</span>
+          <output data-setting-out="max_silence_ms"></output>
+          <input type="range" min="320" max="3000" step="40" value="1280" data-setting="max_silence_ms">
+          <span class="field__help">轮次头一直拿不准时，停顿这么久也会回复。</span>
+        </label>
+        <label class="field">
+          <span class="field__label">插话多久让 Rush 停下</span>
+          <output data-setting-out="barge_min_ms"></output>
+          <input type="range" min="160" max="1600" step="40" value="800" data-setting="barge_min_ms">
+          <span class="field__help">更短的插话算作附和，Rush 会继续说。</span>
+        </label>
+        <label class="field">
+          <span class="field__label">语音门限（高于环境噪声）</span>
+          <output data-setting-out="vad_threshold_db"></output>
+          <input type="range" min="6" max="30" step="1" value="14" data-setting="vad_threshold_db">
+          <span class="field__help">只有比房间噪声高出这么多、并且有音高（人声）的声音才算说话。噪声让 Rush 误以为你在说话时调高；Rush 听不到轻声说话时调低。</span>
+        </label>
+        <label class="switch switch--row">
+          <input type="checkbox" data-text-only>
+          <span class="switch__track" aria-hidden="true"></span>
+          <span>仅文字回复（不出声）</span>
+        </label>
+        <p class="field__help">Rush 不生成语音，回复边解码边显示；你随时可以接着说。快捷键 T。</p>
+        <h3>工具</h3>
+        <label class="switch switch--row">
+          <input type="checkbox" data-web-search checked>
+          <span class="switch__track" aria-hidden="true"></span>
+          <span>联网搜索（智谱 MCP + GLM）</span>
+        </label>
+        <p class="field__help">问到天气、新闻、股价、比分这类需要最新信息的问题时，Rush 会先说「我帮你查一下」，再联网搜索并用一两句话回答。只有转写出的中文问题会发送给智谱。</p>
+      </section>
+
+      <section class="pane" data-pane="events" role="tabpanel" hidden>
+        <div class="log-bar">
+          <span class="muted">最近 80 条事件，音频和节拍已合并显示。</span>
+          <span class="log-bar__actions">
+            <button type="button" class="text-btn" data-log-pause aria-pressed="false">暂停</button>
+            <button type="button" class="text-btn" data-log-clear>清空</button>
+          </span>
+        </div>
+        <ol class="log" data-log></ol>
+      </section>
+    </div>
+  </aside>
+
+  <div class="toasts" data-toasts aria-live="assertive"></div>
+  <div class="model-menu glass" data-model-menu hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

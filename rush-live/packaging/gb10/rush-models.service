@@ -1,0 +1,15 @@
+# systemd --user unit (linger is on for this user, so it starts at boot without a login).
+#   install: cp rush-models.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#            && systemctl --user enable --now rush-models.service
+[Unit]
+Description=Rush Live model downloads (static files on :8765)
+After=network-online.target
+
+[Service]
+Environment=XDG_DATA_HOME=%h/rush-models/caddy-data XDG_CONFIG_HOME=%h/rush-models/caddy-config
+ExecStart=/usr/bin/caddy run --config %h/rush-models/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

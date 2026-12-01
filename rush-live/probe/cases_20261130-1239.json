@@ -1,0 +1,571 @@
+[
+ {
+  "model": "rush-0.3b",
+  "case": "zh_fact",
+  "said": "北京是中国的首都吗？",
+  "other_sessions": 0,
+  "heard": "北京是中国的首都吗",
+  "reply": "北京是中国的首都。北京是中华人民共和国的首都，也是中国最重要的政治、文化和经济中心之一。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "北京是中国的首都。北京是中华人民共和国的首都，也是中国最重要的政治、文化和经济中心之一。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9976,
+   "silence_ms": 800,
+   "decide_ms": 129.5
+  },
+  "eou_after_speech_ms": 802,
+  "first_audio_after_turn_end_ms": 460.3,
+  "first_audio_after_speech_ms": 1325,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 437.7
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 36.1,
+  "route": "zh",
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "en_fact",
+  "said": "What is the capital of France?",
+  "other_sessions": 0,
+  "heard": null,
+  "reply": "The capital of France is Paris. It's the political, cultural, and economic center of the country.",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "The capital of France is Paris. It's the political, cultural, and economic center of the country."
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9954,
+   "silence_ms": 960,
+   "decide_ms": 315.3
+  },
+  "eou_after_speech_ms": 1004,
+  "first_audio_after_turn_end_ms": 354.8,
+  "first_audio_after_speech_ms": 2071,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 397.4
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 12.7,
+  "route": "en",
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "zh_open",
+  "said": "给我推荐一部好看的电影吧",
+  "other_sessions": 0,
+  "heard": "给我推荐一部好看的电影吧",
+  "reply": "当然可以！请告诉我你想要推荐的电影，我会根据你的喜好和偏好来提供更合适的建议。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "当然可以！请告诉我你想要推荐的电影，我会根据你的喜好和偏好来提供更合适的建议。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9987,
+   "silence_ms": 800,
+   "decide_ms": 184.9
+  },
+  "eou_after_speech_ms": 977,
+  "first_audio_after_turn_end_ms": 598.3,
+  "first_audio_after_speech_ms": 1824,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 698.1
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 56.0,
+  "route": "zh",
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "zh_intro",
+  "said": "你好，请用一句话介绍一下你自己",
+  "other_sessions": 0,
+  "heard": "你好，请用一句话介绍一下你自己",
+  "reply": "你好，我是一个全双工语音助手。我可以回答你的问题、提供信息、进行对话和生成内容。你可以随时告诉我你需要什么帮助或需要什么信息。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "你好，我是一个全双工语音助手。我可以回答你的问题、提供信息、进行对话和生成内容。你可以随时告诉我你需要什么帮助或需要什么信息。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9988,
+   "silence_ms": 640,
+   "decide_ms": 273.9
+  },
+  "eou_after_speech_ms": 958,
+  "first_audio_after_turn_end_ms": 780.1,
+  "first_audio_after_speech_ms": 1840,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 673.6
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 53.6,
+  "route": "zh",
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "pause",
+  "said": "给我推荐一部 [0.7 s 停顿] 好看的电影吧",
+  "other_sessions": 0,
+  "heard": "给我推荐一部 / 分享一部好看的作品吧",
+  "reply": "当然，我来为你推荐一部非常精彩的电影。《疯狂的麦克斯：狂暴之路》是一部充满想象力和力量感的电影，讲述了一个关于梦想、勇气和自由的故事。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "interrupted",
+    "text": ""
+   },
+   {
+    "phase": "done",
+    "text": "当然，我来为你推荐一部非常精彩的电影。《疯狂的麦克斯：狂暴之路》是一部充满想象力和力量感的电影，讲述了一个关于梦想、勇气和自由的故事。"
+   }
+  ],
+  "premature_ends": 1,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.8976,
+   "silence_ms": 640,
+   "decide_ms": 120.9
+  },
+  "eou_after_speech_ms": 1332,
+  "first_audio_after_turn_end_ms": 399.3,
+  "first_audio_after_speech_ms": 1728,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 386.6
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 28.0,
+  "route": "zh",
+  "interrupts": [
+   {
+    "kind": "barge_in",
+    "reaction_ms": 519,
+    "duration_ms": null,
+    "coherence": 0.065
+   }
+  ],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "barge_stop",
+  "said": "问海洋趣闻，Rush 开口 1.2 s 后说「等一下，先停一下」",
+  "other_sessions": 0,
+  "interrupt_at_ms": 85160.0,
+  "heard": "先停一下",
+  "reply": "Of course! The oce",
+  "reply_phase": "interrupted",
+  "replies": [
+   {
+    "phase": "interrupted",
+    "text": "Of course! The oce"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9941,
+   "silence_ms": 800,
+   "decide_ms": 205.1
+  },
+  "eou_after_speech_ms": 1002,
+  "first_audio_after_turn_end_ms": 5.3,
+  "first_audio_after_speech_ms": 1420,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 527.8
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": null,
+  "route": "zh",
+  "interrupts": [
+   {
+    "kind": "backchannel",
+    "reaction_ms": null,
+    "duration_ms": 640,
+    "coherence": 0.061
+   },
+   {
+    "kind": "barge_in",
+    "reaction_ms": 838,
+    "duration_ms": null,
+    "coherence": 0.071
+   }
+  ],
+  "abandoned": [
+   {
+    "cause": "stop_command",
+    "transcript": "先停一下"
+   }
+  ],
+  "errors": []
+ },
+ {
+  "model": "rush-0.3b",
+  "case": "backchannel",
+  "said": "Rush 讲话中途「嗯」一声（应继续说）",
+  "other_sessions": 0,
+  "interrupt_at_ms": 96960.0,
+  "heard": "你好，请用一句话介绍一下你自己",
+  "reply": "你好，我是一个AI助手。我可以回答问题、提供信息、创作文字、进行逻辑推理等任务。你可以随时向我提问或提出需要帮助的问题。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "你好，我是一个AI助手。我可以回答问题、提供信息、创作文字、进行逻辑推理等任务。你可以随时向我提问或提出需要帮助的问题。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9997,
+   "silence_ms": 800,
+   "decide_ms": 197.3
+  },
+  "eou_after_speech_ms": 1004,
+  "first_audio_after_turn_end_ms": 413.7,
+  "first_audio_after_speech_ms": 1459,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 393.8
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 50.0,
+  "route": "zh",
+  "interrupts": [
+   {
+    "kind": "backchannel",
+    "reaction_ms": null,
+    "duration_ms": 640,
+    "coherence": 0.105
+   }
+  ],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "zh_fact",
+  "said": "北京是中国的首都吗？",
+  "other_sessions": 0,
+  "heard": "北京是中国的首都吗",
+  "reply": "是的，北京是中国的首都。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "是的，北京是中国的首都。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.988,
+   "silence_ms": 800,
+   "decide_ms": 379.6
+  },
+  "eou_after_speech_ms": 1070,
+  "first_audio_after_turn_end_ms": 833.8,
+  "first_audio_after_speech_ms": 2081,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 692.4
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 21.7,
+  "route": null,
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "en_fact",
+  "said": "What is the capital of France?",
+  "other_sessions": 0,
+  "heard": null,
+  "reply": "The capital of France is Paris. It's the largest city in Europe and a major cultural, economic, and political center.",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "The capital of France is Paris. It's the largest city in Europe and a major cultural, economic, and political center."
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9882,
+   "silence_ms": 960,
+   "decide_ms": 624.5
+  },
+  "eou_after_speech_ms": 1431,
+  "first_audio_after_turn_end_ms": 568.7,
+  "first_audio_after_speech_ms": 3014,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 510.6
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 12.3,
+  "route": null,
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "zh_open",
+  "said": "给我推荐一部好看的电影吧",
+  "other_sessions": 0,
+  "heard": "给我推荐一好看的电影吧",
+  "reply": "好的，我为您推荐一部电影：《星际穿越》。这部电影由詹姆斯·卡梅隆执导，讲述了人类在宇宙深处探索未知世界的故事。",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "好的，我为您推荐一部电影：《星际穿越》。这部电影由詹姆斯·卡梅隆执导，讲述了人类在宇宙深处探索未知世界的故事。"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9912,
+   "silence_ms": 640,
+   "decide_ms": 300.8
+  },
+  "eou_after_speech_ms": 856,
+  "first_audio_after_turn_end_ms": 582.6,
+  "first_audio_after_speech_ms": 1660,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 491.3
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 22.1,
+  "route": null,
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "zh_intro",
+  "said": "你好，请用一句话介绍一下你自己",
+  "other_sessions": 0,
+  "heard": "你好请用一句话介绍一下你自己",
+  "reply": "你好！我是你的语音助手，很高兴能为你提供帮助。请问有什么我可以帮你的吗？",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "你好！我是你的语音助手，很高兴能为你提供帮助。请问有什么我可以帮你的吗？"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9894,
+   "silence_ms": 800,
+   "decide_ms": 241.2
+  },
+  "eou_after_speech_ms": 989,
+  "first_audio_after_turn_end_ms": 4774.4,
+  "first_audio_after_speech_ms": 5802,
+  "tts": {
+   "engine": "volc",
+   "transport": "http",
+   "ttfb_ms": 5042.4
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 16.2,
+  "route": null,
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "pause",
+  "said": "给我推荐一部 [0.7 s 停顿] 好看的电影吧",
+  "other_sessions": 0,
+  "heard": "给我推荐一部好看的电影吧",
+  "reply": "好的！",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "好的！"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9852,
+   "silence_ms": 800,
+   "decide_ms": 256.2
+  },
+  "eou_after_speech_ms": 990,
+  "first_audio_after_turn_end_ms": 18963.7,
+  "first_audio_after_speech_ms": 20079,
+  "tts": {
+   "engine": "volc",
+   "transport": "http",
+   "ttfb_ms": 19033.3
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 2.9,
+  "route": null,
+  "interrupts": [],
+  "abandoned": [],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "barge_stop",
+  "said": "问海洋趣闻，Rush 开口 1.2 s 后说「等一下，先停一下」",
+  "other_sessions": 0,
+  "interrupt_at_ms": 103000.0,
+  "heard": null,
+  "reply": "Sure! T",
+  "reply_phase": "interrupted",
+  "replies": [
+   {
+    "phase": "interrupted",
+    "text": "Sure! T"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9842,
+   "silence_ms": 800,
+   "decide_ms": 355.7
+  },
+  "eou_after_speech_ms": 1007,
+  "first_audio_after_turn_end_ms": 26.8,
+  "first_audio_after_speech_ms": 2037,
+  "tts": {
+   "engine": "volc",
+   "transport": "http",
+   "ttfb_ms": 50.7
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": null,
+  "route": null,
+  "interrupts": [
+   {
+    "kind": "backchannel",
+    "reaction_ms": null,
+    "duration_ms": 640,
+    "coherence": 0.0
+   },
+   {
+    "kind": "barge_in",
+    "reaction_ms": 838,
+    "duration_ms": null,
+    "coherence": 0.145
+   }
+  ],
+  "abandoned": [
+   {
+    "cause": "echo_rejected",
+    "transcript": null
+   }
+  ],
+  "errors": []
+ },
+ {
+  "model": "rush-0.8b",
+  "case": "backchannel",
+  "said": "Rush 讲话中途「嗯」一声（应继续说）",
+  "other_sessions": 0,
+  "interrupt_at_ms": 138000.0,
+  "heard": "你好请用一句话介绍一下你自己",
+  "reply": "你好！我是你的语音助手，很高兴能为你提供帮助。请问有什么我可以帮你的吗？",
+  "reply_phase": "done",
+  "replies": [
+   {
+    "phase": "done",
+    "text": "你好！我是你的语音助手，很高兴能为你提供帮助。请问有什么我可以帮你的吗？"
+   }
+  ],
+  "premature_ends": 0,
+  "turn_end": {
+   "cause": "semantic",
+   "p_speak": 0.9871,
+   "silence_ms": 640,
+   "decide_ms": 319.1
+  },
+  "eou_after_speech_ms": 997,
+  "first_audio_after_turn_end_ms": 348.2,
+  "first_audio_after_speech_ms": 1389,
+  "tts": {
+   "engine": "volc",
+   "transport": "ws",
+   "ttfb_ms": 374.0
+  },
+  "voice": "爽快思思 (Doubao)",
+  "decode_tps": 23.5,
+  "route": null,
+  "interrupts": [
+   {
+    "kind": "backchannel",
+    "reaction_ms": null,
+    "duration_ms": 320,
+    "coherence": 0.319
+   }
+  ],
+  "abandoned": [],
+  "errors": []
+ }
+]
