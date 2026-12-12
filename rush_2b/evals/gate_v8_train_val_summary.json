@@ -1,0 +1,65 @@
+{
+  "checkpoint": "<ckpt>/audio_causal_gate_v8.pt",
+  "sha256": "a52c78aa99835492166094cc91932ce7d6bc50ee413db1b230176fffc94fd583",
+  "params": 339827,
+  "best_epoch": 28,
+  "train_samples": 9380,
+  "val_samples": 926,
+  "esc50_fold5_dropped": 385,
+  "post_filter_overlap": 0,
+  "v7_baseline_on_v8_val": {
+    "accuracy": 80.99,
+    "macro_f1": 63.11,
+    "per_class": {
+      "<|listen|>": {
+        "precision": 99.85,
+        "recall": 79.04,
+        "f1": 88.24
+      },
+      "<|speak|>": {
+        "precision": 33.85,
+        "recall": 100.0,
+        "f1": 50.58
+      },
+      "<|barge_in|>": {
+        "precision": 34.25,
+        "recall": 96.15,
+        "f1": 50.51
+      }
+    },
+    "esc50_idle_listen_pct": 66.84,
+    "esc50_barge_listen_pct": 87.47,
+    "en_filler_listen_pct": 100.0,
+    "zh_filler_listen_pct": 100.0,
+    "noisy_speech_0db_rec_pct": 0.0,
+    "active_bargein_rec_pct": 94.44
+  },
+  "v8_val_metrics": {
+    "accuracy": 100.0,
+    "macro_f1": 100.0,
+    "per_class": {
+      "<|listen|>": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "<|speak|>": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "<|barge_in|>": {
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "esc50_idle_listen_pct": 100.0,
+    "esc50_barge_listen_pct": 100.0,
+    "en_filler_listen_pct": 100.0,
+    "zh_filler_listen_pct": 100.0,
+    "noisy_speech_0db_rec_pct": 0.0,
+    "active_bargein_rec_pct": 100.0
+  },
+  "elapsed_s": 521.4
+}

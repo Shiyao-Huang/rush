@@ -1,0 +1,46 @@
+{
+  "version": "mtp4_v2_blackwell_32k_multiprompt",
+  "core_safetensors": "<ckpt>/mtp4_head_core.safetensors",
+  "core_sha256": "457a895b0226379f484e57c5c2982a9e1e4679302a8a82dbd73e04241580cedf",
+  "shortlist_ids_npy": "<ckpt>/shortlist_ids.npy",
+  "shortlist_ids_sha256": "ec340529f7ecd38623239b74a9b74fa0b9c0d50e4517cd0d82730c1c0b8e7106",
+  "shortlist_head_fp16_safetensors": "<ckpt>/shortlist_head_fp16.safetensors",
+  "shortlist_head_sha256": "cb6b93f596cd3aef3ec9c4e371b6f9755aaacd71215b997ba45d3039c5cdc95f",
+  "core_params": 3741696,
+  "train_seqs": 35253,
+  "train_onpolicy_rollouts": 747,
+  "val_short_prompt_rollouts": 101,
+  "backbone_frozen": true,
+  "disable_adapter_forgetting": 0.0,
+  "final_rollout_eval": {
+    "shortlist_token_coverage_pct": 97.16,
+    "shortlist_fp16": {
+      "alpha_1_pct": 70.37,
+      "alpha_2_cum_pct": 47.42,
+      "alpha_3_cum_pct": 30.97,
+      "mtp2_mean_toks_per_step": 1.704,
+      "mtp3_mean_toks_per_step": 2.178,
+      "mtp4_mean_toks_per_step": 2.487,
+      "n_positions": 6675
+    },
+    "shortlist_q4": {
+      "alpha_1_pct": 70.28,
+      "alpha_2_cum_pct": 47.15,
+      "alpha_3_cum_pct": 30.83,
+      "mtp2_mean_toks_per_step": 1.703,
+      "mtp3_mean_toks_per_step": 2.174,
+      "mtp4_mean_toks_per_step": 2.483,
+      "n_positions": 6675
+    },
+    "full_248k": {
+      "alpha_1_pct": 70.55,
+      "alpha_2_cum_pct": 47.61,
+      "alpha_3_cum_pct": 31.21,
+      "mtp2_mean_toks_per_step": 1.705,
+      "mtp3_mean_toks_per_step": 2.182,
+      "mtp4_mean_toks_per_step": 2.494,
+      "n_positions": 6675
+    }
+  },
+  "elapsed_s": 913.9
+}

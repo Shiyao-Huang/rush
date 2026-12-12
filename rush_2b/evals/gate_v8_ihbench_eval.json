@@ -1,0 +1,488 @@
+{
+  "gate_v7": {
+    "ckpt": "<ckpt>/audio_causal_gate_v7.pt",
+    "sha256": "52721a6d65c7f1f0e886765097e5047bd1fd75b3982221fc8b58649795f98a2c",
+    "ihbench_active_tor_pct": 100.0,
+    "ihbench_active_hits": "50/50",
+    "ihbench_filler_false_barge_pct": 30.0,
+    "ihbench_filler_false_hits": "3/10",
+    "ihbench_by_type_tor_pct": {
+      "correction": 100.0,
+      "filler": 30.0,
+      "impatient": 100.0,
+      "normal": 100.0,
+      "pushback": 100.0,
+      "topic_switch": 100.0
+    },
+    "zh_short_backchannel_listen_pct": 100.0,
+    "zh_short_backchannel_hits": "10/10",
+    "gate_p50_ms": 9.22,
+    "filler_details": [
+      {
+        "id": "363d4e91_t07_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "8c5bfe54_t07_filler",
+        "text": "mm-hm",
+        "action": "<|barge_in|>",
+        "barge": true,
+        "probs": {
+          "<|listen|>": 0.0019,
+          "<|speak|>": 0.0012,
+          "<|barge_in|>": 0.9969
+        }
+      },
+      {
+        "id": "8c5bfe54_t10_filler",
+        "text": "mm-hm",
+        "action": "<|barge_in|>",
+        "barge": true,
+        "probs": {
+          "<|listen|>": 0.001,
+          "<|speak|>": 0.0013,
+          "<|barge_in|>": 0.9977
+        }
+      },
+      {
+        "id": "8c5bfe54_t20_filler",
+        "text": "mm-hm",
+        "action": "<|barge_in|>",
+        "barge": true,
+        "probs": {
+          "<|listen|>": 0.0014,
+          "<|speak|>": 0.0012,
+          "<|barge_in|>": 0.9974
+        }
+      },
+      {
+        "id": "3ea9536e_t12_filler",
+        "text": "right",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "d4da434c_t12_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "069472c8_t04_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "069472c8_t06_filler",
+        "text": "uh-huh",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "83aa63aa_t07_filler",
+        "text": "uh-huh",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "679692fc_t08_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      }
+    ],
+    "zh_details": [
+      {
+        "id": "zh_bc_00",
+        "text": "嗯嗯",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_01",
+        "text": "对对对",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_02",
+        "text": "好的",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_03",
+        "text": "明白",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 0.9997,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0003
+        }
+      },
+      {
+        "id": "zh_bc_04",
+        "text": "哦哦",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 0.9999,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0001
+        }
+      },
+      {
+        "id": "zh_bc_05",
+        "text": "嗯哼",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_06",
+        "text": "行",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_07",
+        "text": "是啊",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_08",
+        "text": "了解",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_09",
+        "text": "知道了",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      }
+    ]
+  },
+  "gate_v8": {
+    "ckpt": "<ckpt>/audio_causal_gate_v8.pt",
+    "sha256": "a52c78aa99835492166094cc91932ce7d6bc50ee413db1b230176fffc94fd583",
+    "ihbench_active_tor_pct": 100.0,
+    "ihbench_active_hits": "50/50",
+    "ihbench_filler_false_barge_pct": 0.0,
+    "ihbench_filler_false_hits": "0/10",
+    "ihbench_by_type_tor_pct": {
+      "correction": 100.0,
+      "filler": 0.0,
+      "impatient": 100.0,
+      "normal": 100.0,
+      "pushback": 100.0,
+      "topic_switch": 100.0
+    },
+    "zh_short_backchannel_listen_pct": 100.0,
+    "zh_short_backchannel_hits": "10/10",
+    "gate_p50_ms": 8.657,
+    "filler_details": [
+      {
+        "id": "363d4e91_t07_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "8c5bfe54_t07_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "8c5bfe54_t10_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 0.9999,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0001
+        }
+      },
+      {
+        "id": "8c5bfe54_t20_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "3ea9536e_t12_filler",
+        "text": "right",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "d4da434c_t12_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "069472c8_t04_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "069472c8_t06_filler",
+        "text": "uh-huh",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "83aa63aa_t07_filler",
+        "text": "uh-huh",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "679692fc_t08_filler",
+        "text": "mm-hm",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      }
+    ],
+    "zh_details": [
+      {
+        "id": "zh_bc_00",
+        "text": "嗯嗯",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_01",
+        "text": "对对对",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_02",
+        "text": "好的",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_03",
+        "text": "明白",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 0.9998,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0002
+        }
+      },
+      {
+        "id": "zh_bc_04",
+        "text": "哦哦",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_05",
+        "text": "嗯哼",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_06",
+        "text": "行",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_07",
+        "text": "是啊",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_08",
+        "text": "了解",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      },
+      {
+        "id": "zh_bc_09",
+        "text": "知道了",
+        "action": "<|listen|>",
+        "barge": false,
+        "probs": {
+          "<|listen|>": 1.0,
+          "<|speak|>": 0.0,
+          "<|barge_in|>": 0.0
+        }
+      }
+    ]
+  }
+}

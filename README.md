@@ -1,15 +1,46 @@
-# Rush-0.3B
+# Rush — Native Full-Duplex Speech LLMs (`v0.2.0 Rush-2B` & `v0.1.0 Rush-0.3B`)
+
+**Rush** is an Apache-2.0 family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All historical releases (`v0.1.0 / Rush-0.3B`) and new releases (`v0.2.0 / Rush-2B`) remain independently downloadable.**
+
+- **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B` ablations)
+- **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
+
+## Release Selector (`v0.2.0` & `v0.1.0`)
+
+| Version | Model | LLM Params | Best For | Key Audited Metrics (`pure_text_max_abs_diff == 0.0`) | Hugging Face / Assets |
+|---|---|---:|---|---|---|
+| **`v0.2.0`** *(Latest)* | **Rush-2B** (`v8.2-FKL` + `v10-LH` + `Gate v8` + `MTP-4 v2`) | **`2.0B`** | Flagship `≤2B` bilingual multi-turn dialogue, long-horizon memory & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`60.54%`** (> `GLM-4-Voice-9B 60.41%`), **`Volc-42 36/42 (85.71%)`** (> `Sophon-4B-Flash 80.95%`), **`long_horizon_24 15/24 (62.50%)`** (`v10-LH`), `Gate v8` `0.00%` noise FPR (`8.66 ms`), `MTP-3` `75.53 tok/s` (`135.8` peak) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
+| **`v0.1.0`** *(Preserved)* | **Rush-0.3B** (`DualFFN` Stage P1+DAPO) | **`0.32B`** | Ultra-edge `1.1 GB` VRAM / `256 MB` MLX W4 & strong English `MMSU` | FULL `VoiceBench MMSU (n=3,074)` **`44.83%`** (`95% CI 43.1–46.6`), `28.47 ms` TTFT (`4090`), `0.151 ms` `FastReflex`, `0.00%` self-echo FPR | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
+| *Reserved* | Rush-0.8B / Rush-Jev-0.3B / Rush-Jev-0.8B | `0.85B` / `0.32B` | Edge `LS-MOPD` (`Core-3 57.88%`) & Speech-to-Decision (`96%+` 10-way acc) | Weights coming | [Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) · [Rush-Jev-0.3B](https://huggingface.co/swmt/Rush-Jev-0.3B) · [Rush-Jev-0.8B](https://huggingface.co/swmt/Rush-Jev-0.8B) |
+
+## `v0.2.0` (`Rush-2B`) Highlights & `Sophon-Realtime` Comparison
+
+<p align="center">
+  <img src="assets/rush_pareto_frontier.png" alt="Rush-2B and Rush-0.3B Pareto frontier on VoiceBench Core-3 and MMSU" width="900"/>
+</p>
+
+<p align="center">
+  <img src="assets/rush_vs_sophon_multiturn.png" alt="Rush-2B vs Sophon-Realtime (4B-Flash / 32B-Flash) multi-turn spoken dialogue comparison" width="900"/>
+</p>
+
+Same-protocol comparison (`decode_contract.json` `3ca276f8...`, `rush_2b/evals/`, `pure_text_max_abs_diff == 0.0`):
+
+| Model | Active Params | `Volc-22 Common` | `Volc-20 Edge` | **`Volc-42` Total** | `Free-16 Common` | `Free-16 Male` | **`Free-32` Total** | `VoiceBench Core-3 FULL (n=4,049)` | **`long_horizon_24` (Stateful)** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Sophon-Realtime-4B-Flash`** | `4.0B` | `17/22` (`77.27%`) | `17/20` (`85.00%`) | `34/42` (`80.95%`) | `10/16` (`62.50%`) | `11/16` (`68.75%`) | `21/32` (`65.62%`) | `72.5%` *(n=200, `18.12/B`)* | N/R |
+| **`Sophon-Realtime-32B-Flash`** | `32.0B` | `20/22` (`90.91%`) | `17/20` (`85.00%`) | `37/42` (`88.10%`) | `15/16` (`93.75%`) | `16/16` (`100.0%`) | `31/32` (`96.88%`) | `69.5%` *(n=200, `2.17/B`)* | N/R |
+| **`Rush-2B v8.2-FKL`** (`adapter/`) | **`2.0B`** | **`19/22` (`86.36%`)** | **`17/20` (`85.00%`)** | **`36/42` (`85.71%`)** | **`14/16` (`87.50%`)** | `6/16` (`37.50%`) | `20/32` (`62.50%`) | **`60.54%`** (`OBQA 52.53% / Adv 93.08% / MMSU 36.01%`) | `12/24` (`50.00%`) |
+| **`Rush-2B v10-LH`** (`variants/v10-long-horizon/`) | **`2.0B`** | **`19/22` (`86.36%`)** | **`17/20` (`85.00%`)** | **`36/42` (`85.71%`)** | `10/16` (`62.50%`) | `4/16` (`25.00%`) | `14/32` (`43.75%`) | **`60.20%`** (`OBQA 52.09% / Adv 92.12% / MMSU 36.40%`) | **`15/24` (`62.50%`, resume `6/6`)** |
+
+See [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) for full `Gate v8`, `MTP-4 v2`, honest limitations (`22–30s` English `MMSU` & `Free-16 Male` `2B` ceiling), and training corpus provenance disclosure, and [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) for the complete 6-pillar engineering methodology.
+
+---
+
+# Rush-0.3B (`v0.1.0` — Preserved)
 
 Rush-0.3B is a 0.32B native full-duplex speech language model for consumer GPUs and on-device use. The architecture is residual DualFFN: a frozen text LLM plus a trainable audio path, so pure-text tokens satisfy `pure_text_max_abs_diff == 0.0`.
 
-This repository is the public landing page for v0.1.0. Trained weights for Rush-0.3B are on [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B/tree/main). The model card is [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B); the interactive landing is [swmt/rush](https://huggingface.co/spaces/swmt/rush). The family collection is [Rush](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5). The page is English-first.
-
-| Model | Role | Hugging Face |
-|---|---|---|
-| **Rush-0.3B** | Full-duplex speech (v0.1.0 lead) | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
-| Rush-0.8B | Full-duplex speech | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
-| Rush-Jev-0.3B | Speech-to-decision | [swmt/Rush-Jev-0.3B](https://huggingface.co/swmt/Rush-Jev-0.3B) |
-| Rush-Jev-0.8B | Speech-to-decision | [swmt/Rush-Jev-0.8B](https://huggingface.co/swmt/Rush-Jev-0.8B) |
+This section preserves the complete `v0.1.0` release documentation. Trained weights for Rush-0.3B are on [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B/tree/main). The model card is [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B); the interactive landing is [swmt/rush](https://huggingface.co/spaces/swmt/rush). The family collection is [Rush](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5). The page is English-first.
 
 ## VoiceBench MMSU Pareto
 

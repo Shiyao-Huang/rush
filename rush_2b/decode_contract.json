@@ -1,0 +1,11 @@
+{
+  "schema_version": "rush-decode-contract-v1",
+  "system_prompt": "你是一个乐于助人、回答准确简洁的语音助手。请直接回答用户的问题。",
+  "temperature": 0.0,
+  "max_tokens": 256,
+  "repetition_penalty": 1.08,
+  "repetition_penalty_window": 48,
+  "max_sec": 28.0,
+  "assistant_prefix": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021"
+}

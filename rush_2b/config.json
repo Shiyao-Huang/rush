@@ -1,0 +1,82 @@
+{
+  "pretty_name": "Rush-2B",
+  "version": "0.2.0",
+  "status": "v0.2.0",
+  "license": "apache-2.0",
+  "base_model": "Qwen/Qwen3.5-2B",
+  "audio_encoder": "Qwen/Qwen3-ASR-0.6B (frozen frontend)",
+  "architecture": "Rush2BNativeDuplexLM",
+  "active_params_b": 2.0,
+  "pure_text_max_abs_diff": 0.0,
+  "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+  "primary_champion": {
+    "name": "Rush-2B v8.2-FKL",
+    "dir": "adapter",
+    "voicebench_core3_macro_pct": 60.54,
+    "volc42_pct": 85.71,
+    "free32_pct": 62.5,
+    "long_horizon_24_stateful_pct": 50.0,
+    "weights": {
+      "connector_safetensors": {
+        "file": "adapter/connector.safetensors",
+        "sha256": "ba5d30e7212eae13b84e7d33b0530d6c12b32de8646510f43d643f60d058797b"
+      },
+      "audio_lora_safetensors": {
+        "file": "adapter/audio_lora/adapter_model.safetensors",
+        "sha256": "30ec6b2a7970e156b8da9c0ed5110c197151302e1d3357309f116e4990e6f55a"
+      },
+      "llm_lora_safetensors": {
+        "file": "adapter/llm_lora/adapter_model.safetensors",
+        "sha256": "84aca7f2b81329a79a6c10596ff5fc42a68450ea3bb6e479ca22d993839995f0"
+      },
+      "llm_lora_mlx_safetensors": {
+        "file": "adapter/llm_lora_mlx/adapters.safetensors",
+        "sha256": "4eae9969e8359c7d693db90cc983d1a37cef075e928714a7f2a36caf0ccbcdeb"
+      }
+    }
+  },
+  "variants": {
+    "v10-long-horizon": {
+      "name": "Rush-2B v10 Stage 10A FKL",
+      "dir": "variants/v10-long-horizon",
+      "voicebench_core3_macro_pct": 60.2,
+      "volc42_pct": 85.71,
+      "free32_pct": 43.75,
+      "long_horizon_24_stateful_pct": 62.5,
+      "weights": {
+        "connector_safetensors": {
+          "file": "variants/v10-long-horizon/connector.safetensors",
+          "sha256": "81f1d20d0c930ea74ee3b5130bfff236380e1d55d839fe928ec2c830a280df55"
+        },
+        "audio_lora_safetensors": {
+          "file": "variants/v10-long-horizon/audio_lora/adapter_model.safetensors",
+          "sha256": "158e70e5757d2053d3aa2ff9627a5d9818f3aedba158ed92711e240aa6029a12"
+        },
+        "llm_lora_safetensors": {
+          "file": "variants/v10-long-horizon/llm_lora/adapter_model.safetensors",
+          "sha256": "1aaa75f01cbb0ab2303bb29d7d0ce39e0aeb9f1fe789cda41a218771176ae708"
+        },
+        "llm_lora_mlx_safetensors": {
+          "file": "variants/v10-long-horizon/llm_lora_mlx/adapters.safetensors",
+          "sha256": "849ff10d847415b9b53ec0ba1bd5ce4aefa2e3142c90807f3d089f0b4b097be2"
+        }
+      }
+    }
+  },
+  "components": {
+    "gate_v8": {
+      "file": "gate_v8/audio_causal_gate_v8.pt",
+      "sha256": "a52c78aa99835492166094cc91932ce7d6bc50ee413db1b230176fffc94fd583",
+      "params": 339827
+    },
+    "mtp4_v2": {
+      "core_file": "mtp4_v2/mtp4_head_core.safetensors",
+      "core_sha256": "457a895b0226379f484e57c5c2982a9e1e4679302a8a82dbd73e04241580cedf",
+      "shortlist_head_file": "mtp4_v2/shortlist_head_fp16.safetensors",
+      "shortlist_head_sha256": "cb6b93f596cd3aef3ec9c4e371b6f9755aaacd71215b997ba45d3039c5cdc95f",
+      "shortlist_ids_file": "mtp4_v2/shortlist_ids.npy",
+      "shortlist_ids_sha256": "ec340529f7ecd38623239b74a9b74fa0b9c0d50e4517cd0d82730c1c0b8e7106",
+      "core_params": 3741696
+    }
+  }
+}

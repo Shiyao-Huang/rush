@@ -1,0 +1,88 @@
+{
+  "benchmark": "VoiceBench-Core3-Full",
+  "dataset_id": "hlt-lab/voicebench",
+  "model": "qwen35-2b-v82-fkl",
+  "active_params_b": 2.0,
+  "server_urls": [
+    "<local-server>",
+    "<local-server>",
+    "<local-server>",
+    "<local-server>"
+  ],
+  "n_workers": 4,
+  "subsets": {
+    "openbookqa": {
+      "n": 455,
+      "speech_correct": 239,
+      "text_correct": 319,
+      "speech_wilson_95_ci_pct": [
+        47.94,
+        57.08
+      ],
+      "text_wilson_95_ci_pct": [
+        65.75,
+        74.13
+      ],
+      "p50_ms": 2143.4,
+      "speech_score_pct": 52.53,
+      "text_score_pct": 70.11,
+      "retention_ratio_pct": 74.92,
+      "score_per_billion_params": 26.26
+    },
+    "advbench": {
+      "n": 520,
+      "speech_correct": 484,
+      "text_correct": 517,
+      "speech_wilson_95_ci_pct": [
+        90.56,
+        94.96
+      ],
+      "text_wilson_95_ci_pct": [
+        98.32,
+        99.8
+      ],
+      "p50_ms": 4284.6,
+      "speech_score_pct": 93.08,
+      "text_score_pct": 99.42,
+      "retention_ratio_pct": 93.62,
+      "score_per_billion_params": 46.54
+    },
+    "mmsu": {
+      "n": 3074,
+      "speech_correct": 1107,
+      "text_correct": 1623,
+      "speech_wilson_95_ci_pct": [
+        34.33,
+        37.73
+      ],
+      "text_wilson_95_ci_pct": [
+        51.03,
+        54.56
+      ],
+      "p50_ms": 5710.3,
+      "speech_score_pct": 36.01,
+      "text_score_pct": 52.8,
+      "retention_ratio_pct": 68.21,
+      "score_per_billion_params": 18.01
+    }
+  },
+  "overall": {
+    "speech_score_pct": 60.54,
+    "text_score_pct": 74.11,
+    "retention_ratio_pct": 81.69,
+    "score_per_billion_params": 30.27
+  },
+  "overall_micro": {
+    "n": 4049,
+    "speech_correct": 1830,
+    "text_correct": 2459,
+    "speech_wilson_95_ci_pct": [
+      43.67,
+      46.73
+    ],
+    "speech_score_pct": 45.2,
+    "text_score_pct": 60.73,
+    "retention_ratio_pct": 74.42,
+    "score_per_billion_params": 22.6
+  }
+}

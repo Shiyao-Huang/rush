@@ -1,0 +1,398 @@
+{
+  "gate_v7": {
+    "idle_eou_mode": {
+      "benchmark": "World-Noise-Verification-Gate-v1",
+      "frozen_eval_only": true,
+      "zero_cc_by_nc_enforced": true,
+      "seed": 2026,
+      "model_name": "gate_v7_idle_eou_mode",
+      "manifest_sha256": "16a578d61c696765115b87420881a91af0c54ba050dd3544fe02cfa9a4d6cba3",
+      "n_per_cell": 16,
+      "headline": {
+        "mean_recall_8db_pct": 100.0,
+        "mean_recall_3db_pct": 100.0,
+        "mean_recall_0db_pct": 100.0,
+        "noise_only_fpr_pct": 23.44,
+        "p50_latency_ms": 8.661,
+        "p95_latency_ms": 8.959
+      },
+      "environments": {
+        "office_typing_fan": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "cafe_babble": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "home_tv": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "street_commute": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        }
+      },
+      "noise_only_false_trigger": {
+        "total_trials": 64,
+        "false_triggers": 15,
+        "overall_fpr_pct": 23.44,
+        "per_environment_fpr_pct": {
+          "office_typing_fan": 12.5,
+          "cafe_babble": 62.5,
+          "home_tv": 0.0,
+          "street_commute": 18.75
+        }
+      }
+    },
+    "barge_in_mode": {
+      "benchmark": "World-Noise-Verification-Gate-v1",
+      "frozen_eval_only": true,
+      "zero_cc_by_nc_enforced": true,
+      "seed": 2026,
+      "model_name": "gate_v7_barge_in_mode",
+      "manifest_sha256": "16a578d61c696765115b87420881a91af0c54ba050dd3544fe02cfa9a4d6cba3",
+      "n_per_cell": 16,
+      "headline": {
+        "mean_recall_8db_pct": 100.0,
+        "mean_recall_3db_pct": 100.0,
+        "mean_recall_0db_pct": 100.0,
+        "noise_only_fpr_pct": 10.94,
+        "p50_latency_ms": 8.682,
+        "p95_latency_ms": 8.805
+      },
+      "environments": {
+        "office_typing_fan": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "cafe_babble": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "home_tv": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "street_commute": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        }
+      },
+      "noise_only_false_trigger": {
+        "total_trials": 64,
+        "false_triggers": 7,
+        "overall_fpr_pct": 10.94,
+        "per_environment_fpr_pct": {
+          "office_typing_fan": 0.0,
+          "cafe_babble": 25.0,
+          "home_tv": 0.0,
+          "street_commute": 18.75
+        }
+      }
+    }
+  },
+  "gate_v8": {
+    "idle_eou_mode": {
+      "benchmark": "World-Noise-Verification-Gate-v1",
+      "frozen_eval_only": true,
+      "zero_cc_by_nc_enforced": true,
+      "seed": 2026,
+      "model_name": "gate_v8_idle_eou_mode",
+      "manifest_sha256": "16a578d61c696765115b87420881a91af0c54ba050dd3544fe02cfa9a4d6cba3",
+      "n_per_cell": 16,
+      "headline": {
+        "mean_recall_8db_pct": 98.44,
+        "mean_recall_3db_pct": 100.0,
+        "mean_recall_0db_pct": 98.44,
+        "noise_only_fpr_pct": 0.0,
+        "p50_latency_ms": 8.668,
+        "p95_latency_ms": 9.122
+      },
+      "environments": {
+        "office_typing_fan": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "cafe_babble": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "home_tv": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 93.75
+          }
+        },
+        "street_commute": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 93.75
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        }
+      },
+      "noise_only_false_trigger": {
+        "total_trials": 64,
+        "false_triggers": 0,
+        "overall_fpr_pct": 0.0,
+        "per_environment_fpr_pct": {
+          "office_typing_fan": 0.0,
+          "cafe_babble": 0.0,
+          "home_tv": 0.0,
+          "street_commute": 0.0
+        }
+      }
+    },
+    "barge_in_mode": {
+      "benchmark": "World-Noise-Verification-Gate-v1",
+      "frozen_eval_only": true,
+      "zero_cc_by_nc_enforced": true,
+      "seed": 2026,
+      "model_name": "gate_v8_barge_in_mode",
+      "manifest_sha256": "16a578d61c696765115b87420881a91af0c54ba050dd3544fe02cfa9a4d6cba3",
+      "n_per_cell": 16,
+      "headline": {
+        "mean_recall_8db_pct": 100.0,
+        "mean_recall_3db_pct": 100.0,
+        "mean_recall_0db_pct": 100.0,
+        "noise_only_fpr_pct": 0.0,
+        "p50_latency_ms": 8.664,
+        "p95_latency_ms": 8.914
+      },
+      "environments": {
+        "office_typing_fan": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "cafe_babble": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "home_tv": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        },
+        "street_commute": {
+          "snr_8db": {
+            "n": 16,
+            "snr_db": 8.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_3db": {
+            "n": 16,
+            "snr_db": 3.0,
+            "foreground_recall_pct": 100.0
+          },
+          "snr_0db": {
+            "n": 16,
+            "snr_db": 0.0,
+            "foreground_recall_pct": 100.0
+          }
+        }
+      },
+      "noise_only_false_trigger": {
+        "total_trials": 64,
+        "false_triggers": 0,
+        "overall_fpr_pct": 0.0,
+        "per_environment_fpr_pct": {
+          "office_typing_fan": 0.0,
+          "cafe_babble": 0.0,
+          "home_tv": 0.0,
+          "street_commute": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "rush-2b-pure-text-zero-forgetting-v1",
+  "mechanism": "Frozen Qwen/Qwen3.5-2B backbone; speech pathway isolated in LoRA + connector; pure-text path runs with disable_adapter() guaranteeing bit-exact identical logits.",
+  "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+  "pure_text_forgetting_audit": {
+    "waves_checked": 11,
+    "max_abs_diff_across_waves": 0.0,
+    "all_zero_forgetting": true
+  },
+  "multiturn_train_serve_parity": {
+    "status": "MULTITURN_TRAIN_SERVE_PARITY_PASS",
+    "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+    "total_tokens_compared": 150,
+    "audio_placeholder_tokens": 18,
+    "exact_token_id_match": true,
+    "sliding_window_evicted_early_history": [
+      {
+        "role": "user",
+        "content": "我叫林海，确认码8842。"
+      },
+      {
+        "role": "assistant",
+        "content": "收到，林海，确认码8842。"
+      }
+    ],
+    "remaining_window_turns": 2,
+    "v82_fkl_disable_adapter_max_abs_diff": 0.0
+  },
+  "candidates_verified": {
+    "rush_2b_v82_fkl": {
+      "pure_text_max_abs_diff": 0.0,
+      "pure_text_sanity_4of4": {
+        "passed": 4,
+        "total": 4
+      },
+      "connector_sha256": "ba5d30e7212eae13",
+      "llm_lora_sha256": "84aca7f2b81329a7"
+    },
+    "rush_2b_v10_stage10a_fkl": {
+      "pure_text_max_abs_diff": 0.0,
+      "pure_text_sanity_4of4": {
+        "passed": 4,
+        "total": 4
+      },
+      "connector_sha256": "81f1d20d0c930ea7",
+      "llm_lora_sha256": "1aaa75f01cbb0ab2"
+    }
+  }
+}

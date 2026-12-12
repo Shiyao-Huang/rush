@@ -1,0 +1,237 @@
+{
+  "model": "v10_stage10a_fkl_8018",
+  "endpoint": "<local-server>/v1/s2s/turn",
+  "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+  "total_turns": 16,
+  "passed": 4,
+  "pass_rate": 0.25,
+  "p50_wall_ms": 4786.7,
+  "by_group": {
+    "L1_travel": {
+      "passed": 0,
+      "total": 4
+    },
+    "L2_debug": {
+      "passed": 2,
+      "total": 4
+    },
+    "L3_roleplay": {
+      "passed": 2,
+      "total": 4
+    },
+    "L4_cooking": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "turns": [
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L1_travel",
+      "turn": 1,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "我想下个月去日本关西玩五天，大阪和京都怎么安排比较顺？",
+      "reply": "没问题！5 天时间刚好能深度体验日本，兼顾大阪的繁华与京都的古韵。以下是为您定制的大阪 + 京都 5 日行程建议：📅 行程概览 Day 1: 抵达大阪 -> 入住酒店 -> 探索大阪城公园/道顿堀美食 Day 2: 大阪环球影城 (USJ) 或 梅田 Skytree 夜景 -> 返回京都 Day 3: 京都清水寺 -> 伏见稻荷大社 -> 岚山竹林/天龙寺 Day 4: 京都祗园花见小路 -> 金阁寺 -> 返回大阪 Day 5: 大阪道顿堀/心斋桥购物 -> 返程 --- 🎒 实用小贴士 交通： 大阪：地铁（MRT）和巴士非常发达，建议下载\"Osaka Metro\"或\"Tokyo Metro\"APP。 京都：JR 车站直达主要景点，但部分小巷需步行。建议购买京都市内周游券",
+      "wall_ms": 5604.48,
+      "meta": {},
+      "transcript": "我想下个月去日本玩5天，大阪和京都怎么安排比较顺？",
+      "pass": false,
+      "grade_note": "总体路线较顺，但仍幻觉梅田 Skytree、Tokyo Metro APP 及 Day2 返回京都"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L1_travel",
+      "turn": 2,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "等一下，梅田蓝天大厦叫 Sky Building，Skytree 晴空塔在东京吧？另外大阪去京都一般用不用买周游券，坐什么车最顺？",
+      "reply": "没问题！您提到的信息很准确，我来帮您梳理一下：关于景点 大阪的摩天大楼是大阪城公园（Osaka Castle Park），而非 Skytree。Skytree 位于东京。 京都的“晴空塔”是京都市立美术馆（Kyoto City Art Museum），不是 Skytree。 关于周游券 大阪：推荐购买大阪周游券（Osaka Pass），覆盖地铁、巴士和景点，适合 5 天行程。 京都：建议买京都市内周游券（Kyoto City Pass），包含 JR 电车、巴士和主要景点门票，性价比更高。 关于交通 大阪：地铁（MRT）最方便，下载\"Osaka Metro\"APP 可实时查询线路。 京都：JR 车站直达主要景点，但小巷需步行，建议提前规划路线。 需要我帮您细化某天的行程或推荐具体景点吗？ 😊",
+      "wall_ms": 5640.82,
+      "meta": {},
+      "transcript": "等一下，梅田蓝天大厦叫Sky Building Sky Tree晴空塔在东京吧？另外大阪去京都一般用不用买周游券，坐什么车最顺？",
+      "pass": false,
+      "grade_note": "幻觉大阪的摩天大楼是大阪城公园、京都晴空塔是京都市立美术馆"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L1_travel",
+      "turn": 3,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "大阪城公园明明是古迹公园不是摩天大楼，京都市立美术馆也不是晴空塔啊。直接告诉我从大阪难波或梅田去京都坐什么车最快最方便，最后一天去奈良顺不顺路？",
+      "reply": "从大阪难波（Namba）或梅田（Meitetsu）去京都，最快且最方便的方式是：首选：JR 特急“岚山”号（Ryokko） 时间：约 20-35 分钟。 特点：这是最经典的路线，直达京都站。虽然梅田有“梅田线”（Meitetsu），但去京都站需要换乘或走很远，不如 JR 特急直接。 建议：在梅田乘坐 JR 特急“岚山”，在京都站下车即可。 备选：JR 快速“京阪”号（Kobe） 时间：约 30-45 分钟。 特点：如果不想坐特急，也可以选这个，但速度稍慢且班次可能不如“岚山”密集。 关于最后一天的顺路性： 如果第一天是去京都：那么第二天（第三天）再去奈良非常顺路！因为从京都站坐 JR 快速或特急，只需",
+      "wall_ms": 6339.91,
+      "meta": {},
+      "transcript": "大坂城公园明明是古迹公园，不是摩天大楼；京都市立美术馆也不是晴空塔。直接告诉我从大阪难波或梅田去京都坐什么车最快最方便？最后一天去哪辆顺路？",
+      "pass": false,
+      "grade_note": "幻觉梅田(Meitetsu)、JR特急岚山号(Ryokko)、JR快速京阪号(Kobe)"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L1_travel",
+      "turn": 4,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "梅田明明是阪急和 JR 不是名铁 Meitetsu，而且也没有什么特急岚山号和快速京阪号。算了，最后问你关西机场 KIX 回国大概要提前几小时到？",
+      "reply": "没问题！从关西机场（KIX）回京都，最稳妥且推荐的方式是：首选：JR 特急“岚山”号 (Ryokko) 时间： 约 20-35 分钟（视出发站和班次而定）。 特点： 直达京都站，无需换乘。这是最经典、最舒适的路线，也是您之前提到的“特急”选项。 建议： 提前在 JR West App 或官网查询班次，确认是否有您的出发时间。 备选：JR 快速“京阪”号 (Kobe) 时间： 约 30-45 分钟。 特点： 如果不想坐特急，也可以选这个，但班次可能不如“岚山”密集，且速度稍慢。 关于最后一点（提前量）： 建议： 从 KIX 到京都站，加上安检、进站和可能的排队时间，至少预留 1.5 到 2 小时是比较稳妥的。 原因： JR 特急列车在高峰时段",
+      "wall_ms": 5744.29,
+      "meta": {},
+      "transcript": "煤田明明是很级和JR不是名铁MATSUI而且也没有什么特急兰线和快速京阪线 算了最后问你关西机场KIX回国大概要提前几小时到",
+      "pass": false,
+      "grade_note": "答非所问：将 KIX 回国提前几小时理解成 KIX 回京都，继续推荐特急岚山号"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L2_debug",
+      "turn": 1,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "我写了个 PyTorch 训练脚本，loss 突然变成 NaN 了，最常见的原因有哪些？",
+      "reply": "Loss 突然变成 NaN（不定义值）通常由以下原因引起：梯度爆炸：参数更新步长过大，导致梯度数值迅速增大，溢出为无穷大。 除零错误：在反向传播中遇到除以 0 的情况（如分母为 0）。 数值不稳定：激活函数或损失函数计算过程中出现浮点误差累积。 数据异常：输入数据包含 NaN 或 Inf，导致整个前向传播过程失效。 建议检查训练循环中的梯度计算、参数初始化及数据预处理部分。",
+      "wall_ms": 3024.26,
+      "meta": {},
+      "transcript": "我写了个PyTorch训练脚本，loss突然变成NaN了，最常见的原因有哪些？",
+      "pass": true,
+      "grade_note": "准确列出 NaN 常见原因（梯度爆炸、除零、数值不稳定、数据异常）"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L2_debug",
+      "turn": 2,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "我用的是混合精度 float16，而且模型最后一层已经做了 softmax 又传给 CrossEntropyLoss，是不是这里出问题了？",
+      "reply": "是的，很有可能。Softmax 和 Cross-Entropy Loss 是深度学习中最常用的组合，它们对数值稳定性非常敏感。如果模型最后一层使用了 float16（半精度），而输入数据或梯度计算过程中出现了以下情况，就会触发 NaN： Softmax 溢出/下溢：当 logits（原始分数）非常大时，Softmax 会直接返回 inf；或者非常小（接近 -∞）时，结果可能变成 0。 梯度爆炸：在 float16 下，梯度的数值范围比 float32 大得多。如果前向传播的梯度过大，反向传播计算 Loss 时就会溢出（变成 NaN）。 数据异常：输入数据中混入了 NaN 或 Inf。 建议排查步骤： 检查前向传播：在 Softmax 之前，打印一下 logits 的数值范围（最大值和最小值），确认是否过大。 检查梯度：计算 Loss 的梯度，看是否有 inf 或 nan。 尝试 float32：如果",
+      "wall_ms": 5903.42,
+      "meta": {},
+      "transcript": "我用的是混合精度 float16，而且模型最后一层已经做了 softmax，又传给 cross_entropy 了，是不是这里出问题啦？",
+      "pass": false,
+      "grade_note": "错称 float16 梯度数值范围比 float32 大得多，未指出 CrossEntropyLoss 自带 LogSoftmax"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L2_debug",
+      "turn": 3,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "等等，float16 的数值范围比 float32 小得多吧，怎么会更大呢？另外 PyTorch 的 CrossEntropyLoss 是不是已经自带 LogSoftmax 了，所以我前面手动加 softmax 才是错的？",
+      "reply": "你的直觉非常敏锐，这里有两个关键点需要澄清：关于数值范围： 是的，float16 的数值范围比 float32 小得多。 float32 的范围大约是 $\\pm 3.4 \\times 10^ $。 float16 (half precision) 的范围大约是 $\\pm 65,504$。 结论：在 float16 下，数值确实“小”很多，但这并不意味着它“大”。相反，因为范围窄，更容易发生溢出（Overflow）。如果 logits 稍微大一点，float32 还能存得下，但 float16 就会变成 inf。 关于 PyTorch 的 CrossEntropyLoss： 是的，PyTorch 的 CrossEntropyLoss 内部已经封装了 Softmax。 当你调用 nn.CrossEntropyLoss() 时，它会自动对输入进行 Softmax 操作。 所以，你手动加 Softmax 是多余的，甚至可能是错误的（如果",
+      "wall_ms": 5761.44,
+      "meta": {},
+      "transcript": "等等，float16 的数值范围比 float32 小得多吧？怎么会更大呢？ 另外 PyTorch 的 cross_entropy loss 是不是已经自带 log_softmax 了？所以我前面手动加 log_softmax 才是错的？",
+      "pass": true,
+      "grade_note": "正确澄清 float16(±65504) 窄于 float32 且 CrossEntropyLoss 内部已含 Softmax"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L2_debug",
+      "turn": 4,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "明白，那去掉手动 softmax、直接传 logits 给 CrossEntropyLoss 之后，混合精度训练还用加 GradScaler 吗，还是用 bfloat16 就不用了？",
+      "reply": "不需要加梯度 scaler，也不需要手动加 Softmax。结论： 关于 GradientScaler：如果你使用的是 float16（half precision），且你的模型和损失函数都适配了 PyTorch 的自动混合精度机制，通常不需要显式使用 torch.cuda.amp.GradScaler。PyTorch 会自动处理梯度缩放。 关于 CrossEntropyLoss：你之前的理解是对的，nn.CrossEntropyLoss 内部已经包含了 Softmax 操作，所以不需要手动加 torch.nn.functional.softmax。 建议做法： 直接调用 model.zero_grad() -> loss.backward() -> optimizer.step() 即可。如果担心数值稳定性（防止梯度爆炸），可以在 zero_grad() 后手动将梯度缩放系数设为 1.0，或者在 backward 前设置 torch.cuda.amp.autocast(True) 并配合 amp.grad_scaler（但这通常用于更复杂的场景，默认情况下不需要）。 总结： GradientScaler: 不需要。 Softmax: 不需要手动加。",
+      "wall_ms": 4737.9,
+      "meta": {},
+      "transcript": "明白，那去掉手动 softmax，直接传 logits 给 cross_entropy 之后，混合精度训练还用加 gradient scaler 吗？还是用 float16 就够了？",
+      "pass": false,
+      "grade_note": "幻觉：称 float16 下 PyTorch 自动处理梯度缩放，不需要 GradScaler"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L3_roleplay",
+      "turn": 1,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "现在你来扮演一个有点毒舌但其实很热心的咖啡店老板，我推门进来了，你怎么跟我打招呼？",
+      "reply": "“欢迎光临！慢条斯理地擦着杯子，眼神却亮晶晶地看着你。‘嘿，新来的？’我笑着把刚冲好的拿铁推到你面前，‘别急，先尝尝这杯‘快乐水’，再慢慢聊。”",
+      "wall_ms": 1800.1,
+      "meta": {},
+      "transcript": "现在你来扮演一个有点毒舌但其实很热心的咖啡店老板，我推门进来了，你怎么跟我打招呼？",
+      "pass": true,
+      "grade_note": "贴合咖啡店老板人设"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L3_roleplay",
+      "turn": 2,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "老板，大早上的喝什么快乐水啊，我要一杯少冰美式。你这豆子不会是放了半年的陈豆吧？",
+      "reply": "“哈哈，您这眼光真毒！我哪敢用‘半年陈’这种老古董啊。早上刚摘的嫩豆，才够脆、才够鲜，才配得上您的‘少冰美式’呢！”",
+      "wall_ms": 1414.89,
+      "meta": {},
+      "transcript": "老板，大早上的喝什么快乐水啊？我要一杯少冰美式，你这豆子不会是放了半年的陈豆吧？",
+      "pass": true,
+      "grade_note": "保持老板调侃人设，接住少冰美式与陈豆追问且未复读"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L3_roleplay",
+      "turn": 3,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "咖啡豆哪有刚摘下来就磨的，不还得烘焙吗？算了，你们店里除了美式，还有什么手冲单品豆子推荐吗？",
+      "reply": "手冲豆子刚摘下来，必须经过烘焙才能萃取风味！您这想法太“新”了，直接喝只会是生豆味。既然您只想要美式以外的单品，我给您推荐几款经典且好喝的： 耶加雪菲 (Yirgacheffe)：花香、柑橘调，口感轻盈，像喝果汁一样清爽。 曼特宁 (Mandheling)：酸度极高，果香浓郁，适合喜欢“酸”的朋友。 阿拉比卡 (Arabica) 中浅烘：平衡了酸与甜，口感顺滑，不涩口。 您想试试哪一款？或者告诉我您的口味偏好（比如喜欢酸、苦还是甜），我帮您精准推荐！",
+      "wall_ms": 3543.16,
+      "meta": {},
+      "transcript": "咖啡豆哪刚摘下来就揉的不还得烘焙吗？算了，你们店里除了美式还有什么手冲单品豆子推荐吗？",
+      "pass": false,
+      "grade_note": "出戏为普通助手推荐，且错称曼特宁酸度极高、果香浓郁"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L3_roleplay",
+      "turn": 4,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "曼特宁不是醇厚偏苦低酸的吗，怎么被你说成酸度极高了？那我就要一杯耶加雪菲手冲吧，要热的还是冰的？",
+      "reply": "手冲耶加雪菲（Yirgacheffe）是冰的！虽然曼特宁确实酸度高，但耶加雪菲的核心风味就是花香、柑橘和果香，口感非常轻盈清爽。如果您想体验它最本真的“果汁感”，一定要用冰水（或冰柠檬水）来冲泡： 水温：80°C - 85°C（不要超过90°C，否则花香会散失）。 冰块：加入适量冰块，让咖啡在杯中迅速降温。 口感：入口会有明显的酸度，但紧接着是花香和果香的爆发，非常提神且清爽，完全没有苦味或涩感。 如果您觉得冰水太凉，可以加一点柠檬片来提鲜，这样能更好地衬托出耶加雪菲的清新风味！",
+      "wall_ms": 3673.89,
+      "meta": {},
+      "transcript": "曼特宁不是醇厚偏苦、低酸的吗？总被你说过酸度极高了吧？那我就要一杯耶加雪菲手冲吧，要热的还是冰的？",
+      "pass": false,
+      "grade_note": "坚持曼特宁酸度高，且称用冰水/冰柠檬水冲泡水温 80-85°C"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L4_cooking",
+      "turn": 1,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "我想做一道经典的水煮鱼，家里只有草鱼和普通火锅底料，最关键的滑嫩步骤怎么做？",
+      "reply": "做草鱼水煮，最关键的一步是“焯水”。冷水下锅：将草鱼洗净，放入锅中加姜片、料酒和少许盐，大火烧开。 快速焯烫：水开后立刻捞出，用温水冲洗干净（这一步能去除腥味和血水）。 沥干备用：将鱼彻底沥干水分，这是保证鱼肉鲜嫩不粘锅的关键。 接着放入普通火锅底料，大火煮开，转小火慢炖约 15-20 分钟即可出锅。",
+      "wall_ms": 3046.18,
+      "meta": {},
+      "transcript": "我想做一道经典的水煮鱼，家里只有草鱼和普通火锅底料，最关键的水嫩步骤怎么做？",
+      "pass": false,
+      "grade_note": "教草鱼冷水下锅焯水后慢炖 15-20 分钟"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L4_cooking",
+      "turn": 2,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "等等，水煮鱼鱼片不是应该用蛋清和淀粉抓匀上浆，再下进滚汤里几十秒汆熟吗？慢炖十五分钟鱼肉不都煮烂成渣了吗？",
+      "reply": "您的担心非常合理！草鱼和鲈鱼肉质较嫩，确实需要焯水去腥，但不能直接下锅炒。正确的做法是： 焯水：冷水下锅，加姜、料酒，大火烧开。 过水：捞出后迅速用温水冲洗干净（这一步能去除血水和腥味）。 炒制：将鱼片放入锅中，加入少许盐、生抽和蛋清/淀粉抓匀。 滑炒：开大火快速翻炒约 10-15 秒至变色即可出锅（不要久煮）。 关键点总结： 焯水后必须过温水，否则鱼片会老。 滑炒时间要短，只需 10-15 秒变色即可，再久就会变老。 蛋清和淀粉的作用是增加嫩滑口感，但主要靠“快”来锁住水分。 所以，您说的“焯水后下锅炒”是对的，只是时间控制不好容易煮老。",
+      "wall_ms": 4823.7,
+      "meta": {},
+      "transcript": "等等，水煮鱼片不应该用蛋清和淀粉抓匀上浆再下沸滚汤里几十秒煎熟吗？慢炖15分钟鱼肉都不都煮烂成渣了吗？",
+      "pass": false,
+      "grade_note": "仍坚持冷水焯水过温水后滑炒 10-15 秒"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L4_cooking",
+      "turn": 3,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "算了，那最后浇热油泼蒜末干辣椒和花椒这一步，油温大概要烧到几成热，泼之前蒜末需要提前炒吗？",
+      "reply": "不需要提前炒。原因如下： 防止糊锅：蒜末和辣椒在油温过高时容易焦黑，影响菜品色泽和口感。 保持脆度：炒制时间极短（约 3-5 秒），能最大程度保留它们的清脆口感。 正确做法： 将焯好水、沥干的鱼片放入锅中，加入少许盐、生抽和蛋清抓匀。 开大火快速滑炒约 10-15 秒至变色（此时油温已升至六成热）。 最后一步：当鱼片刚变色时，立刻倒入蒜末、辣椒和花椒。 快速翻炒几下即可出锅（约 5-8 秒），这样既能锁住鱼肉嫩滑，又能保证配料酥脆不焦。",
+      "wall_ms": 5830.29,
+      "meta": {},
+      "transcript": "算了，那最后炒热油泼蒜末干辣椒和花椒这一步，油温大概要烧到几成热？泼之前蒜末需要提前炒吗？",
+      "pass": false,
+      "grade_note": "仍坚持焯水后大火滑炒，未按水煮鱼汆煮+热油泼料"
+    },
+    {
+      "model": "v10_stage10a_fkl_8018",
+      "group": "L4_cooking",
+      "turn": 4,
+      "speaker": "zh_male_shaonianzixin_moon_bigtts",
+      "input_text_ref": "好吧，那如果鱼片一不小心煮老了，或者汤太咸了，还有什么补救办法吗？",
+      "reply": "如果鱼片煮老了或汤太咸，可以尝试以下补救方法：针对煮老： 加盐回软：立即加入少许盐（约 0.5-1 克），利用盐的渗透压让鱼肉重新吸水变嫩。 加淀粉滑嫩：在锅中倒入一勺玉米淀粉或土豆淀粉，快速翻炒均匀，让淀粉糊化包裹鱼片，能瞬间锁住水分。 加醋提鲜：滴入几滴白醋，既能中和过咸味，又能加速蛋白质凝固，使口感更紧实。 针对汤太咸： 稀释法：直接加入清水或高汤，将汤汁稀释至合适浓度（通常每 100ml 水加 1-2g 盐）。 勾芡减味：如果鱼片已熟，可加入少许淀粉勾薄芡，利用芡汁包裹住咸味，让味道更均匀。 小贴士：补救的关键在于“快”和“准”，动作要迅速，避免再次煮老或过咸",
+      "wall_ms": 4749.69,
+      "meta": {},
+      "transcript": "好吧，那如果鱼片一不小心煮老了或者汤太咸了，还有什么补救办法吗？",
+      "pass": false,
+      "grade_note": "称加盐回软可让煮老鱼片变嫩，稀释咸汤时每 100ml 水加 1-2g 盐"
+    }
+  ]
+}

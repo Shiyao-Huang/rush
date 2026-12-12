@@ -1,0 +1,1241 @@
+{
+  "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+  "mtp_core_sha256": "457a895b0226379f484e57c5c2982a9e1e4679302a8a82dbd73e04241580cedf",
+  "ar_health": {
+    "mtp_active": false,
+    "mtp_draft_k": 0
+  },
+  "mtp2_summary": {
+    "mode": "mtp2_k1",
+    "mtp_active": true,
+    "mtp_draft_k": 1,
+    "exact_reply_match_all": false,
+    "exact_reply_match_count": "7/9",
+    "ar_agg_decode_tok_s": 56.37,
+    "mtp_agg_decode_tok_s": 60.98,
+    "agg_decode_speedup": 1.082,
+    "mtp_agg_accept_rate": 0.441,
+    "mtp_agg_mean_tokens_per_step": 1.395,
+    "total_decoded_tokens_ar": 275,
+    "total_decoded_tokens_mtp": 272,
+    "comparisons": [
+      {
+        "id": "zh_t1",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 40,
+        "mtp_n_tokens": 40,
+        "ar_decode_tok_s": 84.7,
+        "mtp_decode_tok_s": 118.19,
+        "turn_speedup": 1.395,
+        "mtp_accept_rate": 0.7391,
+        "mtp_mean_tok_per_step": 1.7,
+        "ar_wall_ms": 509.75,
+        "mtp_wall_ms": 379.01
+      },
+      {
+        "id": "zh_t2",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 9,
+        "mtp_n_tokens": 9,
+        "ar_decode_tok_s": 75.3,
+        "mtp_decode_tok_s": 91.95,
+        "turn_speedup": 1.221,
+        "mtp_accept_rate": 0.5,
+        "mtp_mean_tok_per_step": 1.33,
+        "ar_wall_ms": 140.33,
+        "mtp_wall_ms": 118.65
+      },
+      {
+        "id": "zh_t3",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 30,
+        "mtp_n_tokens": 30,
+        "ar_decode_tok_s": 49.24,
+        "mtp_decode_tok_s": 82.59,
+        "turn_speedup": 1.677,
+        "mtp_accept_rate": 0.5789,
+        "mtp_mean_tok_per_step": 1.53,
+        "ar_wall_ms": 632.59,
+        "mtp_wall_ms": 396.98
+      },
+      {
+        "id": "en_t1",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 51,
+        "mtp_n_tokens": 51,
+        "ar_decode_tok_s": 48.34,
+        "mtp_decode_tok_s": 48.8,
+        "turn_speedup": 1.01,
+        "mtp_accept_rate": 0.2439,
+        "mtp_mean_tok_per_step": 1.22,
+        "ar_wall_ms": 1123.17,
+        "mtp_wall_ms": 1103.37
+      },
+      {
+        "id": "en_t2",
+        "modality": "text",
+        "exact_reply_match": false,
+        "ar_n_tokens": 37,
+        "mtp_n_tokens": 34,
+        "ar_decode_tok_s": 53.23,
+        "mtp_decode_tok_s": 43.29,
+        "turn_speedup": 0.813,
+        "mtp_accept_rate": 0.1333,
+        "mtp_mean_tok_per_step": 1.1,
+        "ar_wall_ms": 740.72,
+        "mtp_wall_ms": 822.26
+      },
+      {
+        "id": "en_t3",
+        "modality": "text",
+        "exact_reply_match": false,
+        "ar_n_tokens": 41,
+        "mtp_n_tokens": 41,
+        "ar_decode_tok_s": 50.15,
+        "mtp_decode_tok_s": 58.63,
+        "turn_speedup": 1.169,
+        "mtp_accept_rate": 0.5185,
+        "mtp_mean_tok_per_step": 1.48,
+        "ar_wall_ms": 860.55,
+        "mtp_wall_ms": 737.86
+      },
+      {
+        "id": "speech_sess_t1",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 17,
+        "mtp_n_tokens": 17,
+        "ar_decode_tok_s": 69.17,
+        "mtp_decode_tok_s": 55.1,
+        "turn_speedup": 0.797,
+        "mtp_accept_rate": 0.5455,
+        "mtp_mean_tok_per_step": 1.45,
+        "ar_wall_ms": 499.71,
+        "mtp_wall_ms": 503.46
+      },
+      {
+        "id": "speech_sess_t2",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 22,
+        "mtp_n_tokens": 22,
+        "ar_decode_tok_s": 83.2,
+        "mtp_decode_tok_s": 72.93,
+        "turn_speedup": 0.877,
+        "mtp_accept_rate": 0.5714,
+        "mtp_mean_tok_per_step": 1.5,
+        "ar_wall_ms": 1248.31,
+        "mtp_wall_ms": 467.58
+      },
+      {
+        "id": "speech_probe_1",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 37,
+        "mtp_n_tokens": 37,
+        "ar_decode_tok_s": 49.24,
+        "mtp_decode_tok_s": 55.82,
+        "turn_speedup": 1.134,
+        "mtp_accept_rate": 0.5417,
+        "mtp_mean_tok_per_step": 1.5,
+        "ar_wall_ms": 847.12,
+        "mtp_wall_ms": 756.27
+      }
+    ]
+  },
+  "mtp3_summary": {
+    "mode": "mtp3_k2",
+    "mtp_active": true,
+    "mtp_draft_k": 2,
+    "exact_reply_match_all": false,
+    "exact_reply_match_count": "7/9",
+    "ar_agg_decode_tok_s": 56.37,
+    "mtp_agg_decode_tok_s": 57.68,
+    "agg_decode_speedup": 1.023,
+    "mtp_agg_accept_rate": 0.3075,
+    "mtp_agg_mean_tokens_per_step": 1.563,
+    "total_decoded_tokens_ar": 275,
+    "total_decoded_tokens_mtp": 272,
+    "comparisons": [
+      {
+        "id": "zh_t1",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 40,
+        "mtp_n_tokens": 40,
+        "ar_decode_tok_s": 84.7,
+        "mtp_decode_tok_s": 135.82,
+        "turn_speedup": 1.604,
+        "mtp_accept_rate": 0.6111,
+        "mtp_mean_tok_per_step": 2.17,
+        "ar_wall_ms": 509.75,
+        "mtp_wall_ms": 337.2
+      },
+      {
+        "id": "zh_t2",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 9,
+        "mtp_n_tokens": 9,
+        "ar_decode_tok_s": 75.3,
+        "mtp_decode_tok_s": 47.92,
+        "turn_speedup": 0.636,
+        "mtp_accept_rate": 0.25,
+        "mtp_mean_tok_per_step": 1.33,
+        "ar_wall_ms": 140.33,
+        "mtp_wall_ms": 213.15
+      },
+      {
+        "id": "zh_t3",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 30,
+        "mtp_n_tokens": 30,
+        "ar_decode_tok_s": 49.24,
+        "mtp_decode_tok_s": 71.47,
+        "turn_speedup": 1.451,
+        "mtp_accept_rate": 0.6538,
+        "mtp_mean_tok_per_step": 2.23,
+        "ar_wall_ms": 632.59,
+        "mtp_wall_ms": 469.43
+      },
+      {
+        "id": "en_t1",
+        "modality": "text",
+        "exact_reply_match": true,
+        "ar_n_tokens": 51,
+        "mtp_n_tokens": 51,
+        "ar_decode_tok_s": 48.34,
+        "mtp_decode_tok_s": 43.6,
+        "turn_speedup": 0.902,
+        "mtp_accept_rate": 0.1375,
+        "mtp_mean_tok_per_step": 1.25,
+        "ar_wall_ms": 1123.17,
+        "mtp_wall_ms": 1229.06
+      },
+      {
+        "id": "en_t2",
+        "modality": "text",
+        "exact_reply_match": false,
+        "ar_n_tokens": 37,
+        "mtp_n_tokens": 34,
+        "ar_decode_tok_s": 53.23,
+        "mtp_decode_tok_s": 38.21,
+        "turn_speedup": 0.718,
+        "mtp_accept_rate": 0.0667,
+        "mtp_mean_tok_per_step": 1.1,
+        "ar_wall_ms": 740.72,
+        "mtp_wall_ms": 922.94
+      },
+      {
+        "id": "en_t3",
+        "modality": "text",
+        "exact_reply_match": false,
+        "ar_n_tokens": 41,
+        "mtp_n_tokens": 41,
+        "ar_decode_tok_s": 50.15,
+        "mtp_decode_tok_s": 54.61,
+        "turn_speedup": 1.089,
+        "mtp_accept_rate": 0.3542,
+        "mtp_mean_tok_per_step": 1.67,
+        "ar_wall_ms": 860.55,
+        "mtp_wall_ms": 790.28
+      },
+      {
+        "id": "speech_sess_t1",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 17,
+        "mtp_n_tokens": 17,
+        "ar_decode_tok_s": 69.17,
+        "mtp_decode_tok_s": 66.69,
+        "turn_speedup": 0.964,
+        "mtp_accept_rate": 0.35,
+        "mtp_mean_tok_per_step": 1.6,
+        "ar_wall_ms": 499.71,
+        "mtp_wall_ms": 444.1
+      },
+      {
+        "id": "speech_sess_t2",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 22,
+        "mtp_n_tokens": 22,
+        "ar_decode_tok_s": 83.2,
+        "mtp_decode_tok_s": 61.13,
+        "turn_speedup": 0.735,
+        "mtp_accept_rate": 0.4167,
+        "mtp_mean_tok_per_step": 1.75,
+        "ar_wall_ms": 1248.31,
+        "mtp_wall_ms": 486.14
+      },
+      {
+        "id": "speech_probe_1",
+        "modality": "speech",
+        "exact_reply_match": true,
+        "ar_n_tokens": 37,
+        "mtp_n_tokens": 37,
+        "ar_decode_tok_s": 49.24,
+        "mtp_decode_tok_s": 67.98,
+        "turn_speedup": 1.381,
+        "mtp_accept_rate": 0.381,
+        "mtp_mean_tok_per_step": 1.71,
+        "ar_wall_ms": 847.12,
+        "mtp_wall_ms": 716.21
+      }
+    ]
+  },
+  "ar_raw": {
+    "mode": "ar_k0",
+    "cmd": [
+      "<local>/python",
+      "<local>/serve_native_duplex.py",
+      "--port",
+      "8019",
+      "--ckpt-dir",
+      "<local>/ckpts_v82_fkl_final",
+      "--tts-dir",
+      "",
+      "--mtp-draft-k",
+      "0"
+    ],
+    "health_before": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 0,
+      "mtp_active": false,
+      "mtp_dir": "",
+      "stats": {
+        "s2s_calls": 0,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 0,
+        "mtp_drafts": 0,
+        "mtp_accepted": 0,
+        "mtp_tokens": 0
+      }
+    },
+    "health_after": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 0,
+      "mtp_active": false,
+      "mtp_dir": "",
+      "stats": {
+        "s2s_calls": 10,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 0,
+        "mtp_drafts": 0,
+        "mtp_accepted": 0,
+        "mtp_tokens": 0
+      }
+    },
+    "turns": [
+      {
+        "id": "zh_t1",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您执行操作：客厅空调已设定为 25℃。卧室加湿器已开启。 请保持安静，享受舒适的环境。",
+        "wall_ms": 509.75,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 16.46,
+          "llm_ttfc_ms": 107.53,
+          "tts_ttfa_ms": 124.04,
+          "transcript_ms": 0.0,
+          "total_ms": 508.69
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 40,
+          "steps": 39,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 460.47,
+          "decode_tok_s": 84.7
+        }
+      },
+      {
+        "id": "zh_t2",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "客厅空调当前设置为 25℃。",
+        "wall_ms": 140.33,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.0,
+          "llm_ttfc_ms": 120.55,
+          "tts_ttfa_ms": 121.58,
+          "transcript_ms": 0.0,
+          "total_ms": 139.0
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 9,
+          "steps": 8,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 106.24,
+          "decode_tok_s": 75.3
+        }
+      },
+      {
+        "id": "zh_t3",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您调整：客厅空调温度已下调至 23℃。现在的目标温度是 23℃。",
+        "wall_ms": 632.59,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.16,
+          "llm_ttfc_ms": 138.37,
+          "tts_ttfa_ms": 139.59,
+          "transcript_ms": 0.0,
+          "total_ms": 630.54
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 30,
+          "steps": 29,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 588.96,
+          "decode_tok_s": 49.24
+        }
+      },
+      {
+        "id": "en_t1",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Subject: Rescheduling Tomorrow's MeetingHi , Would it be possible to reschedule tomorrow's meeting from 10 AM to 2 PM? I hope you're having a good week. Best regards,",
+        "wall_ms": 1123.17,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 28.36,
+          "llm_ttfc_ms": 220.49,
+          "tts_ttfa_ms": 248.93,
+          "transcript_ms": 0.0,
+          "total_ms": 1119.14
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 51,
+          "steps": 50,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 1034.36,
+          "decode_tok_s": 48.34
+        }
+      },
+      {
+        "id": "en_t2",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Hi ,Can we move tomorrow's meeting to 2 PM? I'm also reachable by phone if you need to discuss anything. Best,",
+        "wall_ms": 740.72,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.48,
+          "llm_ttfc_ms": 120.22,
+          "tts_ttfa_ms": 121.77,
+          "transcript_ms": 0.0,
+          "total_ms": 738.09
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 37,
+          "steps": 36,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 676.31,
+          "decode_tok_s": 53.23
+        }
+      },
+      {
+        "id": "en_t3",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "您好， ：能否将明天的会议从上午 10 点改为下午 2 点？我也可以随时通过电话与您联系。 祝好，",
+        "wall_ms": 860.55,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.64,
+          "llm_ttfc_ms": 155.65,
+          "tts_ttfa_ms": 157.46,
+          "transcript_ms": 0.0,
+          "total_ms": 856.87
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 41,
+          "steps": 40,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 797.57,
+          "decode_tok_s": 50.15
+        }
+      },
+      {
+        "id": "speech_sess_t1",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "收到，已将预算上调 2000 元。其他参数保持不变。",
+        "wall_ms": 499.71,
+        "timings": {
+          "gate_ms": 7.853,
+          "frontend_ms": 145.17,
+          "audio_enc_ms": 54.43,
+          "llm_ttfc_ms": 206.61,
+          "tts_ttfa_ms": 420.74,
+          "transcript_ms": 0.0,
+          "total_ms": 496.93
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 17,
+          "steps": 16,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 231.31,
+          "decode_tok_s": 69.17
+        }
+      },
+      {
+        "id": "speech_sess_t2",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "已调整，将退款日期提前至 6 月 10 日。其他参数保持不变。",
+        "wall_ms": 1248.31,
+        "timings": {
+          "gate_ms": 6.514,
+          "frontend_ms": 47.79,
+          "audio_enc_ms": 32.62,
+          "llm_ttfc_ms": 1095.05,
+          "tts_ttfa_ms": 1183.04,
+          "transcript_ms": 0.0,
+          "total_ms": 1246.43
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 22,
+          "steps": 21,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 252.4,
+          "decode_tok_s": 83.2
+        }
+      },
+      {
+        "id": "speech_probe_1",
+        "session_id": "",
+        "modality": "speech",
+        "reply_text": "好的，为您计算一下总价：45 元 × 2 = 90 元。请问您需要我帮您生成购买链接、查看库存，还是直接下单？",
+        "wall_ms": 847.12,
+        "timings": {
+          "gate_ms": 4.79,
+          "frontend_ms": 55.61,
+          "audio_enc_ms": 26.44,
+          "llm_ttfc_ms": 426.69,
+          "tts_ttfa_ms": 514.06,
+          "transcript_ms": 0.0,
+          "total_ms": 844.74
+        },
+        "decode_stats": {
+          "active": false,
+          "draft_k": 0,
+          "n_tokens": 37,
+          "steps": 36,
+          "drafts": 0,
+          "accepted": 0,
+          "accept_rate": 0.0,
+          "mean_tokens_per_step": 1.0,
+          "decode_ms": 731.08,
+          "decode_tok_s": 49.24
+        }
+      }
+    ]
+  },
+  "mtp2_raw": {
+    "mode": "mtp2_k1",
+    "cmd": [
+      "<local>/python",
+      "<local>/serve_native_duplex.py",
+      "--port",
+      "8019",
+      "--ckpt-dir",
+      "<local>/ckpts_v82_fkl_final",
+      "--tts-dir",
+      "",
+      "--mtp-dir",
+      "<local>/mtp4_v2",
+      "--mtp-draft-k",
+      "1"
+    ],
+    "health_before": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 1,
+      "mtp_active": true,
+      "mtp_dir": "<local>/mtp4_v2",
+      "stats": {
+        "s2s_calls": 0,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 0,
+        "mtp_drafts": 0,
+        "mtp_accepted": 0,
+        "mtp_tokens": 0
+      }
+    },
+    "health_after": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 1,
+      "mtp_active": true,
+      "mtp_dir": "<local>/mtp4_v2",
+      "stats": {
+        "s2s_calls": 10,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 201,
+        "mtp_drafts": 201,
+        "mtp_accepted": 88,
+        "mtp_tokens": 289
+      }
+    },
+    "turns": [
+      {
+        "id": "zh_t1",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您执行操作：客厅空调已设定为 25℃。卧室加湿器已开启。 请保持安静，享受舒适的环境。",
+        "wall_ms": 379.01,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 17.58,
+          "llm_ttfc_ms": 78.27,
+          "tts_ttfa_ms": 95.89,
+          "transcript_ms": 0.0,
+          "total_ms": 378.0
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 40,
+          "steps": 23,
+          "drafts": 23,
+          "accepted": 17,
+          "accept_rate": 0.7391,
+          "mean_tokens_per_step": 1.7,
+          "decode_ms": 329.99,
+          "decode_tok_s": 118.19
+        }
+      },
+      {
+        "id": "zh_t2",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "客厅空调当前设置为 25℃。",
+        "wall_ms": 118.65,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 0.98,
+          "llm_ttfc_ms": 105.1,
+          "tts_ttfa_ms": 106.12,
+          "transcript_ms": 0.0,
+          "total_ms": 117.41
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 9,
+          "steps": 6,
+          "drafts": 6,
+          "accepted": 3,
+          "accept_rate": 0.5,
+          "mean_tokens_per_step": 1.33,
+          "decode_ms": 87.0,
+          "decode_tok_s": 91.95
+        }
+      },
+      {
+        "id": "zh_t3",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您调整：客厅空调温度已下调至 23℃。现在的目标温度是 23℃。",
+        "wall_ms": 396.98,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 0.85,
+          "llm_ttfc_ms": 78.09,
+          "tts_ttfa_ms": 78.97,
+          "transcript_ms": 0.0,
+          "total_ms": 394.6
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 30,
+          "steps": 19,
+          "drafts": 19,
+          "accepted": 11,
+          "accept_rate": 0.5789,
+          "mean_tokens_per_step": 1.53,
+          "decode_ms": 351.13,
+          "decode_tok_s": 82.59
+        }
+      },
+      {
+        "id": "en_t1",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Subject: Rescheduling Tomorrow's MeetingHi , Would it be possible to reschedule tomorrow's meeting from 10 AM to 2 PM? I hope you're having a good week. Best regards,",
+        "wall_ms": 1103.37,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 24.48,
+          "llm_ttfc_ms": 211.45,
+          "tts_ttfa_ms": 236.06,
+          "transcript_ms": 0.0,
+          "total_ms": 1100.56
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 51,
+          "steps": 41,
+          "drafts": 41,
+          "accepted": 10,
+          "accept_rate": 0.2439,
+          "mean_tokens_per_step": 1.22,
+          "decode_ms": 1024.56,
+          "decode_tok_s": 48.8
+        }
+      },
+      {
+        "id": "en_t2",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Hi ,Can we move tomorrow's meeting to 2 PM? I'm also reachable by phone if you prefer. Best,",
+        "wall_ms": 822.26,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 2.46,
+          "llm_ttfc_ms": 130.42,
+          "tts_ttfa_ms": 132.95,
+          "transcript_ms": 0.0,
+          "total_ms": 820.25
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 34,
+          "steps": 30,
+          "drafts": 30,
+          "accepted": 4,
+          "accept_rate": 0.1333,
+          "mean_tokens_per_step": 1.1,
+          "decode_ms": 762.35,
+          "decode_tok_s": 43.29
+        }
+      },
+      {
+        "id": "en_t3",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "您好， ：能否将明天的会议从上午 10 点改为下午 2 点？我也可以随时通过电话联系您。 祝好，",
+        "wall_ms": 737.86,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.29,
+          "llm_ttfc_ms": 144.68,
+          "tts_ttfa_ms": 146.04,
+          "transcript_ms": 0.0,
+          "total_ms": 735.86
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 41,
+          "steps": 27,
+          "drafts": 27,
+          "accepted": 14,
+          "accept_rate": 0.5185,
+          "mean_tokens_per_step": 1.48,
+          "decode_ms": 682.24,
+          "decode_tok_s": 58.63
+        }
+      },
+      {
+        "id": "speech_sess_t1",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "收到，已将预算上调 2000 元。其他参数保持不变。",
+        "wall_ms": 503.46,
+        "timings": {
+          "gate_ms": 6.802,
+          "frontend_ms": 82.59,
+          "audio_enc_ms": 55.95,
+          "llm_ttfc_ms": 218.41,
+          "tts_ttfa_ms": 367.41,
+          "transcript_ms": 0.0,
+          "total_ms": 501.24
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 17,
+          "steps": 11,
+          "drafts": 11,
+          "accepted": 6,
+          "accept_rate": 0.5455,
+          "mean_tokens_per_step": 1.45,
+          "decode_ms": 290.39,
+          "decode_tok_s": 55.1
+        }
+      },
+      {
+        "id": "speech_sess_t2",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "已调整，将退款日期提前至 6 月 10 日。其他参数保持不变。",
+        "wall_ms": 467.58,
+        "timings": {
+          "gate_ms": 8.143,
+          "frontend_ms": 76.11,
+          "audio_enc_ms": 35.53,
+          "llm_ttfc_ms": 264.14,
+          "tts_ttfa_ms": 385.6,
+          "transcript_ms": 0.0,
+          "total_ms": 464.42
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 22,
+          "steps": 14,
+          "drafts": 14,
+          "accepted": 8,
+          "accept_rate": 0.5714,
+          "mean_tokens_per_step": 1.5,
+          "decode_ms": 287.95,
+          "decode_tok_s": 72.93
+        }
+      },
+      {
+        "id": "speech_probe_1",
+        "session_id": "",
+        "modality": "speech",
+        "reply_text": "好的，为您计算一下总价：45 元 × 2 = 90 元。请问您需要我帮您生成购买链接、查看库存，还是直接下单？",
+        "wall_ms": 756.27,
+        "timings": {
+          "gate_ms": 5.304,
+          "frontend_ms": 36.54,
+          "audio_enc_ms": 28.02,
+          "llm_ttfc_ms": 390.58,
+          "tts_ttfa_ms": 460.95,
+          "transcript_ms": 0.0,
+          "total_ms": 754.19
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 1,
+          "n_tokens": 37,
+          "steps": 24,
+          "drafts": 24,
+          "accepted": 13,
+          "accept_rate": 0.5417,
+          "mean_tokens_per_step": 1.5,
+          "decode_ms": 644.93,
+          "decode_tok_s": 55.82
+        }
+      }
+    ]
+  },
+  "mtp3_raw": {
+    "mode": "mtp3_k2",
+    "cmd": [
+      "<local>/python",
+      "<local>/serve_native_duplex.py",
+      "--port",
+      "8019",
+      "--ckpt-dir",
+      "<local>/ckpts_v82_fkl_final",
+      "--tts-dir",
+      "",
+      "--mtp-dir",
+      "<local>/mtp4_v2",
+      "--mtp-draft-k",
+      "2"
+    ],
+    "health_before": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 2,
+      "mtp_active": true,
+      "mtp_dir": "<local>/mtp4_v2",
+      "stats": {
+        "s2s_calls": 0,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 0,
+        "mtp_drafts": 0,
+        "mtp_accepted": 0,
+        "mtp_tokens": 0
+      }
+    },
+    "health_after": {
+      "status": "ok",
+      "backend": "native-duplex-2b-mlx",
+      "whisper": false,
+      "mechanical_filler": false,
+      "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+      "audio_ckpt": "<local>/ckpts_v82_fkl_final",
+      "gate": "audio_causal_gate_v8",
+      "tts": "local-mlx:",
+      "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+      "mtp_draft_k": 2,
+      "mtp_active": true,
+      "mtp_dir": "<local>/mtp4_v2",
+      "stats": {
+        "s2s_calls": 10,
+        "gate_calls": 0,
+        "tool_dispatches": 0,
+        "mtp_steps": 180,
+        "mtp_drafts": 360,
+        "mtp_accepted": 109,
+        "mtp_tokens": 289
+      }
+    },
+    "turns": [
+      {
+        "id": "zh_t1",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您执行操作：客厅空调已设定为 25℃。卧室加湿器已开启。 请保持安静，享受舒适的环境。",
+        "wall_ms": 337.2,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 16.47,
+          "llm_ttfc_ms": 83.48,
+          "tts_ttfa_ms": 99.99,
+          "transcript_ms": 0.0,
+          "total_ms": 335.96
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 40,
+          "steps": 18,
+          "drafts": 36,
+          "accepted": 22,
+          "accept_rate": 0.6111,
+          "mean_tokens_per_step": 2.17,
+          "decode_ms": 287.15,
+          "decode_tok_s": 135.82
+        }
+      },
+      {
+        "id": "zh_t2",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "客厅空调当前设置为 25℃。",
+        "wall_ms": 213.15,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.18,
+          "llm_ttfc_ms": 186.54,
+          "tts_ttfa_ms": 187.78,
+          "transcript_ms": 0.0,
+          "total_ms": 209.03
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 9,
+          "steps": 6,
+          "drafts": 12,
+          "accepted": 3,
+          "accept_rate": 0.25,
+          "mean_tokens_per_step": 1.33,
+          "decode_ms": 166.93,
+          "decode_tok_s": 47.92
+        }
+      },
+      {
+        "id": "zh_t3",
+        "session_id": "mtp_zh_sess",
+        "modality": "text",
+        "reply_text": "好的，正在为您调整：客厅空调温度已下调至 23℃。现在的目标温度是 23℃。",
+        "wall_ms": 469.43,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.92,
+          "llm_ttfc_ms": 96.25,
+          "tts_ttfa_ms": 98.24,
+          "transcript_ms": 0.0,
+          "total_ms": 465.92
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 30,
+          "steps": 13,
+          "drafts": 26,
+          "accepted": 17,
+          "accept_rate": 0.6538,
+          "mean_tokens_per_step": 2.23,
+          "decode_ms": 405.78,
+          "decode_tok_s": 71.47
+        }
+      },
+      {
+        "id": "en_t1",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Subject: Rescheduling Tomorrow's MeetingHi , Would it be possible to reschedule tomorrow's meeting from 10 AM to 2 PM? I hope you're having a good week. Best regards,",
+        "wall_ms": 1229.06,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 26.25,
+          "llm_ttfc_ms": 206.39,
+          "tts_ttfa_ms": 232.75,
+          "transcript_ms": 0.0,
+          "total_ms": 1226.43
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 51,
+          "steps": 40,
+          "drafts": 80,
+          "accepted": 11,
+          "accept_rate": 0.1375,
+          "mean_tokens_per_step": 1.25,
+          "decode_ms": 1146.77,
+          "decode_tok_s": 43.6
+        }
+      },
+      {
+        "id": "en_t2",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "Hi ,Can we move tomorrow's meeting to 2 PM? I'm also reachable by phone if you prefer. Best,",
+        "wall_ms": 922.94,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 1.42,
+          "llm_ttfc_ms": 147.52,
+          "tts_ttfa_ms": 148.99,
+          "transcript_ms": 0.0,
+          "total_ms": 921.14
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 34,
+          "steps": 30,
+          "drafts": 60,
+          "accepted": 4,
+          "accept_rate": 0.0667,
+          "mean_tokens_per_step": 1.1,
+          "decode_ms": 863.56,
+          "decode_tok_s": 38.21
+        }
+      },
+      {
+        "id": "en_t3",
+        "session_id": "mtp_en_sess",
+        "modality": "text",
+        "reply_text": "您好， ：能否将明天的会议从上午 10 点改为下午 2 点？我也可以随时通过电话联系您。 祝好，",
+        "wall_ms": 790.28,
+        "timings": {
+          "gate_ms": 0.0,
+          "frontend_ms": 0.0,
+          "audio_enc_ms": 0.65,
+          "llm_ttfc_ms": 155.93,
+          "tts_ttfa_ms": 156.62,
+          "transcript_ms": 0.0,
+          "total_ms": 788.83
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 41,
+          "steps": 24,
+          "drafts": 48,
+          "accepted": 17,
+          "accept_rate": 0.3542,
+          "mean_tokens_per_step": 1.67,
+          "decode_ms": 732.5,
+          "decode_tok_s": 54.61
+        }
+      },
+      {
+        "id": "speech_sess_t1",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "收到，已将预算上调 2000 元。其他参数保持不变。",
+        "wall_ms": 444.1,
+        "timings": {
+          "gate_ms": 7.438,
+          "frontend_ms": 75.16,
+          "audio_enc_ms": 58.59,
+          "llm_ttfc_ms": 182.96,
+          "tts_ttfa_ms": 327.7,
+          "transcript_ms": 0.0,
+          "total_ms": 442.34
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 17,
+          "steps": 10,
+          "drafts": 20,
+          "accepted": 7,
+          "accept_rate": 0.35,
+          "mean_tokens_per_step": 1.6,
+          "decode_ms": 239.91,
+          "decode_tok_s": 66.69
+        }
+      },
+      {
+        "id": "speech_sess_t2",
+        "session_id": "mtp_sp_sess",
+        "modality": "speech",
+        "reply_text": "已调整，将退款日期提前至 6 月 10 日。其他参数保持不变。",
+        "wall_ms": 486.14,
+        "timings": {
+          "gate_ms": 6.315,
+          "frontend_ms": 42.4,
+          "audio_enc_ms": 27.14,
+          "llm_ttfc_ms": 314.87,
+          "tts_ttfa_ms": 391.65,
+          "transcript_ms": 0.0,
+          "total_ms": 484.38
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 22,
+          "steps": 12,
+          "drafts": 24,
+          "accepted": 10,
+          "accept_rate": 0.4167,
+          "mean_tokens_per_step": 1.75,
+          "decode_ms": 343.55,
+          "decode_tok_s": 61.13
+        }
+      },
+      {
+        "id": "speech_probe_1",
+        "session_id": "",
+        "modality": "speech",
+        "reply_text": "好的，为您计算一下总价：45 元 × 2 = 90 元。请问您需要我帮您生成购买链接、查看库存，还是直接下单？",
+        "wall_ms": 716.21,
+        "timings": {
+          "gate_ms": 9.386,
+          "frontend_ms": 73.93,
+          "audio_enc_ms": 54.64,
+          "llm_ttfc_ms": 299.22,
+          "tts_ttfa_ms": 438.3,
+          "transcript_ms": 0.0,
+          "total_ms": 713.33
+        },
+        "decode_stats": {
+          "active": true,
+          "draft_k": 2,
+          "n_tokens": 37,
+          "steps": 21,
+          "drafts": 42,
+          "accepted": 16,
+          "accept_rate": 0.381,
+          "mean_tokens_per_step": 1.71,
+          "decode_ms": 529.53,
+          "decode_tok_s": 67.98
+        }
+      }
+    ]
+  }
+}

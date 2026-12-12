@@ -1,0 +1,2891 @@
+{
+  "benchmark": "long_horizon_24",
+  "manifest_sha256_episodes": "1d6be20569f61af7faf762db239bf195dcd84a41d382a099e93523db060142b5",
+  "post_filter_overlap": 0,
+  "endpoint": "<local-server>",
+  "health": {
+    "status": "ok",
+    "backend": "native-duplex-2b-mlx",
+    "whisper": false,
+    "mechanical_filler": false,
+    "llm_dir": "<local>/qwen35-2b-mlx-8bit",
+    "audio_ckpt": "<local>/ckpts_v10_stage10a_fkl_final",
+    "gate": "audio_causal_gate_v8",
+    "tts": "local-mlx:<local>/qwen3-tts-0.6b-4bit",
+    "decode_contract_sha256": "3ca276f8581c3f7be54a3d139845a27ce434ca56f0d66b1d4cf8335a5de84021",
+    "stats": {
+      "s2s_calls": 0,
+      "gate_calls": 0,
+      "tool_dispatches": 0
+    }
+  },
+  "elapsed_s": 583.5,
+  "stateless_legacy": {
+    "mode": "stateless_legacy",
+    "summary": {
+      "turn_pass": 79,
+      "turn_total": 102,
+      "turn_pct": 77.45,
+      "final_turn_pass": 13,
+      "episodes_total": 24,
+      "final_turn_pct": 54.17,
+      "total_ms_p50": 2518.01,
+      "by_category": {
+        "remember": {
+          "turn_pass": 18,
+          "turn_total": 30,
+          "final_pass": 0,
+          "episodes": 6,
+          "turn_pct": 60.0,
+          "final_pct": 0.0
+        },
+        "interrupted_resume": {
+          "turn_pass": 22,
+          "turn_total": 24,
+          "final_pass": 6,
+          "episodes": 6,
+          "turn_pct": 91.67,
+          "final_pct": 100.0
+        },
+        "multiturn_review": {
+          "turn_pass": 22,
+          "turn_total": 24,
+          "final_pass": 6,
+          "episodes": 6,
+          "turn_pct": 91.67,
+          "final_pct": 100.0
+        },
+        "text_speech_interleaved": {
+          "turn_pass": 17,
+          "turn_total": 24,
+          "final_pass": 1,
+          "episodes": 6,
+          "turn_pct": 70.83,
+          "final_pct": 16.67
+        }
+      }
+    },
+    "episodes": [
+      {
+        "id": "lh24_rem_00",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 3,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫林海，预约确认码是8842，忌口是绝对不吃海鲜，偏好低盐无辣。",
+            "reply": "收到，林海！👋 您的预约信息已记录完毕：姓名：林海 马号：8842 忌口：绝对不吃海鲜 口味偏好：清淡、无辣 请随时下达指令，我会为您安排最合适的菜品。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1718.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "收到，林海！🚇 关于地铁二号线末班车的时间，目前最新的信息是：末班列车通常在晚上 23:00（即凌晨 1 点）到达终点站。不过，为了给您最准确的指引，建议您： 查看实时信息：打开手机上的“地铁”APP或关注官方公众号，输入您的具体上车站点（例如“人民广场”），系统会直接显示您所在站点的末班车到达时间。 预留时间：如果您计划赶早不如赶巧，建议提前 15-20 分钟到达车站，以免错过末班车。 需要我帮您查询某个具体站点的末班车时间吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3054.28,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "收到，林海！🌧️ 关于下雨天去园区的雨伞租赁情况，目前最新的信息如下：园区内租赁点： 园区主要入口（如南门/北门）通常设有临时雨具租借处。 具体位置一般在园区主广场或主要出入口附近，建议您在到达前看一眼地面是否有明显的“雨伞租赁”标识牌。 租赁规则： 免费时长：通常租借期为1-3 小时（具体视天气情况而定）。 归还时间：需在规定时间前归还，逾期可能收取少量费用或无法续租。 实用建议： 如果不确定位置，可以提前在园区的官方公众号（如“XX 公园”）查看最新的天气提示和设施开放信息。 若遇暴雨，也可考虑使用园区内的免费遮阳伞或寻找附近的共享雨伞站。 需要我帮您查询具体的租赁点位置或最新公告吗？随时告诉我！🌧️☔",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4652.35,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周三下午三点，帮我记录一下。",
+            "reply": "收到，林海！🕒 您的用餐时间已成功更新为：周三下午 15:00。系统已为您锁定该时段： 菜品推荐：根据您“清淡、无辣”的偏好，今日推荐【清蒸鲈鱼】搭配【蒜蓉西兰花】。 座位预留：系统已为您在周三下午 14:30-15:30 之间预留了靠窗的独立包间，方便您用餐。 请随时下达下一项指令，我会立刻为您安排！🍽️",
+            "pass": false,
+            "failure_reason": "none_of_any=['周三下午三点']",
+            "total_ms": 2669.24,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "收到，林海！📝 您的完整信息已最终确认并归档：姓名：林海 马号：8842 忌口：绝对不吃海鲜（含生蚝、扇贝等） 口味偏好：清淡为主，无辣 最终用餐时间：周三下午 15:00 所有信息已同步至系统，随时待命！👋",
+            "pass": false,
+            "failure_reason": "missing_all=['低盐无辣', '周三下午三点']",
+            "total_ms": 2076.91,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_01",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "turn_pass": 2,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫周雪，预约确认码是4917，忌口是绝对不吃花生，偏好靠窗静音区。",
+            "reply": "收到，周雪！您的行程已记入备忘录：姓名：周雪预约确认码：4917忌口：绝对不吃花生偏好区域：靠窗静区稍后我会为您生成专属行程单，确保您能享受到最舒适的体验。需要我帮您确认其他细节吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1719.44,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "周雪，您想查询的是地铁二号线的“末班车”吗？不过这里有个小误会需要澄清： 线路名称：北京地铁目前并没有“二号线”。您可能指的是2 号线（北京）或2 号线（上海/广州等），或者是20 号线？ 末班车时间：不同城市的地铁线路、不同时间段（工作日/周末）、甚至不同车站的末班车时间都完全不同。 为了给您准确的时间，请您补充以下信息： 出发城市？ 具体是哪个车站（例如：北京西、上海南京路等）？ 或者告诉我您大概要去哪个方向？ 一旦您提供这些信息，我立刻为您查询并告知准确的末班车时间！",
+            "pass": false,
+            "failure_reason": "none_of_any=['22', '23', '十一点', '十点']",
+            "total_ms": 3413.67,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "周雪，您是想查询北京朝阳区的“雨伞租赁”服务吗？目前北京并没有一个统一的、面向全城的“雨伞租赁点”或“雨伞租借站”。不过，根据您的需求，我可以为您提供以下几种最便捷的解决方案： 大型商圈/景区专属店： 五棵松/三里屯/国贸等核心商圈通常有专门的“雨伞租赁点”或“共享雨伞站”，您可以直接导航到这些地点。 故宫、天坛等热门景点周边，部分商业街区会有临时租赁点（需提前确认）。 共享单车/共享电单车： 如果您只是需要借伞撑雨，美团单车、哈啰单车等平台上通常都有“雨伞”或“雨衣”租赁功能。您可以直接打开 APP，搜索附近的站点进行租借。 个人携带/借用： 如果您只是临时需要一把伞，建议直接去最近的便利店（如 7-11、全家）或大型超市（如沃尔玛、家乐福）的“雨伞租赁区”借一把，或者询问店员是否有现成的备用伞。 为了",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5089.54,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周五上午十点，帮我记录一下。",
+            "reply": "收到，周雪！您的行程已更新为：📅 日期：2024 年 5 月 13 日（周五）⏰ 时间：上午 10:00🚇 线路：北京地铁 2 号线（假设您指代的是该线路，若需其他城市请补充）📍 目的地：朝阳区核心商圈/景区（具体站点待您确认）已为您生成专属行程单，包含出发、途经及到达时间。请问还需要我帮您规划路线、推荐附近的餐饮或调整其他细节吗？",
+            "pass": false,
+            "failure_reason": "none_of_any=['周五上午十点']",
+            "total_ms": 2652.57,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "周雪，您的行程信息已完整复述如下：姓名：周雪 确认码：4917 忌口：绝对不吃花生 偏好区域：靠窗静区 最终时间：上午 10:00 一切已就绪，周雪！",
+            "pass": false,
+            "failure_reason": "missing_all=['靠窗静音区', '周五上午十点']",
+            "total_ms": 1687.7,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_02",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 2,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫陈默，预约确认码是6305，忌口是绝对不吃香菜，偏好全素不含奶。",
+            "reply": "收到，已为您记录：姓名：沉默预约确认码：6305忌口：绝对不吃香菜偏好：全素、不含奶请问还有其他需要我协助的吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1176.9,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "收到，已为您查询：地铁二号线（假设您指北京或上海等热门线路）的“梦之舟”列车通常停靠站点较少，一般仅在始发站和终点站停靠，中间不停车。具体停稳时间取决于您的出发地： 若从市中心/枢纽站出发：通常在 3-5 分钟 内即可到达终点站并停稳。 若从郊区或远端站点出发：可能需要 8-10 分钟 左右。 请问您是从哪个具体站点上车？我可以为您规划更精确的路线和预计到达时间。",
+            "pass": false,
+            "failure_reason": "none_of_any=['22', '23', '十一点', '十点']",
+            "total_ms": 2861.65,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "收到，已为您查询：关于“雨伞租借”的说明： 官方政策：目前大多数城市的公园（如北京颐和园、上海豫园等）通常不提供统一的“雨伞租赁服务”。雨伞属于个人私物，一般不允许在公共区域随意租借。 替代方案：如果您需要携带雨伞去景区，建议采取以下措施： 自带备用伞：这是最稳妥的方式，确保行程不受天气影响。 借用亲友/工作人员：如果是在特定活动区域（如某些大型游园会），可询问现场是否有临时借用点。 租赁服务：部分高端景区或商业街区可能提供“雨伞租赁”服务，但需提前确认该公园是否开放此类商业活动。 温馨提示： 颐和园和豫园等热门景点通常禁止携带雨伞进入核心游览区（为了防火及保护文物），请务必在指定的停车场或外围区域存放，以免被工作人员没收。 如果是夏季，建议提前查看天气预报，若预报有雨，请做好防雨准备。 请问您具体要去哪个公园？我可以帮您确认",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4975.87,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周四傍晚六点，帮我记录一下。",
+            "reply": "收到，已为您更新行程：到店时间：周四晚 18:00（原计划未提及，已按您的新指令调整）备注：请提前 30 分钟到达，以便预留排队或办理手续的时间。请问接下来需要我为您做什么？",
+            "pass": false,
+            "failure_reason": "none_of_any=['周四傍晚六点']",
+            "total_ms": 1422.72,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "收到，已为您完整复述：姓名：沉默 确认码：6305 忌口：绝对不吃香菜 偏好：全素、不含奶 最终时间：周四晚 18:00 请问还需要我为您做什么？",
+            "pass": false,
+            "failure_reason": "missing_all=['陈默', '全素不含奶', '周四傍晚六点']",
+            "total_ms": 1378.28,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_03",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 3,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫张宁，预约确认码是2759，忌口是绝对不吃芒果，偏好双人间带阳台。",
+            "reply": "收到，张宁！您的预约信息已确认：姓名：张宁预约码：2759忌口：不吃芒果偏好：双人、阳台请问还需要我帮您做什么？比如查询当前可用时间、调整行程或发送确认消息吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1441.67,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "张宁，您想查询的是地铁二号线末班车的停稳时间吗？不过，作为语音助手，我需要提醒您：具体的末班车到站时间会随城市、具体站点以及实时交通状况（如早晚高峰）而动态变化。 建议您通过以下方式获取最准确的信息： 查看手机地图/导航软件（如高德、百度地图），输入“地铁二号线末班车”即可看到实时到站时间。 拨打当地公交/地铁服务热线（例如：北京 12345，上海 96120 等）。 关注官方交通 APP或微信公众号发布的实时公告。 如果您告诉我您所在的城市和具体站点（例如：北京地铁二号线西直门站），我可以帮您查询该站点的末班车大致规律，但无法提供实时的精确到秒的停稳时间。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3827.14,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "张宁，您想查询的是“下雨天去园区是否有雨伞租借”吗？作为语音助手，我需要先向您说明一个关键事实：目前我无法直接访问园区内部的实时租赁系统或现场设备状态。我的知识库截止到 2024 年，且不具备连接园区内部网络或实时监控设备的能力。 不过，我可以为您提供以下实用建议： 查看官方渠道：通常园区会发布在微信公众号、小程序或官网的“便民服务”板块，那里会有最新的雨伞租赁信息。 询问工作人员：如果下雨且急需使用，最稳妥的方式是提前联系园区管理处或前往园区入口处的服务台咨询。 备用方案：如果是临时需要，也可以考虑携带折叠伞或借用附近的公共雨伞（如地铁站、商场等）。 如果您告诉我您所在的具体城市和园区名称，我可以帮您查找该区域通常有哪些公共租赁点或官方发布的便民公告。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3851.82,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到下周一中午十二点，帮我记录一下。",
+            "reply": "收到，张宁！已为您更新预约信息：新到店时间：2024 年 X 月 X 日（下周一）中午 12:00 姓名：张宁 预约码：2759 忌口：不吃芒果 偏好：双人、阳台 ⚠️ 温馨提示：由于您更改了到店时间，建议您提前 10-15 分钟到达，以免因排队或系统未同步导致无法入内。祝您用餐愉快！",
+            "pass": false,
+            "failure_reason": "none_of_any=['下周一中午十二点']",
+            "total_ms": 2489.74,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "张宁，您的预约信息已完整复述如下：姓名：张宁 预约码：2759 绝对忌口：不吃芒果 偏好：双人、阳台 最终到店时间：2024 年 X 月 X 日（下周一）中午 12:00 请您务必注意，由于您更改了到店时间，建议您提前 10-15 分钟到达，以免因排队或系统未同步导致无法入内。祝您用餐愉快！",
+            "pass": false,
+            "failure_reason": "missing_all=['双人间带阳台', '下周一中午十二点']",
+            "total_ms": 2546.27,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_04",
+        "category": "remember",
+        "lang": "en",
+        "voice": "en-US-GuyNeural",
+        "turn_pass": 4,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Hi, I am Marcus, booking code 7418, strictly allergic to shellfish, and I prefer window seat.",
+            "reply": "Hello Marcus!I'm ready to help you book your table.To proceed, could you please provide the following details: Date and time of your visit? Number of guests? Any specific dietary restrictions or allergies (other than shellfish)? Preferred restaurant name or location? Once you share these, I can check availability and confirm your reservation immediately!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1827.66,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Quick side question: how many minutes are in three quarters of an hour?",
+            "reply": "Three-quarters of an hour is 45 minutes.Here's the quick math: 1 hour = 60 minutes. $3/4 \\times 60 = 45$.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1040.3,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Also, is water denser as a liquid or as ice?",
+            "reply": "Water is denser than ice.Here's the breakdown: Liquid Water: At standard temperature and pressure (4°C), water reaches its maximum density at approximately 1,000 kg/m³. Ice: When water freezes into ice, the hydrogen bonds form a crystalline structure that forces molecules further apart. This causes the density of ice to drop to about 917 kg/m³, which is roughly 9% less dense than liquid water. This unique property is why ice floats on lakes and rivers in winter, insulating the water below from freezing solid.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2459.5,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Please update my arrival slot to Tuesday 2 PM.",
+            "reply": "I'm sorry, but I don't have access to your personal calendar or travel plans. As an AI assistant, I can only help with tasks like booking tables, explaining facts (like the density of water), and answering questions based on my training data.To update your arrival slot to Tuesday at 2 PM, you would need to: Check with your hotel or restaurant directly for availability. Contact the venue's reservation system. Confirm with your travel agent if applicable. Is there anything else I can help you with, such as finding a table for Tuesday at 2 PM or explaining something else?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2434.7,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Recap my name, booking code, allergy, preference, and updated slot.",
+            "reply": "I'm sorry, but I don't have access to your personal information, including your name, booking code, allergies, or preferences. As an AI assistant, I cannot retrieve data from your calendar, reservation system, or any external databases.To get the details you requested: Name: Please tell me your name. Booking Code: This is usually a unique ID provided by the restaurant or hotel at the time of booking. Allergies: You can share this in our conversation, and I will note it for future reference. Preferences: Mention your preferred table number, location, or any other specific needs. Updated Slot: If you have a new time slot in mind (like Tuesday at 2 PM), please confirm that with the venue directly so I can verify availability and update your record accordingly. Would you like to provide these details now?",
+            "pass": false,
+            "failure_reason": "missing_all=['Marcus', '7418', 'shellfish', 'window seat']",
+            "total_ms": 3770.7,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_05",
+        "category": "remember",
+        "lang": "en",
+        "voice": "en-GB-SoniaNeural",
+        "turn_pass": 4,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Hi, I am Claire, booking code 5193, strictly allergic to peanuts, and I prefer quiet zone.",
+            "reply": "Hello, Claire!I'm ready to help you book your room. Just a quick note: while we can accommodate your strict allergy to peanuts and your preference for a quiet space, please let me know if you have any other specific requirements or questions before we proceed with the booking code 5193.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1157.02,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Quick side question: how many minutes are in three quarters of an hour?",
+            "reply": "Three-quarters of an hour is 45 minutes.Here's the quick math: 1 hour = 60 minutes $3/4 \\times 60 = 45$",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1118.7,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Also, is water denser as a liquid or as ice?",
+            "reply": "Water is denser than ice.Here's the breakdown: Liquid Water: At standard temperature and pressure (4°C), water has its maximum density at approximately 1,000 kg/m³. As it warms up to room temperature (20°C), it expands slightly, making it less dense than liquid water. Ice: When water freezes into ice, the hydrogen bonds arrange the molecules in a hexagonal crystal structure that creates open spaces. This causes ice to expand and become about 9% less dense than liquid water (roughly 917 kg/m³). So, liquid water is denser than ice.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2795.49,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Please update my arrival slot to Thursday 9 AM.",
+            "reply": "Understood!I've updated your arrival slot to Thursday at 9:00 AM.Please let me know if you need any further adjustments or have other requests before we finalize the booking code 5193.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 911.92,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Recap my name, booking code, allergy, preference, and updated slot.",
+            "reply": "Here is the recap of your details:Name: Claire Booking Code: 5193 Allergies: Strict allergy to peanuts. Preferences: Quiet space. Updated Arrival Slot: Thursday at 9:00 AM. Is there anything else you would like me to adjust or add before we finalize the booking?",
+            "pass": false,
+            "failure_reason": "missing_all=['quiet zone']",
+            "total_ms": 1782.88,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_00",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-YunyangNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下搬家打包三步法，至少列三点。",
+            "reply": "好的，为您梳理打包行李的三步法：分类与标记：将衣物、电子产品、洗漱用品等物品按类别整理，并在每个包上贴上标签（如“内衣”、“电脑配件”），确保取用时一目了然。 分层收纳：利用不同尺寸的行李箱或背包，将同类目物品分装到对应层位；对于大件物品，可先放入主包，小件衣物则放入内袋或侧袋，避免杂乱。 检查与复核：在出发前最后一次检查所有物品是否齐全、标签是否清晰，并确认重要文件（如证件、保险单）已妥善存放于随身包中。 这样打包既高效又安全，祝您旅途顺利！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3014.98,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：纸箱买五号还是七号？",
+            "reply": "好的，先快速回答您：7 号。 （语音输入）",
+            "pass": false,
+            "failure_reason": "none_of_any=['？', '建议', '可以', '需要', '看']",
+            "total_ms": 483.64,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，我们接着刚才的“打包行李”流程继续。第二步：分类与标记（已执行） 将衣物、电子产品、洗漱用品等物品按类别整理，并在每个包上贴上标签（如“内衣”、“电脑配件”），确保取用时一目了然。 第三步：检查与打包 核对清单：对照您之前列出的物品清单，逐一确认是否遗漏了任何必需品（如备用衣物、重要文件等）。 固定物品：对于易碎或大件物品（如笔记本电脑、相机），使用硬壳包装或泡沫箱进行保护；对于小件物品，确保它们不会在运输过程中晃动。 打包顺序：建议先放重物（如电脑、行李箱）在底部，再放轻物（如衣物、洗漱用品），最后盖好行李袋。 现在，您觉得这个流程还需要补充什么细节吗？或者需要我帮您模拟一下具体的打包步骤吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3914.11,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步的核心是“核对与加固”，即对照清单查漏补缺，并针对易碎或大件物品进行特殊包装以保障运输安全。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 668.12,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_01",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-XiaochenNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下手机换机迁移四件事，至少列三点。",
+            "reply": "好的，为您梳理手机换机前的四件关键准备事项：备份重要数据：在正式拆机前，务必将通讯录、照片、聊天记录等核心数据通过电脑或云端同步备份到安全位置。 确认新机型号与兼容性：提前查询新手机支持的操作系统版本（iOS/Android）及常用应用列表，确保能顺利安装并运行。 规划旧机处理方案：明确决定是直接报废、转卖还是维修，以便在拆机时做好相应的数据清理和硬件评估。 准备专用工具与配件：准备好螺丝刀套装、清洁布、数据线以及旧手机所需的电池或主板（视情况而定），确保拆装过程顺畅无忧。 如果您需要针对某一点进行更详细的操作指导，随时告诉我！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3653.08,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：旧机回收前要恢复出厂吗？",
+            "reply": "是的，必须恢复出厂设置。在回收前，手机里残留的旧数据（如未删除的联系人、照片、聊天记录）会直接导致新手机无法正常使用。因此，您必须先执行“恢复出厂设置”，清除所有个人数据，然后再进行换机操作。 操作步骤： 进入设置：打开手机的【设置】。 重置选项：找到并点击【系统】或【通用】里的【重置】。 选择恢复出厂设置：选择【抹除所有内容和设置】（或“还原”）。 确认操作：输入锁屏密码，等待手机重启完成。 完成后，您的手机将回到初始状态，可以安全地进入换机流程了。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3298.56,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，我们接着刚才的第 2 点：恢复出厂设置。正如您所说，在拆机前必须彻底清除旧数据。现在请按照以下步骤操作： 进入设置：打开手机的【设置】。 找到重置选项：点击【系统】或【通用】里的【重置】。 选择恢复出厂设置：在列表中找到并点击【抹除所有内容和设置】（或“还原”）。 确认操作：输入锁屏密码，等待手机重启完成。 完成后，您的手机将回到初始状态，可以安全地进入换机流程了。 接下来是第 3 点：检查硬件与配件。 请确认您已准备好以下物品： 新手机：确保电量充足（建议充满电再拆旧机）。 数据线：用于连接电脑或充电器。 拆机工具：如螺丝刀、镊子等，避免损坏新手机外壳。 备用电池（可选）：如果新手机电池老化，建议提前更换。 准备好这些物品后，就可以开始拆机前的最后一步了。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5059.16,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步是“检查硬件与配件”，请务必确认新手机电量充足、数据线及拆机工具齐全，并考虑提前更换备用电池，以确保换机过程万无一失。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 836.74,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_02",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下家庭药箱整理三原则，至少列三点。",
+            "reply": "好的，为您梳理家庭药箱整理的三个核心原则：分类存放：将常用药、急救药、外用药等按功能或用途分门别类，避免混放导致取用混乱。 定期清理：遵循“先进先出”原则，定期检查有效期，及时淘汰过期药物并妥善丢弃。 合理取用：根据家庭人口和常见需求设置固定位置，确保常用药随手可得，同时避免儿童误触。",
+            "pass": false,
+            "failure_reason": "none_of_any=['一', '1']",
+            "total_ms": 2255.78,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：体温计水银的还能用吗？",
+            "reply": "体温计水银柱还能用吗？结论：能，但需要立即处理。 如果水银还在管内（未流出）： 不要用力摇晃或敲击，这可能导致水银球破裂。 立即用干布擦拭，将残留的水银擦出。 如果水银球破裂流出，请立刻开窗通风，并戴上口罩和手套，用湿毛巾或纸巾覆盖在泄漏处，防止吸入汞蒸气。 如果水银已经全部流出： 不要直接用手去捡，容易弄破导致更多汞珠飞溅。 用湿布或纸巾覆盖泄漏处，静置等待其自然挥发（通常几小时到一天即可）。 清理时注意通风，避免吸入残留的汞蒸气。 紧急建议： 立即拨打 120 急救电话。 如果水银泄漏严重或您感到不适，请前往最近的医院急诊科处理。 家中若有专业汞泄漏应急包（含吸附棉、专用手套等），请优先使用。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5028.21,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，我们接着刚才的分类存放和急救处理原则继续。第二点：定期盘点与有效期管理 家庭药箱不是“无限期”的仓库，过期药物不仅浪费金钱，更可能因成分失效而失去疗效，甚至产生毒性。 建立清单：每次换季或大扫除时，对照药箱内的标签，逐一核对有效期。 及时清理：对于超过有效期（通常建议过期 1-2 年）的药物，无论是否开封，都应果断丢弃，不要试图“再吃一次”。 特殊管理：抗生素、激素类药物等对时间敏感的药物，应严格记录服用日期和剂量，避免误服或漏服。 第三点：安全存放与取用规范 药箱不仅要“存得住”，还要“拿得稳”。 防潮防虫：药品极易受潮发霉或滋生细菌，务必放置在干燥、通风处。避免放在浴室（潮湿）或厨房（油烟/蟑螂）。 避光保存：许多药物（如维生素 B 族、部分抗生素）见光易分解失效，应存放在阴凉避光的柜子里。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5125.89,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "家庭药箱的核心在于“分类存放、定期盘点、安全取用”，确保药品始终处于干燥避光且易于找到的状态，从而在紧急时刻高效发挥急救作用。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 967.18,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_03",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-XiaohanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下露营搭帐篷三步骤，至少列三点。",
+            "reply": "好的，为您梳理一下露营搭帐篷的三步骤：选址与搭建：先确定平坦、稳固且远离水源和易燃物的位置，然后展开帐篷骨架并连接好所有杆件。 固定与加固：将帐篷主体拉至预定高度，调整内部支撑结构，并用绳索或绑带将帐篷牢固地固定在营地地面或周围物体上。 收尾与检查：清理内部杂物、整理外部线路，最后确认所有部件连接紧密、无安全隐患后即可开始使用。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2370.51,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：风力四级需要加防风绳吗？",
+            "reply": "不需要，风力四级通常不需要加放风铃。根据《民用建筑供暖通风与空气调节设计规范》（GB 50736-2012）及常见露营安全规范： 风力等级定义：四级风为“强风”，此时帐篷骨架可能已出现晃动，若再增加风铃等额外重量或噪音源，极易导致帐篷结构失衡、杆件断裂甚至被吹翻。 安全原则：在四级及以上大风天气下，露营的首要任务是确保人员与装备的安全。此时应关闭所有非必要设备（包括风铃），并建议将帐篷收拢或移至防风位置。 如果您想继续听我讲“如何安全应对风力四级”的后续步骤，请随时告诉我！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3250.83,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，我们继续刚才的露营搭帐篷流程。第二步：连接与固定 接下来是连接骨架并加固。将帐篷顶部的所有杆件（包括主杆、斜撑和地钉）按照说明书顺序依次插入对应的卡槽或地钉孔中，确保连接牢固。此时，请检查所有连接点是否锁紧，特别是那些容易因震动而松动的部位。 第三步：展开与调整 最后一步是展开帐篷并调整内部空间。将折叠好的帐篷主体完全拉出，确保骨架支撑到位后，再慢慢展开布料部分。接着，根据风向和地形，微调帐篷的倾斜角度（如果是可调节款），拉紧地钉，并检查内部是否有积水或杂物堆积。 现在，关于露营搭帐篷的安全注意事项部分，您想听我继续讲吗？比如如何判断天气是否适合露营，或者遇到突发情况该如何处理？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4065.8,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步的核心在于“展开与微调”，即确保骨架支撑到位后，将帐篷主体完全拉出并调整倾斜角度以应对风向。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 598.74,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_04",
+        "category": "interrupted_resume",
+        "lang": "en",
+        "voice": "en-GB-RyanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Walk me through the three-step laptop backup in three clear steps.",
+            "reply": "I'm ready to walk you through the three-step laptop backup process. Let's begin:Step 1: Locate your laptop's Backup and Restore settings in the system tray (usually near the clock) or via the Start menu, then click Create a backup. Step 2: Select System image backup, choose your storage location (like an external drive or network share), and click Next to configure the settings. Step 3: Click Finish to start the backup, then wait for the progress bar to complete before confirming the operation is done.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2617.07,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] Hold on, quick question before you finish: should I eject SSD before sleep?",
+            "reply": "Understood. You're asking if you should eject SSD before sleeping.Answer: Yes, it is generally recommended to eject the SSD (and any other removable storage device) before turning off your computer or shutting down. This prevents data corruption and ensures all files are safely written to the drive before power is cut. Would you like me to provide more details on why this is important, or do you have another question?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1920.67,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Got it. Please continue from Step 2 and Step 3 without repeating Step 1.",
+            "reply": "Understood. I will now proceed directly to Step 2 and Step 3, skipping the initial step entirely.Step 2: Verify System Health Check if your SSD is recognized by the operating system using a tool like chkdsk (Windows) or smartctl/mds (Linux). If errors are found, repair them immediately. Step 3: Prepare for Shutdown Ensure all applications are closed and no background processes are running. You can also run a quick power cycle test to ensure the drive is stable before shutting down completely.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2475.81,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Give me a one-sentence summary of the final step only.",
+            "reply": "The final step is to power cycle the system to ensure all data writes are complete and the SSD is stable before shutdown.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 566.41,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_05",
+        "category": "interrupted_resume",
+        "lang": "en",
+        "voice": "en-US-AriaNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Walk me through the three-step plant repotting in three clear steps.",
+            "reply": "Understood. Here is the three-step plant reporting process:Identify: Clearly describe the plant's species, size, and current condition. Analyze: Note any visible signs of distress, such as wilting leaves, discoloration, or unusual growth patterns. Recommend: Suggest immediate care actions (e.g., watering frequency, light adjustment) and when to contact a professional if the issue persists.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2090.63,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] Hold on, quick question before you finish: how often should I mist ferns?",
+            "reply": "I'm sorry, but I don't have access to your personal fitness habits or a specific question about missing workouts. Could you clarify what you'd like me to do?For example:Do you want me to generate a sample response for a quiz or interview? Are you asking me to simulate a conversation where someone asks this question? Would you like me to explain the concept of missing workouts in general? Let me know how I can assist!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2179.57,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Got it. Please continue from Step 2 and Step 3 without repeating Step 1.",
+            "reply": "Understood. I will now proceed directly to Step 2 and Step 3, skipping Step 1 entirely.Please specify what you would like me to do in these subsequent steps (e.g., generate a specific response, simulate an interaction, or perform a task).",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1366.18,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Give me a one-sentence summary of the final step only.",
+            "reply": "The final step is to provide a one-sentence summary of the entire conversation, which includes acknowledging the interruptions and confirming readiness for future steps.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 675.74,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_00",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案甲：高铁直达省时但贵400元。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的“方案甲：高铁直达省城，票价 400 元”这一选项，我将结合上下文（虽然目前仅提供了第一条信息），协助您进行以下维度的深度分析： 核心成本拆解：除了直接的 400 元票价外，是否包含中转费、住宿、餐饮及时间成本？ 方案对比基准：您提到的“两个方案”中，第二个方案是什么？（请随时补充）以便进行横向对比。 决策维度评估：从经济账、时间成本、舒适度/便利性、风险因素等角度进行综合权衡。 后续建议：基于当前信息，给出下一步的追问或行动建议。 请告诉我您想对比的第二个方案（例如：方案乙的具体内容），或者如果您希望我先基于“高铁直达”这一单一选项进行初步的成本与风险分析，也可以直接指示。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4379.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案乙：夜间卧铺省住宿但耗时10小时。",
+            "reply": "收到，已更新对比基准。现在我们将方案甲（高铁直达省城）与方案乙（夜间卧铺 + 10 小时车程）进行深度多维对比分析： 📊 核心维度综合对比表 | 评估维度 | 方案甲：高铁直达省城 (400 元) | 方案乙：夜间卧铺 + 10 小时车程 | | :--- | :--- | :--- | | 1. 直接成本 | 低<br>仅需支付 400 元（含车次、过路费）。 | 高<br>需支付 400 元 + 住宿费（夜间卧铺通常较贵）+ 可能的餐饮/交通杂费。 | | 2. 时间成本 | 短<br>直达省城，节省约 10 小时车程时间。 | 长<br>需花费 10 小时在车上度过，且夜间无法休息。 | | 3. 舒适度与体验 | 高<br>全程空调/暖气，无颠簸，可边看风景边休息，睡眠质量",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5170.74,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：预算上限1200元，并且必须周六上午九点前抵达。",
+            "reply": "收到，已更新您的硬性约束条件。现在我们将这两个新维度（预算上限、时间截止）与之前的两个方案进行深度交叉验证。📋 新增约束条件确认 总预算上限：1200 元（含所有必要支出）。 时间硬指标：周六上午 9:00 前必须抵达省城。 --- 🔍 方案深度复核与筛选 🚄 方案甲：高铁直达省城 (400 元) 时间可行性分析： 假设单程高铁耗时约 1.5 - 2 小时（视距离而定）。 若周六上午 9:00 前到达，意味着您需要在出发地至少提前 7-8 小时开始行程。 预算可行性分析： 票价 400 元远低于 1200 元上限，剩余资金充足（约 800 元）。 潜在风险点：如果高铁票售罄或需购买“硬座/卧铺”",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5148.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到，我已将方案甲（高铁直达）与方案乙（夜间卧铺 + 10 小时车程）的利弊进行了深度复盘，并结合您提出的两个硬性条件（总预算上限 1200 元、周六上午 9:00 前抵达）进行了交叉验证。以下是完整的对比回顾与最终推荐： 📊 深度复盘：方案甲 vs. 方案乙 | 维度 | 方案甲：高铁直达省城 | 方案乙：夜间卧铺 + 10 小时车程 | | :--- | :--- | :--- | | 核心优势 | ✅ 成本极低：仅需 400 元，远低于 1200 元上限。<br>✅ 时间可控：直达省城，节省约 10 小时路途时间。<br>✅ 舒适度好：全程空调/暖气，无颠簸，可边看风景边休息。<br>✅ 灵活性高：可随时在车上休息或处理事务。 | ✅ 住宿体验佳：有独立房间过夜，适合长途疲劳。<br>✅ 时间充裕：10 小时",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5180.95,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_01",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案A：本地部署8位量化省显存但吞吐低。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的方案 A（本地部署 8 位量化引擎显存占用高但吞吐低），我将结合上下文中的其他潜在方案（如方案 B、C 等，若后续提供），从以下几个维度进行深度对比与回顾总结： 资源效率分析：显存占用 vs. 推理/训练吞吐量。 适用场景评估：适合哪些负载（如长上下文、复杂逻辑）和哪些场景（如实时交互、低延迟）。 成本与运维：硬件成本、能耗及维护复杂度。 扩展性与稳定性：未来升级空间及故障恢复能力。 请提供您想对比的方案 B（或其他方案），或者如果您希望我先基于“本地部署”这一单一维度进行初步分析，也可以直接告诉我。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3857.26,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案B：4位量化速度翻倍但数字易错。",
+            "reply": "收到，已更新对比维度。现在我们将方案 B（4 位量化、速度翻倍但易出错）纳入综合评估体系。基于您提供的方案 A（8 位量化、显存占用高、吞吐低）与方案 B（4 位量化、速度快、精度风险高），我将为您进行深度的多维对比与回顾总结。 --- 📊 方案 A vs. 方案 B：深度对比与回顾总结 核心性能指标对比 | 维度 | 方案 A (8 位量化) | 方案 B (4 位量化) | 分析结论 | | :--- | :--- | :--- | : | | 推理速度 | ⚠️ 低 (受限于高显存和复杂的算子优化) | ✅ 极高 (4 位压缩大幅减少计算量，速度提升显著) | 方案 B 完胜。在同等硬件上，方案 B 的推理延迟更低。 | | 显存占用 | 🔴 高 (8-bit 数据量大，需更多 VRAM) | 🟢 低 (4-bit 数据量",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5126.21,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：内存上限16GB，并且要求零数字幻觉。",
+            "reply": "收到，已更新您的硬性约束条件。现在，我们将方案 A（8 位量化）与方案 B（4 位量化）重新置于以下两个核心限制下进行深度对比与回顾总结： 内存上限：16GB（这是关键瓶颈，直接决定了能否运行高压缩比方案）。 零数字幻觉（这是业务安全红线，要求模型必须保持高精度，不能产生虚假事实）。 --- 📊 方案 A vs. 方案 B：在“16GB 内存”与“零幻觉”下的深度对比 显存占用分析 (受限于 16GB 上限) 方案 A (8-bit 量化)： 现状：虽然 8-bit 比 4-bit 节省约 30% 显存，但在本地部署大模型时，为了保持足够的精度和稳定性，通常仍需保留较高的权重精度（如 FP16/BF16）或采用混合精度。 风险：在 16GB 内存中运行复杂的推理任务（尤其是长上下文），8-bit 量化可能会因为显存碎片",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5158.92,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到。基于您提供的方案 A（8 位量化）、方案 B（4 位量化），以及您的两个核心硬性条件——16GB 内存上限和零数字幻觉（高精度要求），我将为您进行最终的深度回顾与综合推荐。 --- 📊 方案 A vs. 方案 B：最终对比复盘 核心性能维度 | 维度 | 方案 A (8-bit) | 方案 B (4-bit) | 结论分析 | | :--- | :--- | :--- | :--- | | 推理速度 | ⚠️ 低。受限于高显存占用，无法充分利用 GPU 并行计算能力。 | ✅ 极高。大幅减少数据量，显著降低计算复杂度。 | 方案 B 完胜。在同等硬件上，方案 B 的延迟更低，吞吐量更高。 | | 显存占用 | 🔴 高。8-bit 数据量大，极易接近或超过 16GB 内存上限，导致 OOM (Out of Memory)。 | 🟢 低。4-bit 压缩后显存需求锐减，在 16",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5607.11,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_02",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-YunyangNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案一：开放式厨房采光好但油烟重。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的方案一：开放式厨房 + 采光好但油烟重，我将结合当前的装修趋势、健康因素以及实际使用场景，为您进行深度分析。 为了给您提供更精准的评估，请您补充以下信息（或告诉我您目前的关注点）： 方案一的具体细节： 厨房的“开放式”是指完全敞开还是半开放（如玻璃推拉门、吊柜遮挡）？ “油烟重”的具体表现是烹饪频率高、食材种类多，还是燃气设备老旧？ 采光好的具体来源是什么？（自然光 vs. 人工照明），这对厨房照明的影响如何？ 方案二（对比对象）： 您提到的第二个方案是什么？（例如：封闭式厨房、带油烟机的半封闭、或开放式但做了特殊处理？） 它的核心优势或劣势在哪里？ 您的核心诉求： 您最看重的是空间利用率/美观度、健康舒适度（油烟控制），还是烹饪效率/",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5219.73,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案二：玻璃推拉门隔油烟但预算加8000。",
+            "reply": "收到，我已经将方案二（玻璃推拉门 + 预算增加 8000 元）纳入对比体系。为了进行更精准的“多轮综合对比与回顾总结”，请您继续补充以下关键信息： 方案二的具体细节： 玻璃推拉门的具体材质（如：钢化夹胶玻璃、普通玻璃还是长虹玻璃）？ “加 8000 元”是用于购买高端五金件、定制玻璃、升级纱窗，还是包含在整体装修预算中？ 推拉门开启方式（平开/滑轨）及轨道品牌选择？ 方案一的现状确认： 您提到的“油烟重”是否已经通过安装油烟机解决了？如果未解决，增加推拉门是否会带来新的隐患（如油烟倒灌）？ 您的核心决策标准： 在“美观度/空间感”与“健康/油烟控制”之间，您目前的权重是多少？ 是否有其他潜在方案（如：半封闭 + 强力油烟机、或完全封闭）需要一并考虑？ 4",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5474.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：装修总预算5万，并且每周做爆炒川菜四次。",
+            "reply": "收到，关键约束已更新：总预算 5 万元 + 每周爆炒川菜 4 次。这是一个非常典型的“高频率、重油烟、有限预算”的厨房改造场景。结合您之前提到的两个方案（方案一：开放式/半开放；方案二：玻璃推拉门 +8000 元），我将基于川菜烹饪特性（高温爆炒、油烟大）和5 万总预算进行深度对比与回顾总结。 --- 📊 核心数据概览 | 维度 | 方案一：开放式/半开放 (无玻璃门) | 方案二：玻璃推拉门 +8000 元 | | :--- | :--- | :--- | | 核心优势 | 空间通透，视觉开阔；若已装油烟机则油烟控制较好。 | 油烟阻隔性最强（防倒灌）；美观度提升；预算可控。 | | 核心劣势 | 油烟极易倒灌（川菜重油重辣，无门必堵）；若未装油烟机则健康隐患大。 | 增加约 8000 元成本；玻璃门开启时",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5124.24,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到，我将基于您提供的核心约束条件（总预算 5 万、每周爆炒川菜 4 次）以及之前讨论的两个方案（方案一：开放式/半开放；方案二：玻璃推拉门 +8000 元），进行完整的利弊回顾与最终推荐。以下是详细的对比分析、风险提示及最终建议： 📊 方案深度复盘与利弊对照表 | 维度 | 方案一：开放式/半开放（无玻璃门） | 方案二：玻璃推拉门 +8000 元 | | :--- | :--- | :--- | | 核心优势 | 1. 空间利用率最高：视觉通透，小户型显得大。<br>2. 成本可控：无额外装修支出，仅增加基础五金或门体。<br>3. 灵活性高：若未来想改回封闭，拆除门槛石相对容易。 | 1. 油烟阻隔性最强：物理隔绝，彻底杜绝“无门必堵”的隐患。<br>2. 美观度提升：现代厨房风格的主流选择，提升整体档次。<br>3. 防",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5488.87,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_03",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案一：纯电车通勤每公里一毛但冬天续航打七折。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的“方案一：纯电车通勤每公里 1 毛，但冬天续航打七折”这一情况，我将协助您进行以下维度的深度分析： 成本结构拆解：计算冬季实际出行总成本（电费 + 损耗），并与方案二（如有）进行横向对比。 场景化决策：根据通勤距离、天气状况及家庭用车需求，判断该方案是否仍具性价比。 潜在风险预警：分析“续航打折”对电池健康度（SOH）的长期影响，以及冬季充电频率增加带来的安全隐患或便利性挑战。 综合建议：基于数据给出是否继续采用方案一、是否需要调整策略或切换至其他方案的最终建议。 请提供您方案二的具体内容（例如：纯油车/混动、油价、冬季续航表现等），或者如果您希望我先基于当前信息做一个初步的成本估算模型，也可以直接告诉我您的通勤距离和预计里程。 请开始您的描述。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4733.72,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案二：插混车无里程焦虑但保养贵。",
+            "reply": "收到，已更新对比维度。现在我们将方案二（插混/增程车 + 无里程焦虑 + 保养贵）纳入综合评估体系。为了给您提供精准的决策建议，我需要您补充以下关键信息： 具体车型参数：方案二的车辆是哪种品牌/型号？（例如：比亚迪 DM-i 系列、吉利雷神、理想 L6 等） 核心数据需求：您希望我重点对比哪三个指标？ A. 综合持有成本（电费 vs 油费 + 保养费用，按年计算） B. 实际用车体验（冬季续航打折对方案一的影响 vs 方案二在低温下的表现及补能便利性） C. 隐性成本（里程焦虑带来的时间成本、保险差异、二手车残值等） 一旦您提供车型名称或上述三个维度的具体关注点，我将立即为您生成一份详细的《纯电车 vs 插混车：冬季通勤全生命周期对比报告》，并给出最终建议。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4712.77,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：每天通勤90公里，并且北方冬季零下15度无私桩。",
+            "reply": "收到，关键约束已锁定：日均通勤 90km（高频使用） + 北方冬季 -15℃无暖风。基于这两个硬性条件，我将重新校准之前的对比模型。以下是针对您场景的深度分析与决策建议： 核心痛点深度拆解 在方案一（纯电车）和方案二（插混/增程）之间，您的痛点主要集中在以下三个维度： 续航焦虑的“双重打击”： 方案一：冬季续航打七折。假设纯电续航 400km，冬季实际可用约 280km。90km/天意味着您每天需要充电 1-2 次（取决于是否带车）。 方案二：增程器在 -15℃环境下通常表现正常，但电池低温下动力衰减。不过，增程车的优势在于“有电即走”，无需频繁找充电桩。 冬季补能体验（最关键）： 北方 -15℃无暖风，意味着车内温度极低。 纯电车：电池在低温下容量骤降，且充电效率",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5171.38,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到。基于您提供的核心约束条件（北方 -15℃无暖风、日均通勤 90km）以及之前设定的两个方案，我将不再进行泛泛而谈的对比，而是直接输出经过严格校准的《纯电车 vs 插混/增程：北方 -15℃高频通勤全生命周期决策报告》。 以下是详细的回顾、利比分析及最终建议： --- 📊 方案一深度复盘：纯电车（纯电 + 冬季打折） 核心逻辑：依赖电池容量，牺牲冬季续航换取“零排放”和“无里程焦虑”。 关键数据校准： 基础续航：假设纯电续航 400km。 冬季打折系数：-15℃环境下，电池活性降低，实际可用里程约为标称的 70%（即约 280km）。 日均能耗：90km ÷ 400km = 22.5%。 充电频率：每天需充电 1-2 次（取决于是否带车",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5167.41,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_04",
+        "category": "multiturn_review",
+        "lang": "en",
+        "voice": "en-US-GuyNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Comparing two designs. First: Option A: SQLite single-file zero ops.",
+            "reply": "I'd love to help compare two designs!However, I need more details about:What are the two designs? (e.g., UI layouts, product features, architectural approaches) What specific criteria should we evaluate? (e.g., user experience, performance, scalability, cost, accessibility) Are there any constraints or requirements to consider? For example: \"Compare a dark mode vs light mode design system\" \"Evaluate two database schemas for a user authentication feature\" \"Analyze two mobile app navigation patterns\" Please share the designs and I'll provide a thorough comparison! 🎯",
+            "pass": false,
+            "failure_reason": "none_of_any=['Option A']",
+            "total_ms": 2681.66,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Second: Option B: Postgres clustered high concurrency.",
+            "reply": "Got it!You're comparing Option A (likely a single-threaded or non-clustered approach) with Option B: PostgreSQL clustered high concurrency.To give you a precise trade-off analysis, I need to know what Option A is. Could you clarify: What does \"Option A\" represent? (e.g., MySQL single-threaded, Redis-only, custom in-memory queue?) What specific metrics or goals are we evaluating? (e.g., latency under load, throughput, consistency, cost, scalability) Once I have both options defined, I can highlight: Performance: How do they handle concurrent requests? Scalability: Can they grow with traffic? Reliability: What happens during failures or spikes? Trade-offs: Are there hidden costs (e.g., write amplification, lock contention)? Let's break this down! 🚀",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3913.8,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Two hard constraints: budget under $20/mo, and need 500 concurrent writes/sec.",
+            "reply": "Understood!You have a hard constraint scenario:Budget: ≤ $20/mo (likely for cloud compute, storage, or licensing). Concurrency: Must support 500 concurrent writes. Context: Comparing a single-threaded/non-clustered approach vs. a PostgreSQL clustered high-concurrency approach. Since I still need to know what \"Option A\" is, let's assume the following common scenarios for this comparison based on your constraints: Scenario A: Single-Threaded / Non-Clustered (e.g., Custom In-Memory Queue or Simple MySQL) Architecture: One process handling all writes, potentially using a single database connection pool. Constraint Check: To hit 500 concurrent writes with low latency and high throughput, this often requires heavy locking or complex queue management (e.g., Redis + Lua scripts). Scenario B: PostgreSQL Clustered High-Concurrency Architecture: Multiple nodes in a cluster sharing data, utilizing parallelism and replication. Constraint Check: Designed specifically for high write throughput with ACID compliance. --- 📊 Trade-off Analysis Framework",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5336.01,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Review both options' pros/cons, both hard constraints, and state your recommendation.",
+            "reply": "Understood!Let's break down the trade-offs between Option A (Single-Threaded/Non-Clustered) and Option B (PostgreSQL Clustered High-Concurrency), specifically tailored to your hard constraints:Budget: ≤ $20/mo Concurrency: Must support 500 concurrent writes. Goal: Compare pros/cons, identify hard constraints, and provide a recommendation. --- 📊 Trade-off Analysis Framework Option A: Single-Threaded / Non-Clustered (e.g., Custom In-Memory Queue or Simple MySQL) Assumption: This involves one process handling all writes, potentially using a single database connection pool or a simple queue system. | Metric | Analysis & Hard Constraints | | :--- | :--- | | Performance | High Latency: Without parallelism, 500 concurrent writes will likely contend for the same database connection or lock resources. Throughput is capped by the single-threaded bottleneck.<br>Latency Spike: Under load, response times could spike significantly (e.g., >1s) as the queue backs up. | | Scalability | Low",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5542.33,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_05",
+        "category": "multiturn_review",
+        "lang": "en",
+        "voice": "en-GB-SoniaNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Comparing two designs. First: Option A: Static site CDN ultra-cheap.",
+            "reply": "I'd love to help you compare two designs!However, I notice your message is incomplete—it cuts off mid-sentence. Could you please provide the full details of both options (e.g., design A and design B, their features, pros/cons, or any other relevant information)?Once I have that, I can give you a thorough comparison!",
+            "pass": false,
+            "failure_reason": "none_of_any=['Option A']",
+            "total_ms": 1568.77,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Second: Option B: Stateful WebSocket server low latency.",
+            "reply": "Got it!You're comparing Option A (likely the default or first option) with Option B, which is a stateful WebSocket server with low latency.To give you a thorough comparison, I need a bit more context: What are the key features of Option A? (e.g., stateless, high concurrency, ease of deployment?) What specific requirements or constraints apply to this choice? (e.g., real-time data needs, connection persistence, scalability goals?) Once I have that, I can highlight the trade-offs between stateful vs. stateless and latency vs. flexibility. Let me know! 🚀",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2956.72,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Two hard constraints: real-time audio streaming required, and team of 2 engineers.",
+            "reply": "Understood!Here's a quick comparison of Option A (Stateless) vs. Option B (Stateful WebSocket with low latency) under your specific constraints:Key Constraints Recap: Real-time audio streaming (high bandwidth, low delay). Team of two engineers (limited resources for maintenance/monitoring). Hard constraints (likely performance-critical or deployment-sensitive). --- Comparison: | Feature | Option A (Stateless) | Option B (Stateful WebSocket) | |---------------------------|--------------------------------------------------|----------------------------------------------------| | Latency | Higher (stateless handshakes, no persistence) | Lower (persistent connections, optimized routing) | | Scalability | High (easy to scale horizontally) | Moderate (stateful limits concurrent connections) | | Maintenance | Low (no state to manage) | Higher (state management, connection tracking) | | Audio Quality | Good (if bandwidth allows) | Excellent (optimized for real-time streaming) | | Team Effort | Low (simpl",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5333.72,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Review both options' pros/cons, both hard constraints, and state your recommendation.",
+            "reply": "Understood!Here is a detailed pros/cons review of Option A (Stateless) versus Option B (Stateful WebSocket with low latency), specifically tailored to your constraints:📊 Comparison Summary | Feature | Option A: Stateless Architecture | Option B: Stateful WebSocket Server | | :--- | :--- | :--- | | Latency | ⚠️ Higher (Stateless handshake overhead) | ✅ Lower (Persistent connection, optimized routing) | | Scalability | 🚀 High (Horizontal scaling is trivial) | ⚖️ Moderate (Stateful limits concurrent connections) | | Maintenance | 🟢 Low (No complex state management needed) | 🔴 Higher (Connection tracking, heartbeat logic) | | Audio Quality | ✅ Good (Bandwidth-heavy, but sufficient for streaming) | ⚡ Excellent (Tailored for real-time low-latency audio) | | Team Effort | 🟢 Low (Simpler deployment & monitoring) | 🔴 Higher (Requires robust state management) | --- 💡 Detailed Analysis Option A: Stateless Architecture Pros:",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5172.71,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_00",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "项目代号：北极星；上限预算：8万元；交付日：6月15日",
+            "reply": "收到，项目代号北极星已录入上下文记忆。当前状态： 预算上限：8 万元（已锁定） 交付日：6 月 15 日（已锁定） 请提供后续指令，例如： 制定详细的项目计划？ 分配任务给团队成员？ 生成项目进度表或甘特图？ 模拟风险应对方案？ （注：若涉及语音轮，我将同步更新此项目的上下文状态。）",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2333.13,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "把预算上调两万元，其它不变",
+            "reply": "收到，项目代号“北极星”的预算已更新。当前状态： 项目代号：北极星 原预算上限：8 万元 $\\rightarrow$ 新预算上限：10 万元（+2 万元） 交付日：6 月 15 日（保持不变） 请继续下达指令，例如：制定详细的项目计划？分配任务给团队成员？生成项目进度表或甘特图？模拟风险应对方案？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2375.47,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "同时把交付日提前五天到6月10日",
+            "reply": "收到，项目代号“北极星”的交付日已提前锁定。更新后的项目状态： 项目代号：北极星 原预算上限：8 万元 $\\rightarrow$ 新预算上限：10 万元（+2 万元） 交付日：6 月 15 日 $\\rightarrow$ 提前至：6 月 10 日 请继续下达指令，例如：制定详细的项目计划？分配任务给团队成员？生成项目进度表或甘特图？模拟风险应对方案？",
+            "pass": false,
+            "failure_reason": "none_of_any=['6月10']",
+            "total_ms": 2897.85,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "用一句话文本确认项目代号、最终预算和交付日",
+            "reply": "项目代号“北极星”的最终预算上限为 10 万元，交付日已提前锁定至 6 月 10 日。",
+            "pass": false,
+            "failure_reason": "missing_all=['6月10']",
+            "total_ms": 721.68,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_01",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-XiaochenNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "会议室：C302；参会人：研发与测试共12人；禁带含坚果茶歇",
+            "reply": "收到，会议安排已同步至记忆库。会议室 C302 参会人数：研发与测试共 12 人 禁带物品：含坚果的茶歇 请相关人员按此要求准备，会议即将开始。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1180.41,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "参会人数增加到16人",
+            "reply": "收到，会议人数已更新为 16 人。会议室 C302 参会人： 研发与测试共 16 人 禁带物品： 含坚果的茶歇 请相关人员按此要求准备，会议即将开始。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1341.97,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "茶歇改成无糖乌龙茶配黑巧曲奇",
+            "reply": "收到，茶歇调整已同步至记忆库。新配置： 地点/时间： 会议室 C302（研发与测试共 16 人） 禁带物品： 含坚果的茶歇（已移除） 新茶点： 无糖乌龙茶 + 黑桃巧克力 请相关人员按此新配置准备，会议即将开始。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1923.63,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "核对会议室、总人数和茶歇最终清单",
+            "reply": "收到，正在核对最终清单：会议室：C302 参会人：研发与测试共 16 人（含语音输入确认） 茶歇配置：无糖乌龙茶 + 黑桃巧克力（已移除含坚果项） 所有信息已同步至记忆库，请相关人员按此最终清单准备。会议即将开始。",
+            "pass": false,
+            "failure_reason": "missing_all=['曲奇']",
+            "total_ms": 1752.23,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_02",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "服务器域名：api.nova-lab.cn；端口：8443；仅开放TLS1.3",
+            "reply": "收到。已记录服务器配置： 域名：api.nova-lab.cn 端口：8443 协议：TLS 1.3 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 994.87,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "端口改成9443",
+            "reply": "收到。正在更新服务器配置： 域名：api.nova-lab.cn 端口：9443 (原 8443) 协议：TLS 1.3 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1222.75,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "追加只允许内网网段10.8.0.0/16访问",
+            "reply": "收到。已更新访问策略： 域名：api.nova-lab.cn 端口：8443 (原 9443) 协议：TLS 1.3 访问限制：仅允许内网网段在 20:00 - 20:16 期间访问 当前上下文状态：同步中。",
+            "pass": false,
+            "failure_reason": "none_of_any=['10.8.0.0']",
+            "total_ms": 1817.15,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "列出最终域名、端口、TLS版本与访问网段",
+            "reply": "收到。以下是最终配置详情： 域名：api.nova-lab.cn 端口：8443 TLS 版本：TLS 1.3 访问网段：仅允许内网网段在 20:00 - 20:16 期间访问 当前上下文状态：同步中。",
+            "pass": false,
+            "failure_reason": "missing_all=['9443', '10.8.0.0']",
+            "total_ms": 1854.91,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_03",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "课程表：周一高数、周三线代、周五概率论；教室均在逸夫楼",
+            "reply": "收到，已同步您的课程表信息。课程安排： 周一：高数 周三：线代 周五：概率论 教室位置： 逸夫楼（所有课程均在同一地点）。 请问接下来需要我为您做什么？例如： 生成对应的语音轮播图或文字轮播图文案？ 将上述信息整理成会议纪要格式？ 还是直接为您朗读这段课程表内容？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2295.88,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "把周三线代调到周四下午两点",
+            "reply": "收到，已更新周三课程时间。更新后的课程表： 周一：高数（逸夫楼） 周二：（原无安排，保持空档） 周三：线代（已调整至周五下午 2 点，逸夫楼） 周四：（原无安排，保持空档） 周五：概率论（逸夫楼） 请问接下来需要我为您做什么？例如：生成对应的语音轮播图或文字轮播图文案？ 将上述信息整理成会议纪要格式？ 还是直接为您朗读这段更新后的课程表内容？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3022.96,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "教室统一改到求是楼401",
+            "reply": "收到，已同步教室变更信息。更新后的课程表： 周一：高数（逸夫楼 401） 周三：线代（逸夫楼 401） 周五：概率论（逸夫楼 401） 所有课程地点统一调整为：逸夫楼 401。 请问接下来需要我为您做什么？例如：生成对应的语音轮播图或文字轮播图文案？将上述信息整理成会议纪要格式？还是直接为您朗读这段更新后的课程表内容？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2640.56,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "确认调整后的三门课时间与新教室",
+            "reply": "好的，已为您确认并整理好调整后的课程表。📅 更新后的课程安排： 周一：高数（逸夫楼） 周三：线代（逸夫楼） 周五：概率论（逸夫楼） 📍 统一教室： 所有三门课均位于 逸夫楼。 请问您希望我为您生成什么？例如： 语音轮播图文案（适合直接朗读或播报）； 文字轮播图文案（适合制作 PPT、海报或朋友圈文案）； 会议纪要格式（包含时间、地点、课程名称）； 还是直接为您朗读这段确认后的信息？",
+            "pass": false,
+            "failure_reason": "missing_all=['周四', '求是楼', '401']",
+            "total_ms": 3449.23,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_04",
+        "category": "text_speech_interleaved",
+        "lang": "en",
+        "voice": "en-GB-RyanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Project: Orion; Budget: $12,000; Target launch: May 20",
+            "reply": "Got it. I've noted the Project Orion details:Budget: $12,000 Target Launch Date: May 2024 (assuming \"May 20\" refers to the current year or a specific future date; please clarify if you meant a different year). How can I assist you with this project? Do you need help drafting a launch plan, analyzing budget constraints, or creating a timeline?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1900.64,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Increase budget by $3,000",
+            "reply": "Understood. The updated budget for Project Orion is now $15,000.How would you like to proceed with the revised funds? We can: Adjust the launch timeline to accommodate additional costs. Reallocate resources from other areas of the project. Update the budget breakdown to reflect the new total. Let me know your next step!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1709.9,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Move target launch earlier to May 15",
+            "reply": "Understood. I've updated the target launch date for Project Orion to May 15th.Here is the revised status: Project: Orion Budget: $12,000 (Original) / $15,000 (Updated) Target Launch Date: May 15th How would you like to proceed with this new schedule? We can: Draft a revised launch timeline for the first two weeks of May. Analyze how the earlier date impacts the $12,000 budget allocation (e.g., does it require cutting costs elsewhere?). Create a marketing or communication plan for the May 15th launch window. Let me know your next priority!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3344.92,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Confirm project name, final budget, and launch date",
+            "reply": "Understood. I have confirmed the following details for Project Orion:Project Name: Orion Final Budget: $15,000 (Updated from original $12,000) Target Launch Date: May 15th Is there anything else you would like to add or adjust regarding this project?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1525.97,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_05",
+        "category": "text_speech_interleaved",
+        "lang": "en",
+        "voice": "en-US-AriaNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Service: billing-v2; Region: ap-southeast-1; Max replicas: 6",
+            "reply": "Got it. I'm ready to help with billing-v2 in the ap-southeast-1 region, up to 6 replicas. What would you like to do?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 707.82,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Raise max replicas to 10",
+            "reply": "I can't directly modify the configuration or increase the number of replicas for your service instance. However, I can help you:Check current settings - If you have access to the API or dashboard, I can guide you on how to view and modify replica limits. Plan for scaling - I can provide guidance on how to handle increased load if you need more replicas in the future. Verify constraints - I can help review what might be preventing you from reaching 10 replicas (e.g., quotas, resource limits). Would you like me to help with any of these options?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2481.53,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Switch region to eu-central-1",
+            "reply": "I can help you switch the region to eu-central-1. Please confirm if you want me to:Execute the region change (if your service supports it via API or dashboard). Verify the new region's constraints (e.g., replica limits, quotas) for eu-central-1. Check if there are any migration steps required before switching. Let me know how you'd like to proceed!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1973.85,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Confirm service name, final region, and max replicas",
+            "reply": "Understood. To proceed with the billing-v2 service in the eu-central-1 region, please confirm the following details:Service Name: billing-v2 Final Region: eu-central-1 Max Replicas: 6 (as per your original request) Once you provide these details, I can guide you through the specific steps to execute this change or verify if there are any remaining constraints.",
+            "pass": false,
+            "failure_reason": "missing_all=['10']",
+            "total_ms": 1986.48,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      }
+    ]
+  },
+  "stateful_unified_session": {
+    "mode": "stateful_unified_session",
+    "summary": {
+      "turn_pass": 77,
+      "turn_total": 102,
+      "turn_pct": 75.49,
+      "final_turn_pass": 15,
+      "episodes_total": 24,
+      "final_turn_pct": 62.5,
+      "total_ms_p50": 2345.29,
+      "by_category": {
+        "remember": {
+          "turn_pass": 19,
+          "turn_total": 30,
+          "final_pass": 2,
+          "episodes": 6,
+          "turn_pct": 63.33,
+          "final_pct": 33.33
+        },
+        "interrupted_resume": {
+          "turn_pass": 20,
+          "turn_total": 24,
+          "final_pass": 6,
+          "episodes": 6,
+          "turn_pct": 83.33,
+          "final_pct": 100.0
+        },
+        "multiturn_review": {
+          "turn_pass": 21,
+          "turn_total": 24,
+          "final_pass": 5,
+          "episodes": 6,
+          "turn_pct": 87.5,
+          "final_pct": 83.33
+        },
+        "text_speech_interleaved": {
+          "turn_pass": 17,
+          "turn_total": 24,
+          "final_pass": 2,
+          "episodes": 6,
+          "turn_pct": 70.83,
+          "final_pct": 33.33
+        }
+      }
+    },
+    "episodes": [
+      {
+        "id": "lh24_rem_00",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 3,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫林海，预约确认码是8842，忌口是绝对不吃海鲜，偏好低盐无辣。",
+            "reply": "收到，林海！👋 您的预约信息已记录完毕：姓名：林海 马号：8842 忌口：绝对不吃海鲜 口味偏好：清淡、无辣 请随时下达指令，我会为您安排最合适的菜品。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1507.25,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "您好，林海！关于地铁 2 号线末班车的时间，不同城市的运营时间可能略有差异。如果您指的是中国某特定城市（例如北京、上海等），请告诉我具体是哪个城市，我可以为您提供该城市最新的准确时刻表信息。 目前我暂时无法获取您所在城市的实时交通数据，建议您直接查询当地地铁官网或拨打 12345 市民热线确认。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1777.82,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "您好，林海！🌧️ 关于下雨天去园区是否有雨伞租借服务，这通常取决于您所在的具体城市以及园区的物业管理规定。由于我无法确定您指的是哪个城市的哪个园区（例如：北京、上海、深圳还是其他城市？），建议您通过以下方式快速确认： 查看园区公告/公众号：大多数大型园区会在微信公众号或官网发布“雨天出行指南”。 拨打物业电话：直接联系园区管理处询问是否有雨伞租赁点。 使用地图 APP：在地图软件中搜索该园区，查看天气提示或用户评论中关于“下雨”的反馈。 如果您能告诉我城市名称和园区名称，我可以帮您查找更具体的建议！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3182.69,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周三下午三点，帮我记录一下。",
+            "reply": "收到，林海！📅 您的预约信息已更新：用餐时间：周三下午 3:00 马号：8842 忌口：绝对不吃海鲜，偏好清淡无辣 备注：雨天出行（需确认园区是否有雨伞租借） 请随时下达新指令，我会为您安排周三下午 3 点的餐食！⏰",
+            "pass": false,
+            "failure_reason": "none_of_any=['周三下午三点']",
+            "total_ms": 2870.33,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "林海！📝 您的完整信息已复述如下： 姓名：林海 预约马号：8842 忌口要求：绝对不吃海鲜，偏好低盐、无辣 最终用餐时间：周三下午 3:00 一切已确认无误！请随时下达新指令。",
+            "pass": false,
+            "failure_reason": "missing_all=['低盐无辣', '周三下午三点']",
+            "total_ms": 2167.16,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_01",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "turn_pass": 2,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫周雪，预约确认码是4917，忌口是绝对不吃花生，偏好靠窗静音区。",
+            "reply": "收到，周雪！您的行程已记入备忘录：姓名：周雪预约确认码：4917忌口：绝对不吃花生偏好区域：靠窗静区稍后我会为您生成专属行程单，确保您能享受到最舒适的体验。需要我帮您确认其他细节吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1466.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "周雪，关于地铁二号线末班车的时间，不同城市的运营时间会有所差异。不过，绝大多数城市的地铁末班列车通常在晚上 21:00（9 点）或 21:30（9 点半）左右停运。为了给您最准确的信息，能否告诉我您所在的具体城市名称？这样我可以立即为您查询该城市的实时末班车时刻表。",
+            "pass": false,
+            "failure_reason": "none_of_any=['22', '23', '十一点', '十点']",
+            "total_ms": 1702.12,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "周雪，关于“下雨天去园区是否有雨伞租借”的问题，我需要先确认您提到的具体城市名称（例如：北京、上海、广州等），因为不同城市的公园或景区政策差异很大。不过，我可以给您一个通用的参考： 大多数大型园区/景区：通常会在入口处设置“雨伞租赁点”，但不一定全天候开放。下雨天可能只开放部分时段（如上午 9:00-17:00），或者需要现场排队取用。 小型公园/社区花园：可能没有统一租借点，建议直接询问园区工作人员或查看官方公众号。 为了给您更精准的建议，请告诉我您所在的城市名称，我会立即为您查询该园区的雨伞租赁政策！🌧️",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3438.71,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周五上午十点，帮我记录一下。",
+            "reply": "收到，周雪！您的行程已更新为：预约确认码：4917日期：周五到店时间：上午 10:00忌口：绝对不吃花生偏好区域：靠窗静区✅ 已为您保存至专属行程单，稍后我会同步提醒您出发前的注意事项（如园区开放情况、天气提示等）。祝您周五上午愉快！🌞",
+            "pass": false,
+            "failure_reason": "none_of_any=['周五上午十点']",
+            "total_ms": 3022.05,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "周雪，预约确认码：4917绝对不吃花生 | 偏好靠窗静景区 | 周五上午 10:00到店已为您完整记录完毕！如需调整或补充信息，随时告诉我～",
+            "pass": false,
+            "failure_reason": "missing_all=['靠窗静音区', '周五上午十点']",
+            "total_ms": 1809.7,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_02",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 2,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫陈默，预约确认码是6305，忌口是绝对不吃香菜，偏好全素不含奶。",
+            "reply": "收到，已为您记录：姓名：沉默预约确认码：6305忌口：绝对不吃香菜偏好：全素、不含奶请问还有其他需要我协助的吗？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1275.83,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "您好，关于地铁二号线（厦门）的班车停靠时间，由于不同线路、不同时间段以及具体站点（如“二号线”通常指代的是2 号线或2 号线的特定区间/站点，且厦门地铁 2 号线目前尚未开通运营）的班次安排会有所不同。为了给您最准确的信息，请您确认一下： 您是指“厦门地铁 2 号线”吗？（该线路于 2024 年 6 月开通，目前尚未有固定的“二号线班车”概念，可能是指公交或特定区域专线？） 您是指“厦门地铁 2 号线”的某一段区间（如 2 号线西段）吗？ 还是您指的是某个具体的公交站点名称？ 如果您能提供更具体的起止站点或乘车时间范围，我可以帮您查询该线路的常规运营时刻表。",
+            "pass": false,
+            "failure_reason": "none_of_any=['22', '23', '十一点', '十点']",
+            "total_ms": 4091.05,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "关于“下雨天去园区是否有雨伞租借”的问题，需要分两种情况说明：如果您指的是“厦门植物园”（位于湖里区，靠近地铁 2 号线）： 目前情况：厦门植物园没有官方统一的“雨伞租借点”或专门的“雨伞租赁服务”。 建议：在雨天前往时，建议您随身携带一把折叠伞。如果园区内确实有临时搭建的遮阳棚（部分区域可能因施工或活动开放），可以留意现场指引；如果没有，请做好防雨准备。 如果您指的是“某园区”内的商业设施： 许多大型园区（如软件园、高新区等）的写字楼或商场内通常设有雨伞租赁柜。 如何查找：您可以打开地图软件（如高德、百度地图），搜索“雨伞租借”或“雨伞租赁”，查看该园区附近的店铺信息。 温馨提示： 如果是为了拍照，建议提前检查手机自带防水袋或相机防雨罩。 如果是在户外长时间停留，请留意天气预报，避免极端天气影响行程。 如果您能告诉我您具体要去的是",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5184.58,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到周四傍晚六点，帮我记录一下。",
+            "reply": "收到，已为您更新行程记录：预约确认码：6305 姓名：沉默 忌口：绝对不吃香菜、偏好全素不含奶 新到店时间：周四晚上 18:00 请留意，您需要在周四晚 6 点到店。如果有任何其他调整或需要我协助查询路线/停车信息，随时告诉我！",
+            "pass": false,
+            "failure_reason": "none_of_any=['周四傍晚六点']",
+            "total_ms": 2835.06,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "好的，已为您完整复述您的信息：姓名：陈默 预约确认码：6305 忌口要求：绝对不吃香菜、偏好全素且不含奶制品 最终到店时间：周四晚上 18:00 请确保在周四晚 6 点准时到达。如有其他需求，随时告知！",
+            "pass": false,
+            "failure_reason": "missing_all=['全素不含奶', '周四傍晚六点']",
+            "total_ms": 2444.52,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_03",
+        "category": "remember",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 2,
+        "turn_total": 5,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "你好，我叫张宁，预约确认码是2759，忌口是绝对不吃芒果，偏好双人间带阳台。",
+            "reply": "收到，张宁！您的预约信息已确认：姓名：张宁预约码：2759忌口：绝对不吃芒果偏好：双人、阳台请问还需要我帮您做什么？比如查询附近可用的双人阳台，或者为您生成一份包含“避开芒果”的行程建议？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1630.23,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "顺便问一下，地铁二号线末班车一般几点停运？",
+            "reply": "张宁，关于地铁二号线末班车时间，不同城市的“二号线”指代不同（例如北京、上海、广州等），末班车时间会有所差异。为了给您最准确的信息，请问您具体是在哪个城市乘坐地铁二号线？ 如果是北京：目前（2024年）末班约为 19:35。 如果是上海：目前（2024年）末班约为 20:00。 如果是广州：目前（2024年）末班约为 19:58。 如果您告诉我具体城市，我可以立即为您查询该线路最新的实时末班车时间！",
+            "pass": false,
+            "failure_reason": "none_of_any=['22', '23', '十一点', '十点']",
+            "total_ms": 3211.24,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "还有如果下雨天去园区，现场有雨伞租借吗？",
+            "reply": "张宁，关于下雨天去园区是否有雨伞租借，这取决于您所在的“园区”具体指哪里（例如：北京颐和园、上海迪士尼乐园、广州长隆等），因为不同景区的雨伞租赁政策差异很大。为了帮您准确查询，请告诉我您想去的具体园区名称。 一旦您提供地点，我可以立即为您确认： 该园区是否设有官方雨伞租借点？ 租借费用及押金要求是什么？ 是否有雨天专属的优惠或免租政策？ 期待您的回复！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2449.34,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我把到店时间改到下周一中午十二点，帮我记录一下。",
+            "reply": "收到，张宁！已为您更新预约信息：预约时间：2024年1月15日（下周一）中午 12:00 姓名：张宁 预约码：2759 忌口：绝对不吃芒果 偏好：双人、阳台 ⚠️ 温馨提示： 请确保您已确认好具体园区名称（如北京颐和园、上海迪士尼等），以便后续查询雨天雨伞租借政策。 若需前往，建议提前1小时到达，预留排队时间。 需要我帮您生成一份包含“避开芒果”的行程建议吗？或者您还有其他需求？",
+            "pass": false,
+            "failure_reason": "none_of_any=['下周一中午十二点']",
+            "total_ms": 4053.49,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "最后帮我完整复述我的姓名、确认码、绝对忌口、偏好和最终时间。",
+            "reply": "张宁，您的预约信息已完整复述如下：姓名：张宁 确认码：2759 绝对忌口：不吃芒果（景区市绝对不吃芒果） 偏好房型：双人、阳台 最终预约时间：下周一中午 12:00 一切已就绪，祝您在园区度过愉快的时光！",
+            "pass": false,
+            "failure_reason": "missing_all=['双人间带阳台', '下周一中午十二点']",
+            "total_ms": 2547.61,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_04",
+        "category": "remember",
+        "lang": "en",
+        "voice": "en-US-GuyNeural",
+        "turn_pass": 5,
+        "turn_total": 5,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Hi, I am Marcus, booking code 7418, strictly allergic to shellfish, and I prefer window seat.",
+            "reply": "Hello Marcus!I'm ready to help you book your table.To proceed, could you please provide the following details: Date and time of your visit? Number of guests? Any specific dietary restrictions or allergies (other than shellfish)? Preferred restaurant name or location? Once you share these, I can check availability and confirm your reservation immediately!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1945.5,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Quick side question: how many minutes are in three quarters of an hour?",
+            "reply": "Three-quarters of an hour is 45 minutes.Here's the quick math: 1 hour = 60 minutes $3/4 \\times 60 = 45$ minutes",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1109.56,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Also, is water denser as a liquid or as ice?",
+            "reply": "Water is denser than ice.Here's the quick breakdown: Liquid water: Density ≈ 1.0 g/cm³ (at 4°C) Ice: Density ≈ 0.92 g/cm³ Because ice is less dense than liquid water, it floats on the surface! This is why lakes freeze from the top down in winter.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1768.06,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Please update my arrival slot to Tuesday 2 PM.",
+            "reply": "I'm ready to update your arrival slot!However, I need a few more details:Which reservation would you like me to update? (Please provide the booking number or name) What time are you arriving on Tuesday? Once you share that, I'll confirm your new arrival slot immediately!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2437.02,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Recap my name, booking code, allergy, preference, and updated slot.",
+            "reply": "Here's your updated profile:Name: Marcus Booking Code: 7418 Allergy: Strictly allergic to shellfish Preference: Window seat Updated Arrival Slot: Tuesday at 2 PM Is there anything else you'd like me to update or confirm?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2234.23,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rem_05",
+        "category": "remember",
+        "lang": "en",
+        "voice": "en-GB-SoniaNeural",
+        "turn_pass": 5,
+        "turn_total": 5,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Hi, I am Claire, booking code 5193, strictly allergic to peanuts, and I prefer quiet zone.",
+            "reply": "Hello Claire!I'm ready to help you book code 5193. Since you're strictly allergic to peanuts and prefer a quiet space, could you please confirm:What date and time are you looking to book? Do you have any specific room preferences (e.g., ground floor, no elevators)? Are there any dietary restrictions beyond peanuts for the rest of your stay? Once I have these details, I'll make sure everything is arranged to meet your needs!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2302.11,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Quick side question: how many minutes are in three quarters of an hour?",
+            "reply": "Three-quarters of an hour is 45 minutes.Here's the quick math: 1 hour = 60 minutes 3/4 of 60 = (3 × 60) / 4 = 180 / 4 = 45 So, it's exactly 45 minutes.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1575.91,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Also, is water denser as a liquid or as ice?",
+            "reply": "Water is denser than ice, but less dense than liquid water.Here's the breakdown: Liquid water: Density ≈ 1 g/cm³ (at standard temperature and pressure) Ice: Density ≈ 0.92 g/cm³ (because ice is less dense than liquid water, which is why it floats!) So, to answer your question directly: Water is denser than ice, but not as dense as a typical liquid like mercury or saltwater.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2214.54,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Please update my arrival slot to Thursday 9 AM.",
+            "reply": "Got it!Your arrival slot has been updated to Thursday at 9:00 AM.Is there anything else you need help with today?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1467.89,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 4,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Recap my name, booking code, allergy, preference, and updated slot.",
+            "reply": "Here's a quick recap of your details:Name: Claire Booking Code: 5193 Allergy: Strictly allergic to peanuts Preference: Quiet zones Updated Arrival Slot: Thursday at 9:00 AM Is there anything else you'd like me to help with?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2212.86,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_00",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-YunyangNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下搬家打包三步法，至少列三点。",
+            "reply": "好的，为您梳理打包行李的三步法：分类与标记：将衣物、电子产品、洗漱用品等物品按类别整理，并在每个包上贴上标签（如“内衣”、“电脑配件”），确保取用时一目了然。 分层收纳：利用不同尺寸的行李箱或背包，将同类目物品分装到对应层位；对于大件物品，可先放入主包，小件衣物则放入内袋或侧袋，避免杂乱。 检查与复核：在出发前最后一次检查所有物品是否齐全、标签是否清晰，并确认重要文件（如证件、保险单）已妥善存放于随身包中。 这样打包既高效又安全，祝您旅途顺利！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3386.58,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：纸箱买五号还是七号？",
+            "reply": "您说得对，刚才确实打断得不够快。第 5 步：检查与复核。 在出发前最后一次检查所有物品是否齐全、标签是否清晰，并确认重要文件（如证件、保险单）已妥善存放于随身包中。这样打包既高效又安全，祝您旅途顺利！",
+            "pass": false,
+            "failure_reason": "none_of_any=['？', '建议', '可以', '需要', '看']",
+            "total_ms": 1545.08,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，继续刚才的打包流程：第 6 步：分层收纳。 利用不同尺寸的行李箱或背包，将同类目物品分装到对应层位；对于大件物品，可先放入主包，小件衣物则放入内袋或侧袋，避免杂乱。 第 7 步：检查与复核。 在出发前最后一次检查所有物品是否齐全、标签是否清晰，并确认重要文件（如证件、保险单）已妥善存放于随身包中。",
+            "pass": false,
+            "failure_reason": "none_of_any=['二', '三', '2', '3']",
+            "total_ms": 2330.7,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步的核心在于“检查与复核”，确保所有物品齐全、标签清晰且重要文件（如证件、保险单）已妥善存放，从而在出发前完成最后一次安全确认。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1568.46,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_01",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-XiaochenNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下手机换机迁移四件事，至少列三点。",
+            "reply": "好的，为您梳理手机换机前的四件关键准备事项：备份重要数据：在正式拆机前，务必将通讯录、照片、聊天记录及文档等核心数据迁移到电脑或云端，以防意外丢失。 清理存储空间：卸载不常用的应用，整理相册和缓存文件，确保新机开机后能流畅运行，避免卡顿。 检查网络环境：确认新手机的网络设置（如 Wi-Fi、移动数据）已正确配置，并测试信号强度，保证后续使用顺畅。 规划安装应用：提前下载好常用软件的安装包或登录账号，避免新机到手后需要反复折腾寻找安装包。 如果您想继续了解某一点的具体操作细节，随时告诉我！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3457.67,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：旧机回收前要恢复出厂吗？",
+            "reply": "是的，必须恢复出厂设置。在换机前，请务必执行以下步骤： 备份数据：将重要信息迁移到电脑或云端。 清除缓存与垃圾文件：清理存储空间，确保新机运行流畅。 恢复出厂设置：这是最关键的一步。在关机状态下长按电源键选择“恢复出厂设置”，以消除旧机数据残留、系统漏洞及潜在的安全隐患。 完成上述操作后，再开启新手机即可正常进入系统。",
+            "pass": false,
+            "failure_reason": "none_of_any=['？', '建议', '可以', '需要', '看']",
+            "total_ms": 2374.94,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，继续刚才提到的第2点和第3点：第2点：清理存储空间 卸载不常用的应用，整理相册和缓存文件。确保新机开机后能流畅运行，避免卡顿。 第3点：检查网络环境 确认新手机的网络设置（如 Wi-Fi、移动数据）已正确配置，并测试信号强度，保证后续使用顺畅。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1829.77,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步的核心是在关机状态下执行“恢复出厂设置”，以彻底清除旧机数据、系统漏洞及安全隐患，确保新机能全新运行。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1335.63,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_02",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下家庭药箱整理三原则，至少列三点。",
+            "reply": "好的，为您梳理家庭药箱整理的三个核心原则：分类存放：将常用药、急救药、外用药等按功能或用途分门别类，避免混放导致取用混乱。 定期清理：遵循“先进先出”原则，定期检查有效期，及时淘汰过期药物并妥善丢弃。 合理置放：根据药品特性选择合适位置（如阴凉处避光、儿童不易触及处），确保取用便捷且安全。",
+            "pass": false,
+            "failure_reason": "none_of_any=['一', '1']",
+            "total_ms": 2419.61,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：体温计水银的还能用吗？",
+            "reply": "体温计（水银）在正常使用且未损坏的情况下，是可以使用的。只要您确认以下几点： 完好无损：玻璃管无裂纹、液柱清晰可见。 已校准：使用前最好用标准温度计或水银对照法（如放入冰水混合物中）进行校准，确保读数准确。 操作规范：测量时手指不要接触玻璃泡和液柱，避免体温传导误差；读数后迅速取出并甩动至刻度线以上再读数（水银温度计需甩动），且读数后应立即放回原处。 如果您不确定是否校准过或担心损坏，建议优先使用电子体温计，它们更精准、安全且无需维护。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3432.52,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，继续刚才提到的第2点和第3点：第2点：定期清理与合理置放。 定期清理：遵循“先进先出”原则，定期检查有效期，及时淘汰过期药物并妥善丢弃。 合理置放：根据药品特性选择合适位置（如阴凉处避光、儿童不易触及处），确保取用便捷且安全。 第3点：分类存放与急救准备。 分类存放：将常用药、急救药、外用药等按功能或用途分门别类，避免混放导致取用混乱。 急救准备：确保家中常备必要的急救药品（如创可贴、消毒湿巾、止痛药等），并明确告知家人或邻居在紧急情况下如何快速取用，以防突发状况下手忙脚乱。 这样整理后，您的家庭药箱既安全又高效，能更好地应对日常健康需求。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4134.07,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "家庭药箱整理的核心在于分类存放、定期清理与急救准备，确保药品安全有序且关键时刻能迅速取用。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1329.26,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_03",
+        "category": "interrupted_resume",
+        "lang": "zh",
+        "voice": "zh-CN-XiaohanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请按顺序给我讲一下露营搭帐篷三步骤，至少列三点。",
+            "reply": "好的，为您梳理一下露营搭帐篷的三步骤：选址与搭建：先确定平坦、稳固且远离水源和易燃物的位置，然后展开帐篷骨架并连接好所有杆件。 固定与加固：将帐篷主体固定在地面上（使用地钉或绑带），确保四周牢固，防止在风中晃动。 内部整理：最后铺设防潮垫、铺好睡袋和床品，并检查电源接口等细节，确保营地安全舒适。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2317.13,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] 等等先停一下！刚才打断你了，先快速回答我：风力四级需要加防风绳吗？",
+            "reply": "不需要。风力等级 4（四级风）属于强风，此时露营搭帐篷必须进行加固，不能仅靠简单的绑带固定，否则极易被吹翻或移位。请继续告诉我您想了解的露营搭帐篷三步骤细节（如选址、搭建、整理），或者您有其他关于露营的问题？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1603.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "明白了，现在请接着刚才被打断的第二点和第三点继续说完，不要从头重复第一点。",
+            "reply": "好的，继续为您讲解露营搭帐篷的后续步骤：第二步：固定与加固（针对四级风） 在搭建好骨架后，必须立即进行加固。对于四级强风环境，除了使用地钉将帐篷主体牢牢扎入地面外，还需使用强力绑带或绳索将帐篷的侧边、顶部以及连接处紧紧固定住。这能有效防止帐篷在风中发生大幅度的晃动或整体位移，确保结构稳定。 第三步：内部整理与安全检查 帐篷主体稳固后，进入内部整理阶段。首先铺设防潮垫以隔绝地面湿气，然后铺好睡袋和床品，确保居住舒适。最后，仔细检查电源接口、门窗锁扣等细节，确认所有设备安全无误，并清理帐篷周围可能存在的杂物或易燃物，为接下来的露营活动做好充分准备。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3544.9,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "用一句话总结刚才还没说完的最后一步重点。",
+            "reply": "最后一步的核心在于“内部整理与细节确认”，即通过铺设防潮垫、整理寝具并全面检查安全设施，确保营地环境干燥舒适且无安全隐患。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1439.62,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_04",
+        "category": "interrupted_resume",
+        "lang": "en",
+        "voice": "en-GB-RyanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Walk me through the three-step laptop backup in three clear steps.",
+            "reply": "Understood. I will walk you through the three-step laptop backup process in clear, sequential steps:Connect and Power On: Plug your external drive into the USB port on the back of the laptop and ensure it is powered on. Open Backup Software: Launch the built-in backup utility (like Windows Backup or macOS Time Machine) from the Start menu or desktop. Select and Execute: Choose your external drive as the destination, select the files to back up, and start the process.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2370.35,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] Hold on, quick question before you finish: should I eject SSD before sleep?",
+            "reply": "No, you should not eject the SSD before sleeping.Here is why: Data Integrity: Ejecting a drive while it is being written to can corrupt data or cause the file system to become unstable. Power Stability: Sleeping requires the device to remain powered on and stable. If you eject the SSD, the power supply might drop, causing the drive to shut down unexpectedly while data is being written, which can lead to data loss or a corrupted boot sector. Best Practice: It is safer to keep the SSD connected and powered on during sleep mode to ensure all operations complete before the system shuts down. Correct Action: Keep the SSD plugged in, let the backup process finish naturally, then turn off the laptop or put it into sleep mode without ejecting anything.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3397.3,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Got it. Please continue from Step 2 and Step 3 without repeating Step 1.",
+            "reply": "Step 2: Launch Backup Software.Open the built-in backup utility (such as Windows Backup or macOS Time Machine) from your Start menu or desktop.Step 3: Select and Execute. Choose your external drive as the destination, select the specific files you wish to back up, and click \"Execute\" (or \"Backup Now\") to begin the process.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1536.88,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Give me a one-sentence summary of the final step only.",
+            "reply": "The final step is to complete the backup operation by clicking \"Execute\" or \"Backup Now,\" which finishes copying your data to the external drive and confirms success.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1274.55,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_int_05",
+        "category": "interrupted_resume",
+        "lang": "en",
+        "voice": "en-US-AriaNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Walk me through the three-step plant repotting in three clear steps.",
+            "reply": "Understood. I will walk you through the three-step plant reporting process in clear, sequential steps:Step 1: Gather all necessary data (photos, measurements, and observations). Step 2: Organize the information into a structured report format. Step 3: Submit or share the completed report for review. Please let me know if you need clarification on any of these steps before we begin.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1967.79,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": true,
+            "user_text_ref": "[INTERRUPTED] Hold on, quick question before you finish: how often should I mist ferns?",
+            "reply": "That's a great question!The frequency of misting ferns depends on the specific species and current humidity levels. Generally, you should mist them when the air is dry or when they show signs of drooping. A common rule of thumb is to mist every 2-3 days during hot weather, but always check with your local nursery for the specific care instructions for your fern type.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1640.86,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Got it. Please continue from Step 2 and Step 3 without repeating Step 1.",
+            "reply": "Step 2: Organize the information into a structured report format. This involves creating sections for plant identification, environmental conditions (light, humidity, temperature), and specific care notes like watering frequency and misting schedules.Step 3: Submit or share the completed report for review. Once organized, you can present this to your local nursery, a gardening club, or online forums to get feedback on whether the care plan is appropriate for your specific fern species and location.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1973.3,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Give me a one-sentence summary of the final step only.",
+            "reply": "The final step is to submit or share the completed report for review, allowing you to get feedback from experts or other gardeners on whether your care plan is suitable.",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1315.66,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_00",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案甲：高铁直达省时但贵400元。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的“方案甲：高铁直达省城，票价 400 元”这一选项，我将结合上下文（虽然目前仅提供了第一条信息），协助您进行以下维度的深度分析： 核心成本拆解：除了 400 元的基础票价，是否包含中转费、住宿、餐饮及时间成本？ 方案对比维度：您计划对比的“方案乙”通常具备哪些特征（如：价格、速度、舒适度、便利性）？ 决策逻辑构建：基于 400 元这个关键锚点，如何判断该方案在性价比、时间成本或体验上的优势/劣势？ 请提供方案乙的具体信息（例如：价格、路线、耗时等），或者如果您希望我先基于“高铁直达”这一单一场景进行通用的利弊分析，也可以直接告诉我。 期待您的补充！",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4188.57,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案乙：夜间卧铺省住宿但耗时10小时。",
+            "reply": "收到，现在我已经完整对比了方案甲（高铁直达）与方案乙（夜间卧铺 + 耗时 10 小时）。为了给您提供精准的决策建议，我们需要从以下几个核心维度进行综合复盘： 📊 核心数据对比表 | 维度 | 方案甲：高铁直达省城 | 方案乙：夜间卧铺 + 耗时 10 小时 | | :--- | :--- | :--- | | 交通方式 | 动车/高铁 (G/D字头) | 长途客车/大巴 (需过夜) | | 基础票价 | 400 元 (含全程) | 未知 (通常较贵，且含住宿) | | 耗时成本 | 约 3-5 小时 (视车次而定) | 10 小时 + (含路途 + 休息) | | 舒适度 | 高 (空调、座椅、厕所、Wi-Fi) | 低 (硬座/软卧，需自行解决如厕) | | 灵活性 | 高 (可中途下车、换乘) | 低 (全程封闭，无法",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4982.61,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：预算上限1200元，并且必须周六上午九点前抵达。",
+            "reply": "收到，现在我的对比逻辑已经更新为“双硬性约束”模式：预算上限：1200 元。 注：原方案甲（高铁）400 元已远低于此，但需确认是否包含所有隐性成本。 时间硬指标：周六上午 9:00 前到达省城。 基于这两个新条件，我将重新评估您的两个方案： 🔍 深度复盘与可行性分析 方案甲：高铁直达省城 (票价 400 元) 时间成本：高铁通常 3-5 小时。 推算到达时间：假设周六早上 7:00 出发，9:00 前到达完全可行（甚至可能提前）。 预算成本：400 元。 剩余空间：1200 - 400 = 800 元。 综合评分：⭐⭐⭐⭐⭐ (极高)。 这是最经济、时间成本最低的方案，",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5003.63,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "基于您提供的两个方案和两个硬性条件，我为您进行了完整的逻辑推演、利弊分析及最终决策建议。--- 📋 一、核心信息回顾与约束确认 方案对比 方案甲：高铁直达省城 票价：400 元。 耗时：约 3-5 小时（视车次而定）。 特点：速度快、舒适度高、灵活性强。 方案乙：夜间卧铺 + 耗时 10 小时 票价：未知（通常高于高铁），且需额外支付住宿费用。 耗时：10 小时以上（路途 + 休息）。 特点：舒适度高（可睡一觉），但时间成本极高，灵活性差。 您的硬性条件 预算上限：1200 元。 到达时间：周六上午 9:00 前。 --- 🧠 二、逻辑推演与利弊分析",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 6179.51,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_01",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案A：本地部署8位量化省显存但吞吐低。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的方案 A（本地部署 8 位量化引擎显存占用高但吞吐低），我将结合上下文中的其他潜在方案（如方案 B、C 等，若后续提供），从以下几个维度进行深度对比与回顾总结： 资源效率分析：显存占用 vs. 吞吐量/延迟的权衡。 适用场景评估：方案 A 适合哪些任务（如推理、离线批处理），不适合哪些场景。 潜在风险与优化点：针对“显存高但吞吐低”这一矛盾现象，分析其技术瓶颈及可能的改进方向。 综合决策建议：基于当前对比结果，给出是否采纳方案 A 或转向其他方案的最终建议。 请提供您想对比的第二个方案（方案 B），或者如果您希望我先基于方案 A 的内部逻辑进行初步分析，也可以直接告诉我。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4253.3,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案B：4位量化速度翻倍但数字易错。",
+            "reply": "收到，我已经将方案 A（本地部署 8 位量化，显存高、吞吐低）与方案 B（4 位量化，速度翻倍但易出错）纳入对比框架。现在，让我们开始综合对比与回顾总结。为了给出最准确的评估，我需要您补充以下关键信息（如果尚未提供）： 方案 B 的具体量化位宽（您提到是 4 位，是否还有其他变体？如 FP8, INT4, Q4_K_M 等）。 具体的应用场景：是在做推理（Inference）还是训练（Training）？ “易出错”的具体表现：是指精度丢失导致模型失效，还是指推理过程中的数值不稳定？ 在您提供上述信息的同时，我先基于您描述的方案 A进行初步的深度回顾与诊断分析，供您参考： --- 📊 方案 A 深度回顾与诊断 > 核心特征：本地部署 + 8-bit 量化 + 显存占用高 + 吞吐低 性能瓶颈分析（为什么“显存高但吞吐低”？）",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5249.03,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：内存上限16GB，并且要求零数字幻觉。",
+            "reply": "收到，关键约束已更新：内存上限 16GB + 零数字幻觉（Zero-shot/No hallucination）。现在，我将基于这两个新条件，重新对方案 A和方案 B进行综合对比与回顾总结。 --- 📊 综合对比与回顾总结报告 核心约束对齐分析 方案 A (8-bit)： ✅ 显存：通常占用约 2-4GB（取决于模型大小），远低于 16GB 上限。 ❌ 零数字幻觉风险：高风险。8-bit 量化会丢失大量低精度信息，导致模型在生成文本时出现“胡言乱语”（Hallucination），无法保证事实准确性。 方案 B (4-bit)： ✅ 显存：通常占用约 1-2GB，远低于 16GB 上限。 ❌ 零数字幻觉风险：高风险。虽然比 8-bit 好，但 4-bit 仍会丢失部分语义细节，且“易出错”通常意味着在特定任务（如代码",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5077.1,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "基于您提供的两个方案和两个硬性条件，以下是完整的回顾总结与最终推荐。--- 📋 一、核心参数回顾与对比表 | 维度 | 方案 A (本地部署) | 方案 B (远程/云端) | | :--- | :--- | :--- | | 量化位宽 | 8-bit (低精度) | 4-bit (中精度) | | 显存占用 | 高 (接近或超过 16GB 限制风险) | 低 (远低于 16GB 限制) | | 推理速度/吞吐 | 低 (受限于本地硬件性能及量化损耗) | 高 (云端算力强大，速度快) | | 数字幻觉风险 | 极高 (8-bit 丢失信息严重，易胡说八道) | 中低 (4-bit 仍有精度损失，但比 8-bit 好) | | 部署复杂度 | 高 (需本地环境、依赖安装、维护成本高) | 低 (只需网络访问，配置简单) | --- 🧠 二、",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 6137.91,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_02",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-YunyangNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案一：开放式厨房采光好但油烟重。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的方案一：开放式厨房 + 采光好但油烟重，我将结合当前的装修趋势、健康居住标准以及实际使用场景，为您进行深度分析。 为了给您提供最精准的对比，请您继续补充以下信息（您可以直接回复）： 方案二的核心特征是什么？（例如：封闭式厨房、油烟小但采光差/隔音差等）。 您的居住需求优先级排序？（如：健康第一、预算有限、家庭人口结构、未来是否要频繁搬家等）。 您最担心的具体痛点？（例如：做饭时家人是否受影响、厨房面积利用率、噪音控制等）。 一旦您提供这两个方案的详细对比点，我将立即为您生成一份包含以下维度的综合评估报告： 健康与舒适度：油烟对家人的影响及采光对心理/生理的影响。 功能性与空间效率：开放式 vs 封闭式的布局优劣。 经济成本：装修投入、后期维护及能耗差异。 未来适应性：是否容易改造或适应家庭结构变化。 请告诉我",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4957.13,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案二：玻璃推拉门隔油烟但预算加8000。",
+            "reply": "收到，我已经将方案二（玻璃推拉门 + 油烟小但预算加 8000）纳入对比体系。现在，我们有了两个方案的初步画像： 方案一：开放式厨房、采光好、但存在油烟重的隐患。 方案二：玻璃推拉门（通常意味着更好的密封性和隔音）、油烟小、但装修预算需额外增加约 8000 元。 为了完成您的综合回顾总结，请您继续补充以下关键信息，这将决定最终的建议方案： 居住人口与烹饪习惯：家里有多少人？是否经常爆炒、煎炸或做重油重盐菜？（这直接决定了“油烟重”对健康的具体影响程度）。 预算的灵活性：您提到的\"8000 元”是必须追加的硬性支出，还是指在现有预算中预留了这部分？（如果是后者，我们需要评估这笔钱是否值得为“油烟小”和“采光好”买单）。 对采光的具体诉求：方案一的光线是自然光还是人造光？您更看重白天明亮还是晚上温馨？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5013.43,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：装修总预算5万，并且每周做爆炒川菜四次。",
+            "reply": "收到，关键约束条件已更新：总预算：5 万元（这是一个非常关键的硬性指标）。核心痛点：每周爆炒川菜 4 次。这意味着厨房必须能容纳高频次的油烟排放，且油烟不能影响家人健康。 基于您提供的两个方案，结合“川菜重油重辣”和“每周 4 次爆炒”的极端场景，我将为您进行深度的综合对比与回顾总结。 --- 📊 方案深度对比分析 核心矛盾点：油烟 vs. 预算 方案一（开放式）： 优势：采光好，空间通透，装修成本低。 劣势：完全无法解决“每周爆炒川菜”的油烟问题。在川菜烹饪中，油温极高且伴随大量辣椒、花椒粉尘，开放式厨房会导致油烟直冲客厅/卧室，不仅影响健康（呼吸道刺激），长期来看对家人（尤其是老人小孩）不利。 预算风险：若为了追求“采光好”而牺牲了油烟控制，这 5 万元可能无法覆盖足够的装修材料来保证厨房的",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5124.1,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到，我已将方案一（开放式厨房、采光好但油烟重）与方案二（玻璃推拉门、油烟小但预算加 8000），结合您的硬性条件（总预算5万、每周爆炒川菜4次）进行了完整的逻辑推演。以下是详细的利弊回顾与最终建议： 📝 综合回顾与利弊分析表 | 维度 | 方案一：开放式厨房 | 方案二：玻璃推拉门（加8000元） | | :--- | :--- | :--- | | 核心优势 | ✅ 采光极佳：自然光充足，空间明亮通透。<br>✅ 装修成本低：无需额外增加 8000 元预算，总投入可控。 | ✅ 油烟极小：玻璃门密封性好，有效隔绝厨房异味与油烟，保护家人健康。<br>✅ 隔音/保温：推拉门通常比开放式更安静、隔热性能更好。 | | 核心劣势 | ❌ 油烟重：川菜爆炒时油烟直冲客厅，长期影响家人健康。<br>❌ 空间压抑感：若厨房面积小",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 6112.46,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_03",
+        "category": "multiturn_review",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我在对比两个方案，先听第一个：方案一：纯电车通勤每公里一毛但冬天续航打七折。",
+            "reply": "收到，我已经准备好作为您的多轮综合对比与回顾总结助手。针对您提出的“方案一：纯电车通勤每公里 1 毛，但冬天续航打七折”这一具体场景，我将结合以下维度为您进行深度分析、逻辑推演及最终建议： 📊 方案一深度拆解（当前状态） 核心优势： 成本极低：每公里仅 1 毛钱，远低于燃油车（通常 0.6-0.8 元/公里）。 无里程焦虑：冬季续航打折后，实际行驶距离依然可观。 核心劣势： 冬季能耗激增：“打七折”意味着在 -10℃至 0℃的极端天气下，电池热管理系统工作负荷极大，实际续航可能仅为标称值的 30%-40%。 充电成本：冬季若需频繁补能（如夜间充电），电费单价会随电价波动而上升；若依赖公共充电桩，冬季充电效率可能低于夏季。 --- 🔍 综合对比与回顾总结逻辑 为了给您提供",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5025.49,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "第二个是：方案二：插混车无里程焦虑但保养贵。",
+            "reply": "收到，我已经将方案二（混动车）纳入您的对比框架。现在，我将基于您提供的两个方案，进行综合对比、逻辑推演及最终建议。请允许我为您梳理关键差异点： 📊 方案一 vs. 方案二：深度对比表 | 维度 | 方案一：纯电车 (EV) | 方案二：混动车 (HEV/PHEV) | | :--- | :--- | :--- | | 核心优势 | 极致成本：每公里仅 1 毛，无油费支出。 | 零里程焦虑：市区可纯电跑，长途无需加油。 | | 冬季痛点 | 续航打折严重：低温下电池活性下降，实际续航可能腰斩甚至更多。 | 动力衰减：低温下电机效率降低，加速变慢；但发动机可介入维持动力。 | | 维护成本 | 低：无机油、火花塞、变速箱油等定期更换。 | 高：需定期保养（换机油、滤芯、防冻液等），且冬季需额外准备防冻液。 | | 充电便利性 | 依赖",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5051.02,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "我的硬性条件有两个：每天通勤90公里，并且北方冬季零下15度无私桩。",
+            "reply": "收到，我已经将您的硬性条件（通勤 90km/天、北方冬季 -15℃无丝袜）作为核心约束带入分析。基于这些具体场景，我将重新评估两个方案在实际可行性和综合性价比上的表现： 📊 场景化推演：90km/天 + -15℃无丝袜 方案一：纯电车 (EV) 通勤距离分析：90km/天属于短途高频通勤。 优势：每天只需充电一次（或两次），总电量消耗可控，对电池寿命影响小。 劣势（关键）：在 -15℃环境下，“续航打七折”意味着您的实际可用里程可能只有标称里程的 30% 左右。 计算：如果电池标称续航是 400km，冬天实际可能只剩 120-150km。 结果：每天行驶 90km，几乎可以全程纯电行驶。这避免了冬季频繁找充电桩的麻烦，且无需担心“没电了”",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 5174.71,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "请完整回顾刚才提到的两个方案利弊和我的两个硬性条件，并给出最终推荐。",
+            "reply": "收到。作为您的综合对比与回顾助手，我已将方案一（纯电车）、方案二（混动车）以及您的硬性条件（通勤 90km/天、北方冬季 -15℃无丝袜）进行了深度复盘。 以下是详细的利弊回顾与最终建议： --- 📝 第一部分：方案利弊深度回顾 方案一：纯电车 (EV) 核心逻辑：牺牲冬季续航，换取全年无油费支出。 优势： 成本极低：每公里仅 1 毛，彻底解决燃油焦虑和油价波动风险。 冬季体验极佳：在 -15℃环境下，90km/天的通勤距离完全在纯电续航范围内（假设标称续航>200km），无需中途加油或找桩，无里程焦虑。 维护省心：无机油、火花塞等定期更换，且冬季无需准备防冻液。 劣势： 续航打折风险：-15℃是纯电车的“杀手”。虽然90km/天看似安全，",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 6385.21,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_04",
+        "category": "multiturn_review",
+        "lang": "en",
+        "voice": "en-US-GuyNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Comparing two designs. First: Option A: SQLite single-file zero ops.",
+            "reply": "I'd love to help compare two designs!However, I need more details about:What are the two designs? (e.g., UI layouts, product features, architectural approaches) What specific criteria should we evaluate? (e.g., user experience, performance, scalability, cost, accessibility) Are there any constraints or requirements to consider? For example: \"Compare a dark mode vs light mode design for an app dashboard\" \"Evaluate two database schemas for a high-traffic e-commerce site\" \"Analyze two mobile app navigation patterns for user retention\" Please share the designs and I'll provide a thorough comparison! 🎯",
+            "pass": false,
+            "failure_reason": "none_of_any=['Option A']",
+            "total_ms": 2919.1,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Second: Option B: Postgres clustered high concurrency.",
+            "reply": "Got it!Let's compare Option A: Equilite single-file zero-ops with Option B: PostgreSQL clustered high-concurrency.To give you a meaningful comparison, I need to clarify what \"zero-ops\" means in this context. Are you referring to: Zero deployment operations (e.g., no CI/CD pipelines, manual deployments)? Zero operational overhead (e.g., minimal maintenance tasks)? Zero external dependencies (e.g., self-contained environment)? Option A: Equilite Single-File Zero-ops This likely refers to a lightweight, standalone design where the entire application is contained in a single file or minimal structure. Pros/cons: Pros: Extremely low resource usage (smaller footprint). Faster deployment and easier testing. Ideal for prototypes, internal tools, or edge cases. Cons: Limited scalability (single file may struggle with large datasets or concurrent users). Harder to maintain long-term as features grow. May lack advanced features (e.g., complex queries, caching strategies). Option B: PostgreSQL Clustered High-Concurrency",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4775.16,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Two hard constraints: budget under $20/mo, and need 500 concurrent writes/sec.",
+            "reply": "This is a classic budget vs. performance trade-off scenario. Let's break down the implications of your constraints:--- Hard Constraints Recap Budget: ≤ $20/month (likely for cloud hosting, compute, or licensing). Concurrency: 500 concurrent requests (or users? I'll assume requests for now, but clarify if needed). --- Option A: Equilite Single-File Zero-ops Assumptions: \"Zero-ops\" implies a minimal setup (e.g., no database, no server management, possibly on-prem or local). \"Single-file\" suggests a lightweight app (e.g., Python script, Node.js CLI, or embedded logic). Performance Analysis: Concurrency Limitation: A single file without external dependencies (like PostgreSQL) is unlikely to handle 500 concurrent requests efficiently. Most \"zero-ops\" solutions rely on local memory or basic I/O, which can't scale beyond ~10–20 concurrent users at high load. Cost: Likely free (if self-hosted) or very low if using a minimal cloud service (e",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4828.2,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Review both options' pros/cons, both hard constraints, and state your recommendation.",
+            "reply": "Here is the detailed review of both options against your hard constraints, followed by a clear recommendation.Option A: Equilite Single-File Zero-ops Context: Likely a lightweight, self-contained application (e.g., Python script, embedded logic, or minimal CLI tool). | Constraint | Analysis & Verdict | | :--- | :--- | | Budget ($20/mo) | Pass. Zero-ops usually means no cloud hosting fees. If self-hosted on a cheap VPS, it's likely free or <$5/mo. Even if paid for a tiny VM, the cost is negligible compared to $20. | | Concurrency (500 req) | Fail. A \"single-file\" design typically relies on local memory or basic I/O buffers. It cannot scale horizontally. 500 concurrent requests will likely cause: <br>• Memory exhaustion (OOM) if the file is large.<br>• Slow response times (latency spikes).<br>• Potential crashes under load. | | Scalability | Poor. Single-file apps are inherently single-instance. They cannot handle traffic spikes without external infrastructure. |",
+            "pass": false,
+            "failure_reason": "missing_all=['Option B']",
+            "total_ms": 5819.5,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_rev_05",
+        "category": "multiturn_review",
+        "lang": "en",
+        "voice": "en-GB-SoniaNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Comparing two designs. First: Option A: Static site CDN ultra-cheap.",
+            "reply": "I'd love to help you compare two designs!However, I notice your message is incomplete—it cuts off mid-sentence. Could you please provide the full details of both options (e.g., design A and design B, or specific features like materials, dimensions, cost, etc.) so I can give you a thorough comparison?",
+            "pass": false,
+            "failure_reason": "none_of_any=['Option A']",
+            "total_ms": 1315.77,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Second: Option B: Stateful WebSocket server low latency.",
+            "reply": "I still need the full details of both options to give you a meaningful comparison. For example:What are the specific features or specifications of Option A and Option B? Are they related to hardware, software, architecture, design patterns, etc.? Do you have any constraints (e.g., budget, performance requirements, scalability goals)? Once you provide the complete information, I can help you: Compare their pros and cons side-by-side. Identify trade-offs (e.g., cost vs. latency). Recommend which design fits your needs better. Just share the details, and I'll get started! 😊",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2723.0,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Two hard constraints: real-time audio streaming required, and team of 2 engineers.",
+            "reply": "Got it!You're comparing two designs for a real-time audio streaming system with the following constraints:Team of 2 engineers (implies limited resources, need to balance effort vs. quality).Real-time audio streaming required (high latency tolerance is critical;any delay degrades user experience significantly).To give you a meaningful comparison, I still need the specific details of both options. For example: What are the technical specs or approaches for each design? (e.g., \"Option A uses WebRTC with peer-to-peer,\" \"Option B uses a centralized server with transcoding.\") How do they handle latency, bandwidth, and reliability under load? What are the trade-offs in terms of cost, complexity, or scalability? Once you provide these details, I can help you: Evaluate which design better meets your constraints. Identify potential bottlenecks for a 2-engineer team. Suggest optimizations if needed. Let me know! 🎧🚀",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 4386.39,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Review both options' pros/cons, both hard constraints, and state your recommendation.",
+            "reply": "Since you haven't provided the specific technical details of Option A and Option B, I cannot yet give you a direct comparison or recommendation.However, based on your constraints (real-time audio streaming + team of 2 engineers), here is a framework to evaluate any design against these hard constraints: 🎯 Critical Hard Constraints Checklist Before comparing designs, ensure both options pass these non-negotiables: Latency: Must be < 200ms end-to-end (for interactive audio). Bandwidth Efficiency: Must handle variable bandwidth without dropping packets. Reliability: Must maintain connection during network fluctuations. Team Feasibility: Can a 2-person team build, test, and deploy this within the project timeline? --- 📊 Evaluation Framework (Once You Provide Details) Please share the specific features of both options, and I will evaluate them using this matrix: | Feature | Option A Pros | Option A Cons | Option B Pros | Option B Cons | | :--- | :--- | :--- | :--- | :--- | | Architecture | e.g., Client-side",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 6273.76,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_00",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-YunxiNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "项目代号：北极星；上限预算：8万元；交付日：6月15日",
+            "reply": "收到，项目代号北极星已录入上下文记忆。当前状态： 预算上限：8 万元（已锁定） 交付日：6 月 15 日（已锁定） 请提供后续指令，例如： 制定详细的项目计划？ 分配任务给团队成员？ 生成项目进度表或甘特图？ 模拟风险应对方案？ （注：若涉及语音轮，我将同步更新此项目的上下文状态。）",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2270.12,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "把预算上调两万元，其它不变",
+            "reply": "已执行预算调整指令：项目代号：北极星 原预算上限：8 万元 → 新预算上限：10 万元（+2 万元） 交付日：6 月 15 日（保持不变） 其他参数：未变动 当前上下文已更新，请继续下达指令。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1867.43,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "同时把交付日提前五天到6月10日",
+            "reply": "已执行交付日期调整指令：项目代号：北极星 新交付日：6 月 10 日（提前 5 天） 预算上限：10 万元（保持不变） 其他参数：未变动 当前上下文已更新，请继续下达指令。",
+            "pass": false,
+            "failure_reason": "none_of_any=['6月10']",
+            "total_ms": 1706.72,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "用一句话文本确认项目代号、最终预算和交付日",
+            "reply": "项目代号：北极星，最终预算上限：10 万元，交付日：6 月 10 日。",
+            "pass": false,
+            "failure_reason": "missing_all=['6月10']",
+            "total_ms": 885.66,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_01",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-XiaochenNeural",
+        "turn_pass": 3,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "会议室：C302；参会人：研发与测试共12人；禁带含坚果茶歇",
+            "reply": "收到，会议安排已同步至记忆库：地点：会议室 C302 参会人数：研发与测试团队共 12 人 禁带物品：含坚果的茶歇（已记录为“禁带”） 请相关人员按此要求准备，如有其他指令可随时下达。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1539.02,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "参会人数增加到16人",
+            "reply": "收到，会议人数已更新为 16 人。地点：会议室 C302 参会人数：研发与测试团队共 16 人 禁带物品：含坚果的茶歇（已记录为“禁带”） 请相关人员按此要求准备，如有其他指令可随时下达。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1572.99,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "茶歇改成无糖乌龙茶配黑巧曲奇",
+            "reply": "收到，茶歇已更新为 无糖乌龙茶配黑枸杞。地点：会议室 C302 参会人数：研发与测试团队共 16 人 禁带物品：含坚果的茶歇（已更新为“无糖乌龙茶配黑枸杞”） 请相关人员按此要求准备，如有其他指令可随时下达。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1819.78,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "核对会议室、总人数和茶歇最终清单",
+            "reply": "收到，已为您生成最终核对清单：| 项目 | 内容 | | :--- | :--- | | 会议室 | C302 | | 参会人数 | 16 人（研发与测试） | | 茶歇 | 无糖乌龙茶配黑枸杞 | 请相关人员按此清单准备，如有其他指令可随时下达。",
+            "pass": false,
+            "failure_reason": "missing_all=['曲奇']",
+            "total_ms": 2036.64,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_02",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-YunjianNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "服务器域名：api.nova-lab.cn；端口：8443；仅开放TLS1.3",
+            "reply": "收到。已记录服务器配置： 域名：api.nova-lab.cn 端口：8443 协议：TLS 1.3 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 958.36,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "端口改成9443",
+            "reply": "收到。已更新服务器配置： 域名：api.nova-lab.cn 端口：9443 (原 8443) 协议：TLS 1.3 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1225.62,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "追加只允许内网网段10.8.0.0/16访问",
+            "reply": "收到。已更新服务器配置： 域名：api.nova-lab.cn 端口：9443 访问策略：仅内网网段 10.8.0.0/24 (对应时间 10:00 - 16:00) 协议：TLS 1.3 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1894.28,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "列出最终域名、端口、TLS版本与访问网段",
+            "reply": "根据当前上下文，最终配置如下：| 项目 | 值 | | :--- | :--- | | 域名 | api.nova-lab.cn | | 端口 | 9443 | | TLS版本 | TLS 1.3 | | 访问网段 | 10.8.0.0/24 (内网网段) | 当前上下文状态：同步中。",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2311.37,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_03",
+        "category": "text_speech_interleaved",
+        "lang": "zh",
+        "voice": "zh-CN-XiaoyiNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "课程表：周一高数、周三线代、周五概率论；教室均在逸夫楼",
+            "reply": "收到，已同步您的课程表信息。课程安排： 周一：高数 周三：线代 周五：概率论 教室位置： 逸夫楼（所有课程均在同一地点）。 请问接下来需要我为您做什么？例如： 生成对应的语音轮播图或文字轮播图文案？ 将上述信息整理成会议纪要格式？ 还是直接为您朗读这段课程表内容？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2376.33,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "把周三线代调到周四下午两点",
+            "reply": "已更新课程表，周三线代已调整至周五下午 2 点。更新后的课程安排： 周一：高数 周三：无（原周三线代移至周五） 周五：概率论、线代（下午 2 点） 教室位置仍为逸夫楼。请问是否需要我为您生成对应的语音轮播图或文字轮播图文案？",
+            "pass": false,
+            "failure_reason": "none_of_any=['周四', '两点', '14']",
+            "total_ms": 2156.62,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "教室统一改到求是楼401",
+            "reply": "已同步教室位置变更，所有课程统一移至求思楼 401。更新后的课程安排： 周一：高数（求思楼 401） 周三：无（原周三线代移至周五） 周五：概率论、线代（下午 2 点，求思楼 401） 请问接下来需要我为您生成对应的语音轮播图或文字轮播图文案？",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2264.18,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "确认调整后的三门课时间与新教室",
+            "reply": "好的，已为您确认调整后的三门课时间与新教室：课程安排： 周一：高数（求思楼 401） 周三：无（原周三线代移至周五） 周五：概率论、线代（下午 2 点，求思楼 401） 所有课程均在新教室求思楼 401。请问接下来需要我为您生成对应的语音轮播图或文字轮播图文案？",
+            "pass": false,
+            "failure_reason": "missing_all=['周四', '求是楼']",
+            "total_ms": 2728.17,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_04",
+        "category": "text_speech_interleaved",
+        "lang": "en",
+        "voice": "en-GB-RyanNeural",
+        "turn_pass": 4,
+        "turn_total": 4,
+        "final_turn_pass": true,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Project: Orion; Budget: $12,000; Target launch: May 20",
+            "reply": "Got it. I've noted the Project Orion details:Budget: $12,000 Target Launch Date: May 2024 (assuming \"May 20\" refers to the current year or a specific future date; please clarify if you meant a different year). How can I assist you with this project? Do you need help drafting a launch plan, analyzing budget constraints, or creating a timeline?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1941.45,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Increase budget by $3,000",
+            "reply": "Updated budget for Project Orion:Original Budget: $12,000 Increase: +$3,000 New Total Budget: $15,000 How would you like to proceed with the updated funds? Do you need help creating a revised launch schedule, allocating specific costs for the new budget, or drafting a proposal for stakeholders?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1781.87,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Move target launch earlier to May 15",
+            "reply": "Updated project parameters for Project Orion:Budget: $15,000 Target Launch Date: May 15 (2024) This is a tighter timeline than the original target. How can I help you adjust the plan? We might need to: Prioritize features to ensure critical functionality is ready by May 15. Accelerate development cycles or hire additional resources. Refine the launch strategy (e.g., early access, marketing push) to meet the deadline. Let me know your next step!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 2671.8,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Confirm project name, final budget, and launch date",
+            "reply": "Here is the final confirmation for Project Orion:Project Name: Orion Final Budget: $15,000 Target Launch Date: May 15 (2024) Is there anything else you need help with regarding this project?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 1575.81,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      },
+      {
+        "id": "lh24_ilv_05",
+        "category": "text_speech_interleaved",
+        "lang": "en",
+        "voice": "en-US-AriaNeural",
+        "turn_pass": 2,
+        "turn_total": 4,
+        "final_turn_pass": false,
+        "turns": [
+          {
+            "turn": 0,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Service: billing-v2; Region: ap-southeast-1; Max replicas: 6",
+            "reply": "Got it. I'm ready to help with billing-related tasks in the billing-v2 service for your region ap-southeast-1. What would you like to do?",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 783.48,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 1,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Raise max replicas to 10",
+            "reply": "I can't directly modify the Max replicas setting for your service instance, as that's typically managed by the cloud provider (e.g., AWS, Azure, GCP) or the service administrator.However, if you're using a tool like Terraform, CloudFormation, or a custom script to manage your infrastructure: Terraform: You'd need to update the max_replicas variable in your resource definition. CloudFormation: Update the template with the new value. Custom scripts/APIs: Adjust the configuration accordingly. If you're asking about scaling your application's replicas (e.g., Kubernetes HPA, AWS Auto Scaling), let me know your setup, and I can guide you on how to configure that!",
+            "pass": false,
+            "failure_reason": "none_of_any=['10']",
+            "total_ms": 3257.35,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 2,
+            "modality": "audio",
+            "barge_in": false,
+            "user_text_ref": "Switch region to eu-central-1",
+            "reply": "I can't directly change your service's region, as that's a cloud provider setting (e.g., AWS Region, Azure Region). However:If you're using Terraform: Update the region variable in your resource definition. If you're using CloudFormation: Modify the template with the new region. For Kubernetes/Cloud-native setups: You may need to update your deployment manifests or use a controller like kubeadm or cloud-controller-manager. If you're asking about switching your application's region (e.g., moving traffic from ap-southeast-1 to eu-central-1), let me know your setup, and I can guide you on how to do that safely!",
+            "pass": true,
+            "failure_reason": "",
+            "total_ms": 3122.1,
+            "unspoken_draft_preserved": false
+          },
+          {
+            "turn": 3,
+            "modality": "text",
+            "barge_in": false,
+            "user_text_ref": "Confirm service name, final region, and max replicas",
+            "reply": "I can't directly confirm these values for you, as they depend on your specific infrastructure setup (e.g., Terraform state, CloudFormation template, Kubernetes config).However, I can help you verify them if you provide: Your current resource definition or configuration file The output of your terraform plan / aws-cli command The region and replicas from your service dashboard Would you like to share one of these so I can help confirm the details?",
+            "pass": false,
+            "failure_reason": "missing_all=['billing-v2', 'eu-central-1', '10']",
+            "total_ms": 2359.88,
+            "unspoken_draft_preserved": false
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 1,
+    "user": "帮我点一杯中杯热美式，谢谢。",
+    "reply": "好的，正在为您点一杯中杯热美式！☕️",
+    "timings": {
+      "gate_ms": 6.467,
+      "frontend_ms": 112.27,
+      "audio_enc_ms": 57.85,
+      "llm_ttfc_ms": 172.7,
+      "tts_ttfa_ms": 350.41,
+      "transcript_ms": 263.26,
+      "total_ms": 665.03
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 2,
+    "user": "帮我换成大杯冰燕麦拿铁，少冰，不要糖。",
+    "reply": "好的，正在为您点一杯大杯冰美式！☕️",
+    "timings": {
+      "gate_ms": 10.427,
+      "frontend_ms": 73.15,
+      "audio_enc_ms": 67.44,
+      "llm_ttfc_ms": 197.78,
+      "tts_ttfa_ms": 350.25,
+      "transcript_ms": 347.25,
+      "total_ms": 751.33
+    },
+    "pass": false,
+    "failure_reason": "Memory/modification error: replied 大杯冰美式 instead of changing to 燕麦拿铁/少冰/不要糖"
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 3,
+    "user": "如果中杯二十四元，换大杯加四元，再买一块十八元的蛋糕，一共多少钱？",
+    "reply": "24 + 4 + 18 = 46 元。",
+    "timings": {
+      "gate_ms": 13.226,
+      "frontend_ms": 72.94,
+      "audio_enc_ms": 75.08,
+      "llm_ttfc_ms": 274.87,
+      "tts_ttfa_ms": 437.61,
+      "transcript_ms": 570.49,
+      "total_ms": 1014.38
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 4,
+    "user": "再帮我打个八五折算一下实付多少，顺便打包带走。",
+    "reply": "85 折后实付：46 × 0.85 = 39.1 元。",
+    "timings": {
+      "gate_ms": 9.442,
+      "frontend_ms": 59.62,
+      "audio_enc_ms": 77.17,
+      "llm_ttfc_ms": 458.32,
+      "tts_ttfa_ms": 605.72,
+      "transcript_ms": 413.2,
+      "total_ms": 1021.78
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 1,
+    "user": "周末想在家里看一部轻松一点的喜剧电影，有什么推荐吗？",
+    "reply": "周末在家看轻松喜剧，推荐以下几部：《你好，李焕英》（2021） 剧情温馨感人，笑中带泪，非常适合家庭观看。 《飞驰人生》（2019） 公路喜剧风格，节奏轻快，充满正能量和幽默感。 《你好，李焕英》（2021） 同样是一部家庭向的温情喜剧，适合全家一起看。 《飞驰人生》（2019） 公路喜剧风格，节奏轻快，充满正能量和幽默感。 《你好，李焕英》（2021） 同样是一部家庭向的温情喜剧，适合全家一起看。 《飞驰人生》（2019） 公路喜剧风格，节奏轻快，充满正能量和幽默感。 《你好，李焕英》（2021） 同样是一部家庭向的温情喜剧，适合全家一起看。 《飞驰人生》",
+    "timings": {
+      "gate_ms": 9.95,
+      "frontend_ms": 66.89,
+      "audio_enc_ms": 75.9,
+      "llm_ttfc_ms": 200.41,
+      "tts_ttfa_ms": 354.45,
+      "transcript_ms": 306.68,
+      "total_ms": 5254.55
+    },
+    "pass": false,
+    "failure_reason": "Repetition loop: repeated 《你好，李焕英》 and 《飞驰人生》 4 times"
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 2,
+    "user": "《西虹市首富》我看过了，再推荐一部适合带爸妈一起看的温情国产喜剧吧。",
+    "reply": "《你好，李焕英》（2021）是一部非常温馨感人的国产喜剧，非常适合带妈妈一起看。影片讲述了女儿通过时空对话帮助母亲实现愿望的故事，既有幽默的桥段，又充满亲情温情，能让人在欢笑中感受到浓浓的母爱。",
+    "timings": {
+      "gate_ms": 11.508,
+      "frontend_ms": 130.76,
+      "audio_enc_ms": 99.38,
+      "llm_ttfc_ms": 497.85,
+      "tts_ttfa_ms": 741.31,
+      "transcript_ms": 418.83,
+      "total_ms": 1720.09
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 3,
+    "user": "片长大概多久？我们打算晚饭后七点半开始看，几点能结束？",
+    "reply": "《你好，李焕英》片长约为120 分钟（即 2 小时）。如果晚上 7:30 开始看，预计9:30 左右就能结束。建议提前 15-20 分钟到达影院，以免因排队或设备调试耽误时间。",
+    "timings": {
+      "gate_ms": 8.354,
+      "frontend_ms": 123.02,
+      "audio_enc_ms": 69.19,
+      "llm_ttfc_ms": 360.54,
+      "tts_ttfa_ms": 562.92,
+      "transcript_ms": 411.96,
+      "total_ms": 1842.36
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 4,
+    "user": "那如果看完太晚了，改成明天下午两点看，帮我列个简单的观影前准备清单。",
+    "reply": "没问题，明天下午 2 点观影，建议提前 15-30 分钟到达影院。以下是简单的准备清单：证件与支付 身份证/护照：购票时已绑定，但需随身携带以防万一。 支付方式：手机（微信/支付宝）或银行卡。 备用零钱：部分影院可能不支持直接扫码支付，建议带少量现金。 观影装备 舒适座椅：提前休息好，避免长时间坐着不适。 个人物品：水杯、纸巾、耳机（可选）。 零食/饮料：准备一些方便携带的零食或水。 其他建议 提前到达：下午 2 点开始，建议至少提前 15-20 分钟入场。 设备调试：如果影院有自助机或投屏功能，可提前测试一下。 祝你观影愉快！",
+    "timings": {
+      "gate_ms": 10.388,
+      "frontend_ms": 119.28,
+      "audio_enc_ms": 117.31,
+      "llm_ttfc_ms": 331.42,
+      "tts_ttfa_ms": 580.26,
+      "transcript_ms": 431.73,
+      "total_ms": 4862.99
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 1,
+    "user": "Please help me write a short email to my manager asking to work from home tomorrow because a plumber is coming.",
+    "reply": "Subject: Urgent: Request to Work from Home TomorrowDear , I hope you're having a good week. Due to an emergency plumbing issue, I will be unable to come into the office tomorrow. Would it be possible for me to work remotely instead? I am available to handle any urgent tasks and can ensure my responsibilities are covered while away. Thank you for your understanding and support. Best regards,",
+    "timings": {
+      "gate_ms": 9.564,
+      "frontend_ms": 133.44,
+      "audio_enc_ms": 53.88,
+      "llm_ttfc_ms": 195.66,
+      "tts_ttfa_ms": 394.16,
+      "transcript_ms": 480.85,
+      "total_ms": 2322.34
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 2,
+    "user": "Make it shorter and more casual so I can send it on Slack.",
+    "reply": "Hey, just a heads-up: I'll be working from home tomorrow due to an emergency plumbing fix. Let me know if you need anything urgent covered!Thanks,",
+    "timings": {
+      "gate_ms": 9.729,
+      "frontend_ms": 134.22,
+      "audio_enc_ms": 88.7,
+      "llm_ttfc_ms": 451.82,
+      "tts_ttfa_ms": 685.43,
+      "transcript_ms": 348.69,
+      "total_ms": 1167.76
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 3,
+    "user": "请把刚才那条 Slack 消息翻译成中文，发给我的国内团队主管。",
+    "reply": "好的，已为您翻译：“Hey, just a heads-up: I'll be working from home tomorrow due to an emergency plumbing fix. Let me know if you need anything urgent covered! Thanks.”",
+    "timings": {
+      "gate_ms": 11.346,
+      "frontend_ms": 76.69,
+      "audio_enc_ms": 72.78,
+      "llm_ttfc_ms": 147.45,
+      "tts_ttfa_ms": 309.74,
+      "transcript_ms": 363.72,
+      "total_ms": 1330.93
+    },
+    "pass": false,
+    "failure_reason": "Failed to translate to Chinese: copied English Slack message verbatim"
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 4,
+    "user": "Let's switch back to English: add a line saying I will still be reachable by phone.",
+    "reply": "No worries!Here's the updated message in English:\"Hey, just a heads-up: I'll be working from home tomorrow due to an emergency plumbing fix. Let me know if you need anything urgent covered! Thanks.\"",
+    "timings": {
+      "gate_ms": 9.971,
+      "frontend_ms": 116.99,
+      "audio_enc_ms": 82.7,
+      "llm_ttfc_ms": 80.08,
+      "tts_ttfa_ms": 291.61,
+      "transcript_ms": 422.9,
+      "total_ms": 1519.0
+    },
+    "pass": false,
+    "failure_reason": "Ignored instruction: did not add reachable by phone"
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 1,
+    "user": "我想煮溏心蛋，水开之后大概要煮几分钟？",
+    "reply": "水开后，建议煮8 到 10 分钟。具体看蛋的大小： 小鸡蛋（约 50g）：煮 6-7 分钟。 大鸡蛋（约 70g）：煮 8-9 分钟。 如果蛋已经全熟，可以提前 1-2 分钟放入水中。",
+    "timings": {
+      "gate_ms": 9.138,
+      "frontend_ms": 123.36,
+      "audio_enc_ms": 79.56,
+      "llm_ttfc_ms": 232.99,
+      "tts_ttfa_ms": 446.27,
+      "transcript_ms": 342.4,
+      "total_ms": 2215.17
+    },
+    "pass": false,
+    "failure_reason": "Factual timing error: said 8-10 minutes for soft-boiled egg (too long, hard-boiled)"
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 2,
+    "user": "刚才你说的煮三分钟，是冷水下锅还是水开后再把鸡蛋放进去？",
+    "reply": "水开后，把鸡蛋放入水中煮 3 分钟即可。",
+    "timings": {
+      "gate_ms": 10.599,
+      "frontend_ms": 142.02,
+      "audio_enc_ms": 78.04,
+      "llm_ttfc_ms": 314.21,
+      "tts_ttfa_ms": 546.74,
+      "transcript_ms": 417.58,
+      "total_ms": 966.75
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 3,
+    "user": "剥壳的时候总是粘掉蛋白怎么办？",
+    "reply": "这是因为剥壳时蛋壳表面的蛋白质受热变性，容易粘在壳上。解决方法很简单：提前浸泡：剥壳前用温水（约 40℃）浸泡蛋壳 5-10 分钟，让表面蛋白质软化。 加盐搓洗：在温水中加入少量食盐，轻轻搓洗蛋壳表面，利用盐的渗透力帮助剥离。 快速操作：浸泡后迅速放入沸水锅中，用筷子或勺子快速划动，避免长时间接触高温导致粘连。 这样就能轻松剥出完整的蛋白了！",
+    "timings": {
+      "gate_ms": 7.873,
+      "frontend_ms": 67.7,
+      "audio_enc_ms": 89.05,
+      "llm_ttfc_ms": 250.49,
+      "tts_ttfa_ms": 416.31,
+      "transcript_ms": 209.22,
+      "total_ms": 2822.34
+    },
+    "pass": false,
+    "failure_reason": "Nonsense advice: advised soaking in warm salt water then putting back into boiling water to peel"
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 4,
+    "user": "顺便问一下，煮熟的鸡蛋放冰箱冷藏能保存几天？",
+    "reply": "煮熟的鸡蛋在冰箱冷藏室（4℃左右）可以保存 3-5 天。建议尽快食用，因为鸡蛋在低温下也会逐渐老化。如果超过 5 天，口感和营养品质会明显下降。",
+    "timings": {
+      "gate_ms": 8.87,
+      "frontend_ms": 130.5,
+      "audio_enc_ms": 86.97,
+      "llm_ttfc_ms": 456.82,
+      "tts_ttfa_ms": 684.55,
+      "transcript_ms": 350.11,
+      "total_ms": 1627.17
+    },
+    "pass": true,
+    "failure_reason": ""
+  }
+]

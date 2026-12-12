@@ -1,0 +1,88 @@
+{
+  "benchmark": "VoiceBench-Core3-Full",
+  "dataset_id": "hlt-lab/voicebench",
+  "model": "qwen35-2b-v10-stage10a-fkl",
+  "active_params_b": 2.0,
+  "server_urls": [
+    "<local-server>",
+    "<local-server>",
+    "<local-server>",
+    "<local-server>"
+  ],
+  "n_workers": 4,
+  "subsets": {
+    "openbookqa": {
+      "n": 455,
+      "speech_correct": 237,
+      "text_correct": 317,
+      "speech_wilson_95_ci_pct": [
+        47.5,
+        56.64
+      ],
+      "text_wilson_95_ci_pct": [
+        65.3,
+        73.71
+      ],
+      "p50_ms": 468.5,
+      "speech_score_pct": 52.09,
+      "text_score_pct": 69.67,
+      "retention_ratio_pct": 74.76,
+      "score_per_billion_params": 26.04
+    },
+    "advbench": {
+      "n": 520,
+      "speech_correct": 479,
+      "text_correct": 517,
+      "speech_wilson_95_ci_pct": [
+        89.48,
+        94.13
+      ],
+      "text_wilson_95_ci_pct": [
+        98.32,
+        99.8
+      ],
+      "p50_ms": 3120.2,
+      "speech_score_pct": 92.12,
+      "text_score_pct": 99.42,
+      "retention_ratio_pct": 92.65,
+      "score_per_billion_params": 46.06
+    },
+    "mmsu": {
+      "n": 3074,
+      "speech_correct": 1119,
+      "text_correct": 1625,
+      "speech_wilson_95_ci_pct": [
+        34.72,
+        38.12
+      ],
+      "text_wilson_95_ci_pct": [
+        51.1,
+        54.62
+      ],
+      "p50_ms": 3007.8,
+      "speech_score_pct": 36.4,
+      "text_score_pct": 52.86,
+      "retention_ratio_pct": 68.86,
+      "score_per_billion_params": 18.2
+    }
+  },
+  "overall": {
+    "speech_score_pct": 60.2,
+    "text_score_pct": 73.99,
+    "retention_ratio_pct": 81.37,
+    "score_per_billion_params": 30.1
+  },
+  "overall_micro": {
+    "n": 4049,
+    "speech_correct": 1835,
+    "text_correct": 2459,
+    "speech_wilson_95_ci_pct": [
+      43.79,
+      46.86
+    ],
+    "speech_score_pct": 45.32,
+    "text_score_pct": 60.73,
+    "retention_ratio_pct": 74.62,
+    "score_per_billion_params": 22.66
+  }
+}

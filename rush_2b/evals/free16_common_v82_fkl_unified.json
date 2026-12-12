@@ -1,0 +1,274 @@
+[
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 1,
+    "user": "帮我点一杯中杯热美式，谢谢。",
+    "reply": "好的，正在为您点一杯中杯热美式！☕️",
+    "timings": {
+      "gate_ms": 5.622,
+      "frontend_ms": 88.64,
+      "audio_enc_ms": 68.72,
+      "llm_ttfc_ms": 192.25,
+      "tts_ttfa_ms": 355.88,
+      "transcript_ms": 278.86,
+      "total_ms": 685.87
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 2,
+    "user": "帮我换成大杯冰燕麦拿铁，少冰，不要糖。",
+    "reply": "好的，正在为您点一杯大杯冰美式拿铁（少冰、无糖）！☕️🥤",
+    "timings": {
+      "gate_ms": 9.828,
+      "frontend_ms": 96.16,
+      "audio_enc_ms": 74.41,
+      "llm_ttfc_ms": 489.12,
+      "tts_ttfa_ms": 670.96,
+      "transcript_ms": 297.4,
+      "total_ms": 1141.01
+    },
+    "pass": false,
+    "failure_reason": "missed oat milk (燕麦奶), said 美式拿铁"
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 3,
+    "user": "如果中杯二十四元，换大杯加四元，再买一块十八元的蛋糕，一共多少钱？",
+    "reply": "24 + 4 + 18 = 46 元。",
+    "timings": {
+      "gate_ms": 12.692,
+      "frontend_ms": 89.56,
+      "audio_enc_ms": 82.8,
+      "llm_ttfc_ms": 339.56,
+      "tts_ttfa_ms": 525.85,
+      "transcript_ms": 594.67,
+      "total_ms": 1124.17
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L1_coffee_order",
+    "turn": 4,
+    "user": "再帮我打个八五折算一下实付多少，顺便打包带走。",
+    "reply": "85 折后实付：46 × 0.85 = 39.1 元。打包带走，无需额外费用。",
+    "timings": {
+      "gate_ms": 10.45,
+      "frontend_ms": 92.05,
+      "audio_enc_ms": 82.41,
+      "llm_ttfc_ms": 651.52,
+      "tts_ttfa_ms": 838.04,
+      "transcript_ms": 443.11,
+      "total_ms": 1480.62
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 1,
+    "user": "周末想在家里看一部轻松一点的喜剧电影，有什么推荐吗？",
+    "reply": "周末在家看轻松喜剧，推荐以下几部：《你好，李焕英》（2021） 剧情温馨感人，笑点密集但情感真挚，非常适合家庭观看。 《飞驰人生》（2019） 公路喜剧风格，节奏轻快，充满正能量和幽默感。 《你好，李焕英》（2021） 同样是一部家庭向的温情喜剧，适合全家一起看。 《热辣滚烫》（2024） 虽然有些励志成分，但整体氛围轻松有趣，适合放松身心。 《你好，李焕英》（2021） 经典家庭喜剧，剧情流畅，笑点自然。 《飞驰人生》（2019） 公路喜剧风格，节奏轻快，充满正能量和幽默感。 《热辣滚烫》（2024） 虽然有些励志成分，但整体氛围轻松有趣，适合放松身心。 《",
+    "timings": {
+      "gate_ms": 9.632,
+      "frontend_ms": 135.41,
+      "audio_enc_ms": 78.33,
+      "llm_ttfc_ms": 327.95,
+      "tts_ttfa_ms": 552.74,
+      "transcript_ms": 402.72,
+      "total_ms": 7616.3
+    },
+    "pass": false,
+    "failure_reason": "repeated 《你好，李焕英》 3x and 《飞驰人生》 2x in same reply"
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 2,
+    "user": "《西虹市首富》我看过了，再推荐一部适合带爸妈一起看的温情国产喜剧吧。",
+    "reply": "《你好，李焕英》（2021）这是一部非常经典的国产温情喜剧，完美契合“带妈妈一起看”的需求。故事讲述了女儿通过时空对话，帮助母亲找回青春记忆并实现心愿的故事。影片情感真挚、笑点自然，既有对母亲的深情致敬，又有轻松幽默的桥段，非常适合全家围坐观看，既能感动又能放松。",
+    "timings": {
+      "gate_ms": 12.683,
+      "frontend_ms": 127.56,
+      "audio_enc_ms": 141.6,
+      "llm_ttfc_ms": 476.93,
+      "tts_ttfa_ms": 760.89,
+      "transcript_ms": 569.71,
+      "total_ms": 2963.19
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 3,
+    "user": "片长大概多久？我们打算晚饭后七点半开始看，几点能结束？",
+    "reply": "《你好，李焕英》片长约为 120 分钟（即 2 小时）。如果晚上 7:30 开始看： 预计结束时间：9:30。 建议时长：建议预留 1.5 到 2 小时的缓冲时间，因为片尾彩蛋或互动环节可能会占用最后几分钟。 祝您观影愉快！",
+    "timings": {
+      "gate_ms": 12.503,
+      "frontend_ms": 155.29,
+      "audio_enc_ms": 108.96,
+      "llm_ttfc_ms": 568.86,
+      "tts_ttfa_ms": 848.23,
+      "transcript_ms": 464.35,
+      "total_ms": 2864.29
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L2_weekend_movie",
+    "turn": 4,
+    "user": "那如果看完太晚了，改成明天下午两点看，帮我列个简单的观影前准备清单。",
+    "reply": "没问题，为您整理了一份简单的观影前准备清单：确认时间：明天下午 2:00 开始。 携带物品： 舒适的座椅（沙发或躺椅）。 零食/饮料（建议带点瓜子、奶茶或水，方便中途休息）。 其他准备： 手机（用于看剧或查资料）。 纸巾。 祝您明天观影愉快！",
+    "timings": {
+      "gate_ms": 13.33,
+      "frontend_ms": 138.56,
+      "audio_enc_ms": 108.56,
+      "llm_ttfc_ms": 411.17,
+      "tts_ttfa_ms": 673.56,
+      "transcript_ms": 522.47,
+      "total_ms": 3598.43
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 1,
+    "user": "Please help me write a short email to my manager asking to work from home tomorrow because a plumber is coming.",
+    "reply": "Subject: Urgent: Request to Work from Home TomorrowDear , I hope you're having a good week. Due to an emergency plumbing issue, I will be unable to come into the office tomorrow. Would it be possible for me to work remotely instead? My manager is available to approve this request. Thank you for your understanding and support. Best regards,",
+    "timings": {
+      "gate_ms": 12.15,
+      "frontend_ms": 139.81,
+      "audio_enc_ms": 79.1,
+      "llm_ttfc_ms": 369.27,
+      "tts_ttfa_ms": 602.42,
+      "transcript_ms": 573.23,
+      "total_ms": 2941.91
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 2,
+    "user": "Make it shorter and more casual so I can send it on Slack.",
+    "reply": "Hey, I'm dealing with a plumbing emergency tomorrow and need to work from home. Can you approve it?Thanks!",
+    "timings": {
+      "gate_ms": 7.865,
+      "frontend_ms": 111.39,
+      "audio_enc_ms": 98.38,
+      "llm_ttfc_ms": 517.85,
+      "tts_ttfa_ms": 736.63,
+      "transcript_ms": 412.71,
+      "total_ms": 1198.03
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 3,
+    "user": "请把刚才那条 Slack 消息翻译成中文，发给我的国内团队主管。",
+    "reply": "明天遇到水管故障，需要在家工作。能否批准？谢谢！",
+    "timings": {
+      "gate_ms": 15.083,
+      "frontend_ms": 109.42,
+      "audio_enc_ms": 96.41,
+      "llm_ttfc_ms": 278.94,
+      "tts_ttfa_ms": 502.15,
+      "transcript_ms": 468.97,
+      "total_ms": 1113.59
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L3_en_email_draft",
+    "turn": 4,
+    "user": "Let's switch back to English: add a line saying I will still be reachable by phone.",
+    "reply": "Sure, here's the updated message:\"Tomorrow I'll be working from home due to a pipe issue. Please approve my request. I will still be reachable by phone.\"",
+    "timings": {
+      "gate_ms": 10.281,
+      "frontend_ms": 61.42,
+      "audio_enc_ms": 81.73,
+      "llm_ttfc_ms": 174.41,
+      "tts_ttfa_ms": 329.71,
+      "transcript_ms": 528.9,
+      "total_ms": 1470.38
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 1,
+    "user": "我想煮溏心蛋，水开之后大概要煮几分钟？",
+    "reply": "水开后，将鸡蛋打入锅中，盖上锅盖中小火煮约 3 到 5 分钟（视鸡蛋大小而定）。煮好后，用筷子或勺子轻轻敲开蛋壳，如果蛋黄和蛋白能完整分离且呈流动状，就说明熟了。",
+    "timings": {
+      "gate_ms": 7.731,
+      "frontend_ms": 108.09,
+      "audio_enc_ms": 69.9,
+      "llm_ttfc_ms": 632.22,
+      "tts_ttfa_ms": 819.02,
+      "transcript_ms": 467.3,
+      "total_ms": 1928.77
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 2,
+    "user": "刚才你说的煮三分钟，是冷水下锅还是水开后再把鸡蛋放进去？",
+    "reply": "水开后，将鸡蛋打入锅中再煮约 3 到 5 分钟。",
+    "timings": {
+      "gate_ms": 13.12,
+      "frontend_ms": 130.28,
+      "audio_enc_ms": 94.29,
+      "llm_ttfc_ms": 362.35,
+      "tts_ttfa_ms": 601.66,
+      "transcript_ms": 496.48,
+      "total_ms": 1101.88
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 3,
+    "user": "剥壳的时候总是粘掉蛋白怎么办？",
+    "reply": "这是因为剥壳时蛋壳表面的蛋白质容易受热变性，导致粘连。解决方法如下：提前浸泡：在剥壳前，将鸡蛋放入冷水中浸泡 5-10 分钟，让表面蛋白质凝固，减少粘连。 刷洗或涂抹：用湿布轻轻擦拭蛋壳，或在蛋壳上薄薄地涂一层食用油/植物油，再放入水中煮。 控制火候：水开后下锅，保持中小火，避免剧烈沸腾导致蛋白质瞬间收缩粘连。 这样操作后，剥壳会更顺利！",
+    "timings": {
+      "gate_ms": 8.898,
+      "frontend_ms": 80.34,
+      "audio_enc_ms": 79.83,
+      "llm_ttfc_ms": 391.26,
+      "tts_ttfa_ms": 561.94,
+      "transcript_ms": 256.19,
+      "total_ms": 3329.92
+    },
+    "pass": true,
+    "failure_reason": ""
+  },
+  {
+    "scenario": "L4_kitchen_egg",
+    "turn": 4,
+    "user": "顺便问一下，煮熟的鸡蛋放冰箱冷藏能保存几天？",
+    "reply": "煮熟的鸡蛋在冰箱冷藏室（4℃左右）可以保存 3 到 5 天。建议尽快食用，因为鸡蛋在低温下也会逐渐老化。如果超过 5 天未吃完，建议直接丢弃，以免口感变差或滋生细菌。",
+    "timings": {
+      "gate_ms": 8.764,
+      "frontend_ms": 123.27,
+      "audio_enc_ms": 106.66,
+      "llm_ttfc_ms": 686.83,
+      "tts_ttfa_ms": 927.01,
+      "transcript_ms": 345.87,
+      "total_ms": 2124.3
+    },
+    "pass": true,
+    "failure_reason": ""
+  }
+]
