@@ -16,11 +16,11 @@
 ## `v0.2.0` (`Rush-2B`) Highlights & `Sophon-Realtime` Comparison
 
 <p align="center">
-  <img src="assets/rush_pareto_frontier.png" alt="Rush-2B and Rush-0.3B Pareto frontier on VoiceBench Core-3 and MMSU" width="900"/>
+  <img src="assets/pareto_core3.png" alt="VoiceBench Core-3 Macro versus model size for Rush-2B and open speech peers" width="900"/>
 </p>
 
 <p align="center">
-  <img src="assets/rush_vs_sophon_multiturn.png" alt="Rush-2B vs Sophon-Realtime (4B-Flash / 32B-Flash) multi-turn spoken dialogue comparison" width="900"/>
+  <img src="assets/pareto_multiturn.png" alt="Rush-2B versus Sophon-Realtime 4B-Flash and 32B-Flash on Volc-42 and Free-32 multi-turn spoken dialogue" width="900"/>
 </p>
 
 Same-protocol comparison (`decode_contract.json` `3ca276f8...`, `rush_2b/evals/`, `pure_text_max_abs_diff == 0.0`):
