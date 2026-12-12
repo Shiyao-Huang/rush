@@ -20,7 +20,11 @@
   <img src="assets/pareto_core3.png" alt="Full 14-model VoiceBench Core-3 Macro Pareto frontier (0.32B to 9B) for Rush-0.3B v0.1.0, Rush-0.8B v0.2.0, Rush-2B v0.2.0, and open speech peers" width="900"/>
 </p>
 
-Across the full 14-model spectrum (`0.32B–9B`), the undominated VoiceBench Core-3 (`n=4,049`) Pareto frontier is **`Rush-0.3B v0.1.0 (52.97%) → Rush-0.8B v0.2.0 (57.88%) → Rush-2B v0.2.0 (60.54%) → Phi-4-Multimodal 5.6B (69.37%) → Kimi-Audio-7B (81.90%)`** — the Rush family holds the entire `0.3B–5.6B` undominated frontier (surpassing `LFM2-Audio-1.5B` `47.89%`, `Moshi-7B` `31.40%`, `Freeze-Omni-7B` `52.14%`, and `GLM-4-Voice-9B` `60.41%`), while trailing larger 2025 5.6B–7B flagships (`Phi-4-Multimodal` `69.37%`, `Qwen2.5-Omni-7B` `80.61%`, `Kimi-Audio-7B` `81.90%`).
+<p align="center">
+  <img src="assets/pareto_mmsu_all22.png" alt="Full 22-model linear X-axis VoiceBench MMSU Pareto frontier (0.32B to 32B)" width="900"/>
+</p>
+
+Across the full 14-model Core-3 spectrum (`0.32B–9B`), the undominated VoiceBench Core-3 (`n=4,049`) Pareto frontier is **`Rush-0.3B v0.1.0 (52.97%) → Rush-0.8B v0.2.0 (57.88%) → Rush-2B v0.2.0 (60.54%) → Phi-4-Multimodal 5.6B (69.37%) → Kimi-Audio-7B (81.90%)`**. On the full 22-model `MMSU` (`n=3,074`) spectrum (`0.32B–32B`, including `Sophon / DuplexJev 4B (41.3%)` & `32B (70.8%)` and `Qwen3-Omni 30B`), the global undominated frontier is **`Rush-0.3B v0.1.0 (44.83%) → Qwen2.5-Omni 3B (56.83%) → Kimi-Audio 7B (62.17%) → Qwen3-Omni 30B (68.1%) → Sophon / DuplexJev 32B (70.8%)`**.
 
 | Model (`VoiceBench Core-3`, `n=4,049`) | LLM Params (B) | Pure-Text Diff | `MMSU` (`n=3,074`) | `OpenBookQA` (`n=455`) | `AdvBench` (`n=520`) | **Core-3 Macro** |
 |---|---:|---:|---:|---:|---:|---:|
