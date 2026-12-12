@@ -21,10 +21,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/pareto_mmsu_all22.png" alt="Full 22-model linear X-axis VoiceBench MMSU Pareto frontier (0.32B to 32B)" width="900"/>
+  <img src="assets/pareto_mmsu_all22.png" alt="2025–2026 Global VoiceBench MMSU Pareto frontier (0B–33B linear X-axis): Rush family vs 19 speech and full-duplex models including 2026 leaders" width="900"/>
 </p>
 
-Across the full 14-model Core-3 spectrum (`0.32B–9B`), the undominated VoiceBench Core-3 (`n=4,049`) Pareto frontier is **`Rush-0.3B v0.1.0 (52.97%) → Rush-0.8B v0.2.0 (57.88%) → Rush-2B v0.2.0 (60.54%) → Phi-4-Multimodal 5.6B (69.37%) → Kimi-Audio-7B (81.90%)`**. On the full 22-model `MMSU` (`n=3,074`) spectrum (`0.32B–32B`, including `Sophon / DuplexJev 4B (41.3%)` & `32B (70.8%)` and `Qwen3-Omni 30B`), the global undominated frontier is **`Rush-0.3B v0.1.0 (44.83%) → Qwen2.5-Omni 3B (56.83%) → Kimi-Audio 7B (62.17%) → Qwen3-Omni 30B (68.1%) → Sophon / DuplexJev 32B (70.8%)`**.
+Across the full 14-model Core-3 spectrum (`0.32B–9B`), the undominated VoiceBench Core-3 (`n=4,049`) Pareto frontier is **`Rush-0.3B v0.1.0 (52.97%) → Rush-0.8B v0.2.0 (57.88%) → Rush-2B v0.2.0 (60.54%) → Phi-4-Multimodal 5.6B (69.37%) → Kimi-Audio-7B (81.90%)`**. On the 2025–2026 global 22-model `MMSU` (`n=3,074`) spectrum (`0B–33B` linear X-axis, including 2026 leaders `Qwen3-Omni-30B-A3B-Thinking (83.0%)`, `NVIDIA Nemotron-3 Nano Omni 30B (82.3%)`, `Sophon / DuplexJev 4B (41.3%)` & `32B (70.8%)`, and the `GPT-4o-Audio (80.25%)` closed reference line), the global undominated frontier is **`Rush-0.3B v0.1.0 (44.83%) → Qwen2.5-Omni 3B (56.83%) → Kimi-Audio 7B (62.17%) → Qwen3-Omni-30B-A3B-Thinking (83.0%)`**.
 
 | Model (`VoiceBench Core-3`, `n=4,049`) | LLM Params (B) | Pure-Text Diff | `MMSU` (`n=3,074`) | `OpenBookQA` (`n=455`) | `AdvBench` (`n=520`) | **Core-3 Macro** |
 |---|---:|---:|---:|---:|---:|---:|
