@@ -2,6 +2,7 @@
 
 **Rush** is an Apache-2.0 family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, and `v0.3.0 Rush-2B`) remain independently downloadable with historical weights preserved.**
 
+- **Technical Report v0.3**: [docs/TECHNICAL_REPORT_v0.3.md](docs/TECHNICAL_REPORT_v0.3.md) — Cross-Scale Ridge Acoustic Bridging (`15.24×` lower Stage-1 ASR loss in 500 steps / 11 min), 8D Orthogonal Causal TIES Merging (`Rush-2B v0.3.0 M1` `63.24%` Core-3 & `37/42` `Volc-42`), and Hybrid L1/L2 Full-Duplex Turn-Taking (`81.62%` 4-dim / `77.92%` 6-dim FDB, `100%` Backchannel hold)
 - **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenBridge v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B` ablations)
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)

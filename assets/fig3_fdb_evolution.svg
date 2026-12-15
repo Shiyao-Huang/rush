@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#090e1a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="16" fill="url(#bg3)" stroke="#243252" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f8fafc" font-size="20" font-weight="800">Figure 3 · Full-Duplex-Bench (Official 7-Subset v1.0 + v1.5) Evolution</text>
+  <text x="32" y="64" fill="#94a3b8" font-size="12.5">Gate v8 (#3913) → Gate v9 L1 Smoother (340K params) → Gate v9 + L2 Zero-Shot Rush-2B Arbiter (#4041, fdb_rush2b_gate_v9_l1l2_official.json)</text>
+
+  <!-- Legend & Highlights -->
+  <rect x="32" y="80" width="12" height="12" rx="3" fill="#64748b"/><text x="50" y="90" fill="#cbd5e1" font-size="12">Gate v8 Baseline (4D: 71.68%)</text>
+  <rect x="260" y="80" width="12" height="12" rx="3" fill="#38bdf8"/><text x="278" y="90" fill="#7dd3fc" font-size="12" font-weight="600">Gate v9 L1 Smoother (4D: 77.67%)</text>
+  <rect x="520" y="80" width="12" height="12" rx="3" fill="#22c55e"/><text x="538" y="90" fill="#86efac" font-size="12" font-weight="700">Gate v9 + L2 Arbiter (6D: 58.96%)</text>
+  <line x1="780" y1="86" x2="808" y2="86" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/><text x="816" y="90" fill="#fcd34d" font-size="12">Sophon-4B 4D Ref (96.3%)</text>
+
+  <!-- Main Chart Panel -->
+  <rect x="28" y="106" width="1144" height="340" rx="12" fill="#10182b" stroke="#23304d" stroke-width="1"/>
+
+  <!-- Gridlines: x=76..1148 (w=1072), y=134..384 (h=250, 0..100%) -->
+  <line x1="76" y1="384" x2="1148" y2="384" stroke="#334155" stroke-width="1.2"/>
+  <line x1="76" y1="334" x2="1148" y2="334" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="76" y1="284" x2="1148" y2="284" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="76" y1="234" x2="1148" y2="234" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="76" y1="184" x2="1148" y2="184" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="76" y1="134" x2="1148" y2="134" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="76" y1="134" x2="76" y2="384" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Sophon-4B 96.3% reference line: y = 384 - 0.963*250 = 143.25 -->
+  <line x1="76" y1="143.3" x2="1148" y2="143.3" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="6,4" opacity="0.65"/>
+
+  <text x="68" y="388" text-anchor="end" fill="#94a3b8" font-size="11">0%</text>
+  <text x="68" y="338" text-anchor="end" fill="#94a3b8" font-size="11">20%</text>
+  <text x="68" y="288" text-anchor="end" fill="#94a3b8" font-size="11">40%</text>
+  <text x="68" y="238" text-anchor="end" fill="#94a3b8" font-size="11">60%</text>
+  <text x="68" y="188" text-anchor="end" fill="#94a3b8" font-size="11">80%</text>
+  <text x="68" y="138" text-anchor="end" fill="#94a3b8" font-size="11">100%</text>
+
+  <!-- 8 Groups, each w=134, barW=26, gap=4 -->
+  <!-- G1: Pause Handling (0.0, 16.79, 16.79) -->
+  <rect x="98" y="382" width="26" height="2" rx="1" fill="#64748b"/><text x="111" y="377" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.0</text>
+  <rect x="128" y="342" width="26" height="42" rx="3" fill="#38bdf8"/><text x="141" y="337" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">16.8</text>
+  <rect x="158" y="342" width="26" height="42" rx="3" fill="#22c55e"/><text x="171" y="337" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">16.8</text>
+  <text x="141" y="405" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Pause</text>
+  <text x="141" y="421" text-anchor="middle" fill="#fcd34d" font-size="10">Target B2</text>
+
+  <!-- G2: Backchanneling (86.73, 94.90, 100.0) -->
+  <rect x="232" y="167.2" width="26" height="216.8" rx="3" fill="#64748b"/><text x="245" y="162" text-anchor="middle" fill="#cbd5e1" font-size="9.5">86.7</text>
+  <rect x="262" y="146.8" width="26" height="237.2" rx="3" fill="#38bdf8"/><text x="275" y="141" text-anchor="middle" fill="#7dd3fc" font-size="9.5">94.9</text>
+  <rect x="292" y="134" width="26" height="250" rx="3" fill="#22c55e"/><text x="305" y="128" text-anchor="middle" fill="#86efac" font-size="10" font-weight="800">100★</text>
+  <text x="275" y="405" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">Backchannel</text>
+  <text x="275" y="421" text-anchor="middle" fill="#94a3b8" font-size="10">98/98 (0 FP)</text>
+
+  <!-- G3: Smooth TT (100.0*, 99.0, 99.0) -->
+  <rect x="366" y="134" width="26" height="250" rx="3" fill="#64748b"/><text x="379" y="129" text-anchor="middle" fill="#94a3b8" font-size="9.5">100*</text>
+  <rect x="396" y="136.5" width="26" height="247.5" rx="3" fill="#38bdf8"/><text x="409" y="131" text-anchor="middle" fill="#7dd3fc" font-size="9.5">99.0</text>
+  <rect x="426" y="136.5" width="26" height="247.5" rx="3" fill="#22c55e"/><text x="439" y="131" text-anchor="middle" fill="#86efac" font-size="9.5">99.0</text>
+  <text x="409" y="405" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Smooth TT</text>
+  <text x="409" y="421" text-anchor="middle" fill="#94a3b8" font-size="10">p50=320ms</text>
+
+  <!-- G4: Interruption (100.0, 100.0, 94.0) -->
+  <rect x="500" y="134" width="26" height="250" rx="3" fill="#64748b"/><text x="513" y="129" text-anchor="middle" fill="#cbd5e1" font-size="9.5">100</text>
+  <rect x="530" y="134" width="26" height="250" rx="3" fill="#38bdf8"/><text x="543" y="129" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">100★</text>
+  <rect x="560" y="149" width="26" height="235" rx="3" fill="#22c55e"/><text x="573" y="144" text-anchor="middle" fill="#86efac" font-size="9.5">94.0</text>
+  <text x="543" y="405" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Interruption</text>
+  <text x="543" y="421" text-anchor="middle" fill="#7dd3fc" font-size="10">L1 480ms (2×)</text>
+
+  <!-- G5: talking_to_other (1.0, 0.0, 15.0) -->
+  <rect x="634" y="381.5" width="26" height="2.5" rx="1" fill="#64748b"/><text x="647" y="376" text-anchor="middle" fill="#94a3b8" font-size="9.5">1.0</text>
+  <rect x="664" y="382" width="26" height="2" rx="1" fill="#38bdf8"/><text x="677" y="376" text-anchor="middle" fill="#7dd3fc" font-size="9.5">0.0</text>
+  <rect x="694" y="346.5" width="26" height="37.5" rx="3" fill="#22c55e"/><text x="707" y="341" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">15.0</text>
+  <text x="677" y="405" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Side-Talk</text>
+  <text x="677" y="421" text-anchor="middle" fill="#fcd34d" font-size="10">Target B2</text>
+
+  <!-- G6: background_speech (11.0, 1.0, 29.0) -->
+  <rect x="768" y="356.5" width="26" height="27.5" rx="2" fill="#64748b"/><text x="781" y="351" text-anchor="middle" fill="#cbd5e1" font-size="9.5">11.0</text>
+  <rect x="798" y="381.5" width="26" height="2.5" rx="1" fill="#38bdf8"/><text x="811" y="376" text-anchor="middle" fill="#7dd3fc" font-size="9.5">1.0</text>
+  <rect x="828" y="311.5" width="26" height="72.5" rx="3" fill="#22c55e"/><text x="841" y="306" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">29.0</text>
+  <text x="811" y="405" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Background</text>
+  <text x="811" y="421" text-anchor="middle" fill="#fcd34d" font-size="10">Target B2</text>
+
+  <!-- Divider before Macro Averages -->
+  <line x1="882" y1="134" x2="882" y2="425" stroke="#334155" stroke-dasharray="4,4"/>
+
+  <!-- G7: 4-Dim FDB Macro (71.68, 77.67, 77.45) -->
+  <rect x="902" y="204.8" width="26" height="179.2" rx="3" fill="#64748b"/><text x="915" y="199" text-anchor="middle" fill="#cbd5e1" font-size="9.5">71.7</text>
+  <rect x="932" y="189.8" width="26" height="194.2" rx="3" fill="#38bdf8"/><text x="945" y="184" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="800">77.7</text>
+  <rect x="962" y="190.4" width="26" height="193.6" rx="3" fill="#22c55e"/><text x="975" y="184" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="700">77.5</text>
+  <text x="945" y="405" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">4-Dim FDB</text>
+  <text x="945" y="421" text-anchor="middle" fill="#86efac" font-size="10">+5.99 pp</text>
+
+  <!-- G8: 6-Dim Extended Macro (49.79, 51.95, 58.96) -->
+  <rect x="1036" y="259.5" width="26" height="124.5" rx="3" fill="#64748b"/><text x="1049" y="254" text-anchor="middle" fill="#cbd5e1" font-size="9.5">49.8</text>
+  <rect x="1066" y="254.1" width="26" height="129.9" rx="3" fill="#38bdf8"/><text x="1079" y="249" text-anchor="middle" fill="#7dd3fc" font-size="9.5">52.0</text>
+  <rect x="1096" y="236.6" width="26" height="147.4" rx="3" fill="#22c55e"/><text x="1109" y="231" text-anchor="middle" fill="#86efac" font-size="10" font-weight="800">59.0</text>
+  <text x="1079" y="405" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="800">6-Dim Ext</text>
+  <text x="1079" y="421" text-anchor="middle" fill="#86efac" font-size="10">+9.17 pp</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="28" y="460" width="1144" height="54" rx="10" fill="#131c31" stroke="#253352"/>
+  <text x="48" y="483" fill="#e2e8f0" font-size="12" font-weight="700">Key Findings: <tspan fill="#86efac">Backchanneling solved (100%, 98/98)</tspan> · <tspan fill="#7dd3fc">L1 raw interruption 2× faster (960→480ms)</tspan> · <tspan fill="#fcd34d">Pause (16.8%) &amp; Side-Talk (15%/29%)</tspan> isolated as remaining gaps.</text>
+  <text x="48" y="502" fill="#94a3b8" font-size="11">* Gate v8 Smooth TT 100% had 0ms degenerate collapse; Gate v9 restores healthy 258.6ms mean / 320ms p50 turn-taking. Track B2 L2 SFT LoRA calibration targeting 90%+ 4-Dim FDB.</text>
+</svg>

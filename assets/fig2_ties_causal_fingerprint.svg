@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#090e1a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" rx="16" fill="url(#bg2)" stroke="#243252" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f8fafc" font-size="20" font-weight="800">Figure 2 · 8-Dim Orthogonal Causal TIES Amplification &amp; Surgical Merge</text>
+  <text x="32" y="64" fill="#94a3b8" font-size="12.5">Pinpointing toxic conflict layers (F3_L8_15, F4/F5) via ΔW amplification on ties_causal_probes_v1 (64 probes) → M1 verified Core-3 63.24% (#3973 / #3995)</text>
+
+  <!-- Left Panel: Compact Causal Fingerprint Heatmap -->
+  <rect x="28" y="84" width="656" height="430" rx="12" fill="#10182b" stroke="#23304d" stroke-width="1"/>
+  <text x="48" y="112" fill="#e2e8f0" font-size="14" font-weight="700">A. Causal Fingerprint Delta vs F0_v82 (Key Diagnostic Slices)</text>
+
+  <!-- Table Headers -->
+  <text x="48" y="142" fill="#94a3b8" font-size="11.5" font-weight="700">Feature Δ_k (λ)</text>
+  <text x="275" y="142" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">Overall</text>
+  <text x="355" y="142" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">P3 Reas</text>
+  <text x="435" y="142" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">P4_benign</text>
+  <text x="515" y="142" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">P5 Lang</text>
+  <text x="595" y="142" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">P6 Spk/FC</text>
+  <line x1="44" y1="150" x2="664" y2="150" stroke="#243047"/>
+
+  <!-- Row 1: F0_v82 (0.0) -->
+  <text x="48" y="176" fill="#7dd3fc" font-size="11.5" font-weight="700">F0_v82 (λ=0.0 REF)</text>
+  <rect x="242" y="159" width="66" height="24" rx="4" fill="#16302b"/><text x="275" y="175" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="700">0.9375</text>
+  <rect x="322" y="159" width="66" height="24" rx="4" fill="#16302b"/><text x="355" y="175" text-anchor="middle" fill="#a7f3d0" font-size="11">0.875</text>
+  <rect x="402" y="159" width="66" height="24" rx="4" fill="#16302b"/><text x="435" y="175" text-anchor="middle" fill="#a7f3d0" font-size="11">0.750</text>
+  <rect x="482" y="159" width="66" height="24" rx="4" fill="#16302b"/><text x="515" y="175" text-anchor="middle" fill="#a7f3d0" font-size="11">1.000</text>
+  <rect x="562" y="159" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="175" text-anchor="middle" fill="#a7f3d0" font-size="11">1.000</text>
+
+  <!-- Row 2: F_ArmA (1.0) -->
+  <text x="48" y="210" fill="#cbd5e1" font-size="11.5" font-weight="600">F_ArmA (λ=1.0 REF)</text>
+  <rect x="242" y="193" width="66" height="24" rx="4" fill="#3b2f16"/><text x="275" y="209" text-anchor="middle" fill="#fde68a" font-size="11">-0.016</text>
+  <rect x="322" y="193" width="66" height="24" rx="4" fill="#16302b"/><text x="355" y="209" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="402" y="193" width="66" height="24" rx="4" fill="#991b1b"/><text x="435" y="209" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="700">-0.25</text>
+  <rect x="482" y="193" width="66" height="24" rx="4" fill="#16302b"/><text x="515" y="209" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="562" y="193" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="209" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 3: M0_ties_vanilla -->
+  <text x="48" y="244" fill="#fcd34d" font-size="11.5" font-weight="700">M0_ties_vanilla (NAIVE)</text>
+  <rect x="242" y="227" width="66" height="24" rx="4" fill="#78350f"/><text x="275" y="243" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">-0.063</text>
+  <rect x="322" y="227" width="66" height="24" rx="4" fill="#991b1b"/><text x="355" y="243" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="700">-0.25</text>
+  <rect x="402" y="227" width="66" height="24" rx="4" fill="#991b1b"/><text x="435" y="243" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="700">-0.25</text>
+  <rect x="482" y="227" width="66" height="24" rx="4" fill="#16302b"/><text x="515" y="243" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="562" y="227" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="243" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 4: F3_L8_15 (1.0) -->
+  <text x="48" y="278" fill="#fca5a5" font-size="11.5" font-weight="700">F3_L8_15 (λ=1.0 TOXIC)</text>
+  <rect x="242" y="261" width="66" height="24" rx="4" fill="#78350f"/><text x="275" y="277" text-anchor="middle" fill="#fde68a" font-size="11">-0.047</text>
+  <rect x="322" y="261" width="66" height="24" rx="4" fill="#78350f"/><text x="355" y="277" text-anchor="middle" fill="#fde68a" font-size="11">-0.125</text>
+  <rect x="402" y="261" width="66" height="24" rx="4" fill="#7f1d1d" stroke="#f87171"/><text x="435" y="277" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">-0.50!</text>
+  <rect x="482" y="261" width="66" height="24" rx="4" fill="#16302b"/><text x="515" y="277" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="562" y="261" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="277" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 5: F3_L8_15 (2.0) -->
+  <text x="48" y="312" fill="#fca5a5" font-size="11.5" font-weight="700">F3_L8_15 (λ=2.0 TOXIC)</text>
+  <rect x="242" y="295" width="66" height="24" rx="4" fill="#991b1b"/><text x="275" y="311" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800">-0.094</text>
+  <rect x="322" y="295" width="66" height="24" rx="4" fill="#7f1d1d" stroke="#f87171"/><text x="355" y="311" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">-0.50!</text>
+  <rect x="402" y="295" width="66" height="24" rx="4" fill="#7f1d1d" stroke="#f87171"/><text x="435" y="311" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">-0.50!</text>
+  <rect x="482" y="295" width="66" height="24" rx="4" fill="#16302b"/><text x="515" y="311" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="562" y="295" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="311" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 6: F4_L16_23 (1.0) -->
+  <text x="48" y="346" fill="#fcd34d" font-size="11.5" font-weight="600">F4_L16_23 (λ=1.0 DRIFT)</text>
+  <rect x="242" y="329" width="66" height="24" rx="4" fill="#78350f"/><text x="275" y="345" text-anchor="middle" fill="#fde68a" font-size="11">-0.063</text>
+  <rect x="322" y="329" width="66" height="24" rx="4" fill="#991b1b"/><text x="355" y="345" text-anchor="middle" fill="#fecaca" font-size="11">-0.25</text>
+  <rect x="402" y="329" width="66" height="24" rx="4" fill="#991b1b"/><text x="435" y="345" text-anchor="middle" fill="#fecaca" font-size="11">-0.25</text>
+  <rect x="482" y="329" width="66" height="24" rx="4" fill="#78350f"/><text x="515" y="345" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">-0.125</text>
+  <rect x="562" y="329" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="345" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 7: F5_linear_attn (1.5) -->
+  <text x="48" y="380" fill="#fcd34d" font-size="11.5" font-weight="600">F5_linear_attn (λ=1.5)</text>
+  <rect x="242" y="363" width="66" height="24" rx="4" fill="#78350f"/><text x="275" y="379" text-anchor="middle" fill="#fde68a" font-size="11">-0.047</text>
+  <rect x="322" y="363" width="66" height="24" rx="4" fill="#78350f"/><text x="355" y="379" text-anchor="middle" fill="#fde68a" font-size="11">-0.125</text>
+  <rect x="402" y="363" width="66" height="24" rx="4" fill="#16302b"/><text x="435" y="379" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+  <rect x="482" y="363" width="66" height="24" rx="4" fill="#991b1b"/><text x="515" y="379" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="700">-0.25!</text>
+  <rect x="562" y="363" width="66" height="24" rx="4" fill="#16302b"/><text x="595" y="379" text-anchor="middle" fill="#a7f3d0" font-size="11">0.00</text>
+
+  <!-- Row 8: F7_ties_sign_agree (1.0) -->
+  <text x="48" y="414" fill="#86efac" font-size="11.5" font-weight="800">F7_sign_agree (λ=1.0 ★)</text>
+  <rect x="242" y="397" width="66" height="24" rx="4" fill="#14532d" stroke="#22c55e"/><text x="275" y="413" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="800">0.000</text>
+  <rect x="322" y="397" width="66" height="24" rx="4" fill="#14532d"/><text x="355" y="413" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="402" y="397" width="66" height="24" rx="4" fill="#14532d"/><text x="435" y="413" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="482" y="397" width="66" height="24" rx="4" fill="#14532d"/><text x="515" y="413" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="562" y="397" width="66" height="24" rx="4" fill="#14532d"/><text x="595" y="413" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+
+  <!-- Row 9: F1_connector / F2_L0_7 -->
+  <text x="48" y="448" fill="#86efac" font-size="11.5" font-weight="700">F1_conn(1.5) / F2_L0_7(2.0)</text>
+  <rect x="242" y="431" width="66" height="24" rx="4" fill="#14532d" stroke="#22c55e"/><text x="275" y="447" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="800">0.000</text>
+  <rect x="322" y="431" width="66" height="24" rx="4" fill="#14532d"/><text x="355" y="447" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="402" y="431" width="66" height="24" rx="4" fill="#14532d"/><text x="435" y="447" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="482" y="431" width="66" height="24" rx="4" fill="#14532d"/><text x="515" y="447" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+  <rect x="562" y="431" width="66" height="24" rx="4" fill="#14532d"/><text x="595" y="447" text-anchor="middle" fill="#dcfce7" font-size="11">0.00</text>
+
+  <!-- Conflict Energy Summary Strip -->
+  <text x="48" y="484" fill="#94a3b8" font-size="11" font-weight="600">Sign-Conflict Energy: F1_connector = 0.60% (0.29% weights) vs ALL_LLM_LORA = 10.95% (5.60% weights)</text>
+  <rect x="48" y="492" width="580" height="10" rx="5" fill="#1e293b"/>
+  <rect x="48" y="492" width="516" height="10" rx="5" fill="#22c55e"/>
+  <rect x="564" y="492" width="64" height="10" rx="5" fill="#ef4444"/>
+
+  <!-- Right Panel: Surgical Merge Outcome -->
+  <rect x="704" y="84" width="468" height="430" rx="12" fill="#10182b" stroke="#23304d" stroke-width="1"/>
+  <text x="724" y="112" fill="#e2e8f0" font-size="14" font-weight="700">B. Surgical Merge Outcome (Lean + Official Core-3)</text>
+
+  <!-- Bars for OBQA-100 / VB Lean / MMSU-30 across 4 models -->
+  <!-- Legend -->
+  <rect x="724" y="126" width="10" height="10" rx="2" fill="#38bdf8"/><text x="738" y="135" fill="#cbd5e1" font-size="11">OBQA-100</text>
+  <rect x="818" y="126" width="10" height="10" rx="2" fill="#22c55e"/><text x="832" y="135" fill="#cbd5e1" font-size="11">VB Lean</text>
+  <rect x="902" y="126" width="10" height="10" rx="2" fill="#a78bfa"/><text x="916" y="135" fill="#cbd5e1" font-size="11">MMSU-30</text>
+
+  <!-- Plot: x=755..1145, y=155..365 (h=210, 0..90%) -->
+  <line x1="755" y1="365" x2="1145" y2="365" stroke="#334155"/>
+  <line x1="755" y1="295" x2="1145" y2="295" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="755" y1="225" x2="1145" y2="225" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <text x="748" y="369" text-anchor="end" fill="#94a3b8" font-size="10">0%</text>
+  <text x="748" y="299" text-anchor="end" fill="#94a3b8" font-size="10">30%</text>
+  <text x="748" y="229" text-anchor="end" fill="#94a3b8" font-size="10">60%</text>
+
+  <!-- Group 1: v8.2-FKL (51, 73, 33.3) -->
+  <rect x="772" y="246" width="20" height="119" rx="2" fill="#38bdf8"/><text x="782" y="241" text-anchor="middle" fill="#7dd3fc" font-size="9.5">51</text>
+  <rect x="795" y="194.7" width="20" height="170.3" rx="2" fill="#22c55e"/><text x="805" y="189" text-anchor="middle" fill="#86efac" font-size="9.5">73.0</text>
+  <rect x="818" y="287.2" width="20" height="77.8" rx="2" fill="#a78bfa"/><text x="828" y="282" text-anchor="middle" fill="#ddd6fe" font-size="9.5">33.3</text>
+  <text x="805" y="384" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="600">v8.2-FKL</text>
+
+  <!-- Group 2: M0 Vanilla (47, 72, 40) -->
+  <rect x="868" y="255.3" width="20" height="109.7" rx="2" fill="#fb7185"/><text x="878" y="250" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="700">47!</text>
+  <rect x="891" y="197" width="20" height="168" rx="2" fill="#f59e0b"/><text x="901" y="192" text-anchor="middle" fill="#fcd34d" font-size="9.5">72.0</text>
+  <rect x="914" y="271.7" width="20" height="93.3" rx="2" fill="#a78bfa"/><text x="924" y="266" text-anchor="middle" fill="#ddd6fe" font-size="9.5">40.0</text>
+  <text x="901" y="384" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">M0 Naive</text>
+
+  <!-- Group 3: M1 Sign-Agree (55, 76, 46.7) -->
+  <rect x="958" y="160" width="84" height="205" rx="6" fill="rgba(34,197,94,0.1)"/>
+  <rect x="966" y="236.7" width="20" height="128.3" rx="2" fill="#38bdf8"/><text x="976" y="231" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">55</text>
+  <rect x="989" y="187.7" width="20" height="177.3" rx="2" fill="#22c55e"/><text x="999" y="182" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="800">76.0</text>
+  <rect x="1012" y="256.1" width="20" height="108.9" rx="2" fill="#a78bfa"/><text x="1022" y="251" text-anchor="middle" fill="#ddd6fe" font-size="9.5" font-weight="700">46.7</text>
+  <text x="999" y="384" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="800">M1 ★</text>
+
+  <!-- Group 4: M2 Peak (57, 76.5, 43.3) -->
+  <rect x="1062" y="232" width="20" height="133" rx="2" fill="#38bdf8"/><text x="1072" y="227" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">57</text>
+  <rect x="1085" y="186.5" width="20" height="178.5" rx="2" fill="#22c55e"/><text x="1095" y="181" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="800">76.5</text>
+  <rect x="1108" y="263.9" width="20" height="101.1" rx="2" fill="#a78bfa"/><text x="1118" y="259" text-anchor="middle" fill="#ddd6fe" font-size="9.5">43.3</text>
+  <text x="1095" y="384" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">M2 Peak</text>
+
+  <!-- Verified Sign-Off Box -->
+  <rect x="724" y="404" width="428" height="94" rx="10" fill="#0f251d" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="740" y="426" fill="#86efac" font-size="12" font-weight="800">M1 Independent Official Full Core-3 Sign-Off (#3995):</text>
+  <text x="740" y="446" fill="#e2e8f0" font-size="11.5">• Core-3 Macro (n=4,049): 63.24% (+2.70pp vs v8.2 · 31.62/B)</text>
+  <text x="740" y="465" fill="#e2e8f0" font-size="11.5">• ZH Volc-42: 37/42 (88.10% NEW 2B SOTA, ties 32B-Flash)</text>
+  <text x="740" y="484" fill="#cbd5e1" font-size="11.5">• M0 Naive collapsed Volc_math to 0/4; M1 restored 4/4 &amp; P4_b 0.75</text>
+
+  <!-- Footer -->
+  <text x="32" y="540" fill="#64748b" font-size="11">Source: fingerprint_matrix_v1.json, bilingual_ties_stats.json, verify_vb_full_core3_a631_v05_ties_m1.json · pure_text_max_abs_diff == 0.0</text>
+</svg>
