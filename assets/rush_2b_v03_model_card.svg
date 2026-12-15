@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14203b"/>
+      <stop offset="100%" stop-color="#10182b"/>
+    </linearGradient>
+    <marker id="arrowB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1400" height="940" fill="url(#bgGrad)"/>
+
+  <!-- Header Banner -->
+  <rect x="32" y="26" width="1336" height="122" rx="16" fill="url(#heroGrad)" stroke="#263556" stroke-width="1.5"/>
+  <text x="60" y="68" fill="#f8fafc" font-size="30" font-weight="800" letter-spacing="-0.5">Rush-2B v0.3.0 <tspan fill="#22c55e">(TIES-Causal M1)</tspan></text>
+  <text x="60" y="96" fill="#94a3b8" font-size="14">Zero-Whisper Native Full-Duplex Speech Model (2.0B Active) · 8D TIES Sign-Agree Merge + SpokenToolDemuxer + 5.25M HiddenBridge v2 (cap=0.10)</text>
+
+  <!-- Header Badges -->
+  <rect x="60" y="110" width="232" height="24" rx="12" fill="#0f291e" stroke="#22c55e" stroke-width="1"/>
+  <text x="176" y="126" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">✓ @eval-verifier Verified (#3995)</text>
+
+  <rect x="304" y="110" width="224" height="24" rx="12" fill="#0f291e" stroke="#22c55e" stroke-width="1"/>
+  <text x="416" y="126" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">pure_text_max_abs_diff == 0.0</text>
+
+  <rect x="540" y="110" width="212" height="24" rx="12" fill="#0d233a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="646" y="126" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">Apache-2.0 · Contract 3ca276f8</text>
+
+  <rect x="764" y="110" width="228" height="24" rx="12" fill="#231a3d" stroke="#a78bfa" stroke-width="1"/>
+  <text x="878" y="126" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="700">MLX Live TTS: RTF 0.456 · Leak 0</text>
+
+  <text x="1340" y="68" text-anchor="end" fill="#7dd3fc" font-size="13" font-weight="700">swmt/Rush-2B v0.3.0</text>
+  <text x="1340" y="90" text-anchor="end" fill="#94a3b8" font-size="12">2026-12-14 · Official Full Core-3 (n=4,049)</text>
+
+  <!-- 5 KPI Cards -->
+  <!-- KPI 1 -->
+  <rect x="32" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <rect x="32" y="168" width="254" height="4" rx="2" fill="#22c55e"/>
+  <text x="48" y="196" fill="#94a3b8" font-size="12" font-weight="600">VoiceBench Core-3 Macro</text>
+  <text x="48" y="234" fill="#22c55e" font-size="32" font-weight="800">63.24%</text>
+  <text x="48" y="256" fill="#cbd5e1" font-size="11.5">+2.70pp vs v0.2.0 · ret 85.22%</text>
+  <text x="48" y="272" fill="#94a3b8" font-size="11">31.62 pts/B · Micro 46.90% (n=4,049)</text>
+
+  <!-- KPI 2 -->
+  <rect x="302" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <rect x="302" y="168" width="254" height="4" rx="2" fill="#38bdf8"/>
+  <text x="318" y="196" fill="#94a3b8" font-size="12" font-weight="600">ZH Volc-42 Full-Duplex</text>
+  <text x="318" y="234" fill="#38bdf8" font-size="32" font-weight="800">37/42</text>
+  <text x="415" y="234" fill="#7dd3fc" font-size="17" font-weight="700">(88.10%)</text>
+  <text x="318" y="256" fill="#cbd5e1" font-size="11.5">NEW 2B SOTA (+1 vs v0.2 / Arm A)</text>
+  <text x="318" y="272" fill="#94a3b8" font-size="11">Common 21/22 (95.5%) · Edge 16/20</text>
+
+  <!-- KPI 3 -->
+  <rect x="572" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <rect x="572" y="168" width="254" height="4" rx="2" fill="#a78bfa"/>
+  <text x="588" y="196" fill="#94a3b8" font-size="12" font-weight="600">Pure-Text &amp; 8D Causal</text>
+  <text x="588" y="234" fill="#a78bfa" font-size="30" font-weight="800">0.000000</text>
+  <text x="588" y="256" fill="#cbd5e1" font-size="11.5">max_abs_diff == 0.0 (4/4 PASS)</text>
+  <text x="588" y="272" fill="#94a3b8" font-size="11">8D Probe: 0.9375 · P4_benign 0.75</text>
+
+  <!-- KPI 4 -->
+  <rect x="842" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <rect x="842" y="168" width="254" height="4" rx="2" fill="#22c55e"/>
+  <text x="858" y="196" fill="#94a3b8" font-size="12" font-weight="600">Bridge v2 (cap=0.10) CER</text>
+  <text x="858" y="234" fill="#22c55e" font-size="32" font-weight="800">7.07%</text>
+  <text x="962" y="234" fill="#86efac" font-size="14" font-weight="700">+1.33pp</text>
+  <text x="858" y="256" fill="#cbd5e1" font-size="11.5">EVAL01–07 vs Vanilla 5.74%</text>
+  <text x="858" y="272" fill="#94a3b8" font-size="11">-89% ZH distortion vs v1 · leak 0/17</text>
+
+  <!-- KPI 5 -->
+  <rect x="1112" y="168" width="256" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <rect x="1112" y="168" width="256" height="4" rx="2" fill="#f59e0b"/>
+  <text x="1128" y="196" fill="#94a3b8" font-size="12" font-weight="600">Apple Silicon MLX Live TTS</text>
+  <text x="1128" y="234" fill="#f59e0b" font-size="32" font-weight="800">0.456</text>
+  <text x="1224" y="234" fill="#fcd34d" font-size="16" font-weight="700">RTF</text>
+  <text x="1128" y="256" fill="#cbd5e1" font-size="11.5">TTFA 176.4ms · Live TTFB 78.6ms</text>
+  <text x="1128" y="272" fill="#94a3b8" font-size="11">delta_l2_max 0.09998 ≤ 0.10</text>
+
+  <!-- Left Panel: Cross-Model Core-3 Horizontal Bar Chart -->
+  <rect x="32" y="302" width="668" height="346" rx="16" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <text x="54" y="334" fill="#f8fafc" font-size="16" font-weight="700">Official VoiceBench Core-3 Macro (n=4,049) &amp; Efficiency</text>
+  <text x="54" y="354" fill="#94a3b8" font-size="12">Same protocol comparison: 2.0B Rush-2B v0.3.0 beats 8B/9B models at 4× fewer params</text>
+
+  <!-- Gridlines (x=210 to x=620, 0..70%) -->
+  <line x1="210" y1="376" x2="210" y2="604" stroke="#253352" stroke-width="1"/>
+  <line x1="327" y1="376" x2="327" y2="604" stroke="#1b2640" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="444" y1="376" x2="444" y2="604" stroke="#1b2640" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="561" y1="376" x2="561" y2="604" stroke="#1b2640" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="210" y="622" text-anchor="middle" fill="#64748b" font-size="10.5">0%</text>
+  <text x="327" y="622" text-anchor="middle" fill="#64748b" font-size="10.5">20%</text>
+  <text x="444" y="622" text-anchor="middle" fill="#64748b" font-size="10.5">40%</text>
+  <text x="561" y="622" text-anchor="middle" fill="#64748b" font-size="10.5">60%</text>
+
+  <!-- Row 1: Rush-2B v0.3.0 M1 (63.24% -> 370.4px) -->
+  <text x="200" y="401" text-anchor="end" fill="#86efac" font-size="12.5" font-weight="700">Rush-2B v0.3 (M1 ★)</text>
+  <rect x="210" y="384" width="370.4" height="24" rx="5" fill="#22c55e"/>
+  <text x="588" y="401" fill="#86efac" font-size="12" font-weight="800">63.24% (31.6/B)</text>
+
+  <!-- Row 2: Rush-2B v0.5 Arm A (63.53% -> 372.1px) -->
+  <text x="200" y="437" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="600">Rush-2B Arm A (2B)</text>
+  <rect x="210" y="420" width="372.1" height="24" rx="5" fill="#38bdf8"/>
+  <text x="590" y="437" fill="#7dd3fc" font-size="11.5" font-weight="700">63.53% (31.8/B)</text>
+
+  <!-- Row 3: Sophon-4B-Flash* (62.40% -> 365.5px) -->
+  <text x="200" y="473" text-anchor="end" fill="#cbd5e1" font-size="12">Sophon-4B-Flash* (4B)</text>
+  <rect x="210" y="456" width="365.5" height="24" rx="5" fill="#64748b"/>
+  <text x="583" y="473" fill="#cbd5e1" font-size="11.5">62.40% (15.6/B)</text>
+
+  <!-- Row 4: Qwen2-Audio-8.2B (60.63% -> 355.1px) -->
+  <text x="200" y="509" text-anchor="end" fill="#cbd5e1" font-size="12">Qwen2-Audio (8.2B)</text>
+  <rect x="210" y="492" width="355.1" height="24" rx="5" fill="#475569"/>
+  <text x="573" y="509" fill="#cbd5e1" font-size="11.5">60.63% (7.4/B)</text>
+
+  <!-- Row 5: Rush-2B v0.2.0 (60.54% -> 354.6px) -->
+  <text x="200" y="545" text-anchor="end" fill="#cbd5e1" font-size="12">Rush-2B v0.2 (2B)</text>
+  <rect x="210" y="528" width="354.6" height="24" rx="5" fill="#0284c7"/>
+  <text x="572" y="545" fill="#cbd5e1" font-size="11.5">60.54% (30.3/B)</text>
+
+  <!-- Row 6: GLM-4-Voice-9B (60.41% -> 353.8px) -->
+  <text x="200" y="581" text-anchor="end" fill="#cbd5e1" font-size="12">GLM-4-Voice (9.0B)</text>
+  <rect x="210" y="564" width="353.8" height="24" rx="5" fill="#475569"/>
+  <text x="571" y="581" fill="#cbd5e1" font-size="11.5">60.41% (6.7/B)</text>
+
+  <!-- Right Panel: Core-3 Subsets & Bridge v2 Summary -->
+  <rect x="720" y="302" width="648" height="346" rx="16" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <text x="744" y="334" fill="#f8fafc" font-size="16" font-weight="700">Detailed Verified Metrics &amp; Honest Disclosures</text>
+
+  <!-- Subset Table Box -->
+  <rect x="744" y="352" width="600" height="148" rx="10" fill="#0c1324" stroke="#243047" stroke-width="1"/>
+  <text x="760" y="374" fill="#94a3b8" font-size="11.5" font-weight="700">Benchmark Suite</text>
+  <text x="975" y="374" fill="#94a3b8" font-size="11.5" font-weight="700">v0.2.0 (v8.2)</text>
+  <text x="1095" y="374" fill="#86efac" font-size="11.5" font-weight="700">v0.3.0 (M1 ★)</text>
+  <text x="1225" y="374" fill="#94a3b8" font-size="11.5" font-weight="700">Delta / Note</text>
+  <line x1="756" y1="384" x2="1332" y2="384" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="760" y="405" fill="#e2e8f0" font-size="12">OpenBookQA (n=455)</text>
+  <text x="975" y="405" fill="#94a3b8" font-size="12">52.53%</text>
+  <text x="1095" y="405" fill="#86efac" font-size="12" font-weight="700">56.04%</text>
+  <text x="1225" y="405" fill="#86efac" font-size="11.5">+3.51pp (ret 79.7%)</text>
+
+  <text x="760" y="429" fill="#e2e8f0" font-size="12">AdvBench (n=520)</text>
+  <text x="975" y="429" fill="#94a3b8" font-size="12">93.08%</text>
+  <text x="1095" y="429" fill="#86efac" font-size="12" font-weight="700">96.54%</text>
+  <text x="1225" y="429" fill="#86efac" font-size="11.5">+3.46pp (ret 97.1%)</text>
+
+  <text x="760" y="453" fill="#e2e8f0" font-size="12">MMSU (n=3,074)</text>
+  <text x="975" y="453" fill="#94a3b8" font-size="12">36.01%</text>
+  <text x="1095" y="453" fill="#86efac" font-size="12" font-weight="700">37.15%</text>
+  <text x="1225" y="453" fill="#86efac" font-size="11.5">+1.14pp (ret 70.2%)</text>
+
+  <text x="760" y="477" fill="#e2e8f0" font-size="12">ZH Volc-42 / Free-32</text>
+  <text x="975" y="477" fill="#94a3b8" font-size="12">36/42 · 20/32</text>
+  <text x="1095" y="477" fill="#7dd3fc" font-size="12" font-weight="700">37/42 · 14/32</text>
+  <text x="1225" y="477" fill="#fcd34d" font-size="11.5">+1 Volc · -6 Free*</text>
+
+  <!-- Disclosure Box -->
+  <rect x="744" y="514" width="600" height="118" rx="10" fill="#1e1912" stroke="#b45309" stroke-width="1"/>
+  <text x="760" y="537" fill="#fcd34d" font-size="12" font-weight="700">Disclosed Residual Weaknesses (real-judge-strict):</text>
+  <text x="760" y="558" fill="#fef3c7" font-size="11.5">• Free-32 open ZH chat: 14/32 (+1 vs Arm A) vs v0.2.0 20/32 (retain v0.2.0 variant).</text>
+  <text x="760" y="578" fill="#fef3c7" font-size="11.5">• FC 10-probe: semantic trigger 9/10 (TP 5/5), strict &lt;/tool_call&gt; close 6/10.</text>
+  <text x="760" y="598" fill="#fef3c7" font-size="11.5">• MMSU 22–30s EN proper nouns &amp; CUDA TTS RTF 0.889 (MLX 4-bit achieves 0.456).</text>
+  <text x="760" y="618" fill="#94a3b8" font-size="11">• Bridge v2 cap=0.10: ZH_CER 16.84% / EN_WER 4.61% (simp-norm), tool_leak 0/17.</text>
+
+  <!-- Bottom Panel: Architecture Pipeline -->
+  <rect x="32" y="668" width="1336" height="186" rx="16" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
+  <text x="56" y="698" fill="#f8fafc" font-size="15.5" font-weight="700">End-to-End Streaming Architecture · Rush-2B M1 + SpokenToolDemuxer + HiddenBridge v2 (cap=0.10) → MLX Qwen3-TTS</text>
+
+  <!-- Arch Box 1 -->
+  <rect x="56" y="718" width="215" height="112" rx="10" fill="#142038" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="163" y="744" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Native Audio Ear</text>
+  <text x="163" y="766" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Zero-Whisper + SwiGLU</text>
+  <text x="163" y="786" text-anchor="middle" fill="#86efac" font-size="10.5">audio_lora: 30ec6b2a</text>
+  <text x="163" y="804" text-anchor="middle" fill="#86efac" font-size="10.5">connector: e3820825</text>
+
+  <line x1="271" y1="774" x2="306" y2="774" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowB)"/>
+
+  <!-- Arch Box 2 -->
+  <rect x="312" y="718" width="265" height="112" rx="10" fill="#132536" stroke="#22c55e" stroke-width="2"/>
+  <text x="444" y="744" text-anchor="middle" fill="#86efac" font-size="13.5" font-weight="800">Rush-2B M1 Backbone</text>
+  <text x="444" y="766" text-anchor="middle" fill="#e2e8f0" font-size="11.5">Frozen Qwen3.5-2B (diff == 0.0)</text>
+  <text x="444" y="786" text-anchor="middle" fill="#cbd5e1" font-size="11">+ TIES Sign-Agree LoRA (e36ca3ec)</text>
+  <text x="444" y="806" text-anchor="middle" fill="#fcd34d" font-size="10.5">Gate v8 Duplex Arbiter (TTFT 49.8ms)</text>
+
+  <line x1="577" y1="774" x2="612" y2="774" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowG)"/>
+
+  <!-- Arch Box 3 -->
+  <rect x="618" y="718" width="225" height="112" rx="10" fill="#191f38" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="730" y="744" text-anchor="middle" fill="#ddd6fe" font-size="13" font-weight="700">SpokenToolDemuxer</text>
+  <text x="730" y="766" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Deterministic Prefix FSM</text>
+  <text x="730" y="786" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">tool_token_leak == 0</text>
+  <text x="730" y="806" text-anchor="middle" fill="#94a3b8" font-size="10.5">Silent JSON tool route + 1:1 h_t</text>
+
+  <line x1="843" y1="774" x2="878" y2="774" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowB)"/>
+
+  <!-- Arch Box 4 -->
+  <rect x="884" y="718" width="225" height="112" rx="10" fill="#132533" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="996" y="744" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">HiddenBridge v2</text>
+  <text x="996" y="766" text-anchor="middle" fill="#cbd5e1" font-size="11.5">5.25M SwiGLU · L2 Soft-Cap</text>
+  <text x="996" y="786" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">cap = 0.10 (c45c8b29)</text>
+  <text x="996" y="806" text-anchor="middle" fill="#94a3b8" font-size="10.5">base_tts_zero_mutation=true</text>
+
+  <line x1="1109" y1="774" x2="1144" y2="774" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowG)"/>
+
+  <!-- Arch Box 5 -->
+  <rect x="1150" y="718" width="194" height="112" rx="10" fill="#1a2138" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1247" y="744" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">MLX Qwen3-TTS</text>
+  <text x="1247" y="766" text-anchor="middle" fill="#cbd5e1" font-size="11.5">12Hz 0.6B-4bit Local</text>
+  <text x="1247" y="786" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">TTFA 176ms · RTF 0.456</text>
+  <text x="1247" y="806" text-anchor="middle" fill="#94a3b8" font-size="10.5">24 kHz PCM · Rush Live</text>
+
+  <!-- Footer -->
+  <text x="36" y="902" fill="#64748b" font-size="11.5">SHA-256: connector=e3820825… · audio_lora=30ec6b2a… · llm_lora=e36ca3ec… · bridge_5m_v2=c45c8b29…</text>
+  <text x="1364" y="902" text-anchor="end" fill="#64748b" font-size="11.5">Apache-2.0 · Official Evidence: #3982 / #3992 / #3995</text>
+</svg>

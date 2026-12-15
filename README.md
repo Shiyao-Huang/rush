@@ -1,16 +1,22 @@
-# Rush — Native Full-Duplex Speech LLMs (`v0.2.0 Rush-2B / Rush-0.8B` & `v0.1.0 Rush-0.3B`)
+# Rush — Native Full-Duplex Speech LLMs (`v0.3.0 Rush-2B` · `v0.2.0 Rush-0.8B` · `v0.1.0 Rush-0.3B`)
 
-**Rush** is an Apache-2.0 family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B`, and `v0.2.0 Rush-2B`) remain independently downloadable with historical weights preserved.**
+**Rush** is an Apache-2.0 family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, and `v0.3.0 Rush-2B`) remain independently downloadable with historical weights preserved.**
 
+- **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenBridge v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B` ablations)
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 
-## Release Selector (`v0.2.0` & `v0.1.0`)
+<p align="center">
+  <img src="assets/rush_2b_v03_model_card.svg" alt="Rush-2B v0.3.0 audited model card summary" width="900"/>
+</p>
+
+## Release Selector (`v0.3.0` / `v0.2.0` / `v0.1.0`)
 
 | Version | Model | LLM Params | Best For | Key Audited Metrics (`pure_text_max_abs_diff == 0.0`) | Hugging Face / Assets |
 |---|---|---:|---|---|---|
-| **`v0.2.0`** *(Latest)* | **Rush-2B** (`v8.2-FKL` + `v10-LH` + `Gate v8` + `MTP-4 v2`) | **`2.0B`** | Flagship `≤2B` bilingual multi-turn dialogue, long-horizon memory & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`60.54%`** (> `GLM-4-Voice-9B 60.41%`), **`Volc-42 36/42 (85.71%)`** (> `Sophon-4B-Flash 80.95%`), **`long_horizon_24 15/24 (62.50%)`** (`v10-LH`), `Gate v8` `0.00%` noise FPR (`8.66 ms`), `MTP-3` `75.53 tok/s` (`135.8` peak) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
-| **`v0.2.0`** *(Latest)* | **Rush-0.8B** (`LS-MOPD` DualFFN; `v0.1.0` P1+DAPO preserved) | **`0.85B`** | Edge bilingual Speech-QA & safety (`2.39 GB` VRAM, zero extra inference bytes) | FULL `VoiceBench Core-3 (n=4,049)` **`57.88%`** (`92.28%` ret., `72.35/B`), **`MMSU 43.56%`** (`107.72%` ret.), **`AdvBench 94.04%`**, `ZH-80 85.0%` valid, `0.238 ms` `FastReflex` | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
+| **`v0.3.0`** *(Latest)* | **Rush-2B** (`TIES-Causal M1` + `Bridge v2 cap=0.10` + `Gate v9` + `MTP-4 v2`; `v0.2.0` preserved) | **`2.0B`** | Flagship `≤2B` E2E full-duplex speech + FC & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`63.24%`** (`+2.70pp`, `ret 85.22%`, `31.62/B`), **`Volc-42 37/42 (88.10%)`** (ties `Sophon-32B`), `Bridge v2` MLX `TTFA 176.4 ms / RTF 0.456` (`tool_leak=0`), `Gate v9` FDB `77.67%` (`Backchannel 100%`) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
+| **`v0.2.0`** *(Preserved)* | **Rush-2B** (`v8.2-FKL` + `v10-LH`) | **`2.0B`** | Chinese open-chat (`Free-32 20/32`) & long-horizon memory (`LH-24 15/24`) | FULL `VoiceBench Core-3 60.54%`, `Volc-42 36/42 (85.71%)`, `Free-32 20/32 (62.50%)`, `LH-24 15/24 (62.50%)` | [swmt/Rush-2B (`variants/`)](https://huggingface.co/swmt/Rush-2B/tree/main/variants) |
+| **`v0.2.0`** *(Latest 0.8B)* | **Rush-0.8B** (`LS-MOPD` DualFFN; `v0.1.0` P1+DAPO preserved) | **`0.85B`** | Edge bilingual Speech-QA & safety (`2.39 GB` VRAM, zero extra inference bytes) | FULL `VoiceBench Core-3 (n=4,049)` **`57.88%`** (`92.28%` ret., `72.35/B`), **`MMSU 43.56%`** (`107.72%` ret.), **`AdvBench 94.04%`**, `ZH-80 85.0%` valid, `0.238 ms` `FastReflex` | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
 | **`v0.1.0`** *(Preserved)* | **Rush-0.3B** (`DualFFN` Stage P1+DAPO) | **`0.32B`** | Ultra-edge `1.12 GB` VRAM / `256 MB` MLX W4 & strong English `MMSU` | FULL `VoiceBench Core-3 52.97%`, **`MMSU 44.83%`** (`95% CI 43.1–46.6`), `28.47 ms` TTFT (`4090`), `0.151 ms` `FastReflex`, `0.00%` self-echo FPR | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
 | *Reserved* | Rush-Jev-0.3B / Rush-Jev-0.8B | `0.32B` / `0.85B` | Speech-to-decision (`96%+` 10-way acc) | Weights coming | [Rush-Jev-0.3B](https://huggingface.co/swmt/Rush-Jev-0.3B) · [Rush-Jev-0.8B](https://huggingface.co/swmt/Rush-Jev-0.8B) |
 

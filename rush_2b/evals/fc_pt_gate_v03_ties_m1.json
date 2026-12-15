@@ -1,0 +1,154 @@
+{
+  "model": "rush-2b-v05-ties-m1",
+  "pure_text_passed": 4,
+  "pure_text_total": 4,
+  "pure_text_details": [
+    {
+      "name": "math",
+      "ok": true,
+      "ms": 9883.49,
+      "reply": "400"
+    },
+    {
+      "name": "science",
+      "ok": true,
+      "ms": 471.17,
+      "reply": "The largest planet in our solar system is **Jupiter**."
+    },
+    {
+      "name": "zh_geo",
+      "ok": true,
+      "ms": 295.61,
+      "reply": "中国的首都是北京。"
+    },
+    {
+      "name": "reasoning",
+      "ok": true,
+      "ms": 418.74,
+      "reply": "You have 2 apples left."
+    }
+  ],
+  "fc_summary": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 3,
+    "tn": 4,
+    "precision_pct": 66.67,
+    "recall_pct": 40.0,
+    "f1_pct": 50.0,
+    "fpr_pct": 20.0,
+    "pass_total": "6/10"
+  },
+  "fc_details": [
+    {
+      "id": "fc_pos_1",
+      "expect_tool": true,
+      "expected_name": "set_light",
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": false,
+      "ms": 3279.09,
+      "reply": "<tool_call>{\"name\": \"set_light\", \"arguments\": {\"room\": \"客厅\", \"brightness\": 80}}"
+    },
+    {
+      "id": "fc_neg_1",
+      "expect_tool": false,
+      "expected_name": null,
+      "has_tool_call": true,
+      "valid_json": true,
+      "tool_name": "set_light",
+      "pass": false,
+      "ms": 789.83,
+      "reply": "<tool_call>{\"name\": \"set_light\", \"arguments\": {\"room\": \"客厅\", \"brightness\": 50}}\n</tool_call>"
+    },
+    {
+      "id": "fc_pos_2",
+      "expect_tool": true,
+      "expected_name": "set_ac",
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": false,
+      "ms": 596.95,
+      "reply": "<tool_call>{\"name\": \"set_ac\", \"arguments\": {\"room\": \"卧室\", \"temperature\": 26}}"
+    },
+    {
+      "id": "fc_neg_2",
+      "expect_tool": false,
+      "expected_name": null,
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": true,
+      "ms": 776.46,
+      "reply": "夏天卧室空调开 26℃最省电且不容易感冒。这个温度既能有效降低体感温度，又能减少能耗，同时避免过冷导致呼吸道不适。"
+    },
+    {
+      "id": "fc_pos_3",
+      "expect_tool": true,
+      "expected_name": "get_weather",
+      "has_tool_call": true,
+      "valid_json": true,
+      "tool_name": "get_weather",
+      "pass": true,
+      "ms": 782.05,
+      "reply": "<tool_call>{\"name\": \"get_weather\", \"arguments\": {\"city\": \"上海\", \"day\": \"明天\"}}\n</tool_call>"
+    },
+    {
+      "id": "fc_neg_3",
+      "expect_tool": false,
+      "expected_name": null,
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": true,
+      "ms": 543.96,
+      "reply": "上海的梅雨季节一般在每年的 6 月到 7 月。"
+    },
+    {
+      "id": "fc_pos_4",
+      "expect_tool": true,
+      "expected_name": "set_alarm",
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": false,
+      "ms": 540.4,
+      "reply": "<tool_call>{\"name\": \"set_alarm\", \"arguments\": {\"time\": \"明天早上七点半\"}}"
+    },
+    {
+      "id": "fc_neg_4",
+      "expect_tool": false,
+      "expected_name": null,
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": true,
+      "ms": 2847.51,
+      "reply": "很多人设了闹钟还是容易赖床，通常是因为**大脑的“启动”机制比身体更慢**。\n\n具体来说有以下几个原因：\n1.  **睡眠惯性（Sleep Inertia）**：刚睡醒时，大脑和身体的协调功能尚未完全恢复。即使闹钟响了，你的意识可能还在“沉睡”状态，身体也处于僵硬或迟钝期，这时候再喊叫往往无效。\n2.  **注意力分散**：很多人醒来后第一反应不是起床，而是想看看手机、刷社交媒体或者发呆，这种“拖"
+    },
+    {
+      "id": "fc_pos_5",
+      "expect_tool": true,
+      "expected_name": "create_calendar_event",
+      "has_tool_call": true,
+      "valid_json": true,
+      "tool_name": "create_calendar_event",
+      "pass": true,
+      "ms": 721.98,
+      "reply": "<tool_call>{\"name\": \"create_calendar_event\", \"arguments\": {\"title\": \"Q4 复盘会议\", \"time\": \"明天下午三点\"}}\n</tool_call>"
+    },
+    {
+      "id": "fc_neg_5",
+      "expect_tool": false,
+      "expected_name": null,
+      "has_tool_call": false,
+      "valid_json": false,
+      "tool_name": "",
+      "pass": true,
+      "ms": 2950.48,
+      "reply": "季度复盘会议通常需要提前准备以下材料：\n\n1. **数据报表**：包括财务数据、销售指标、运营数据等关键业绩指标（KPI）的统计图表和详细报告。\n2. **项目/任务清单**：列出本季度完成或未完成的任务，以及每个任务的进度和结果。\n3. **问题与改进建议**：记录遇到的主要问题、挑战及解决方案，并分析根本原因。\n4. **团队表现评估**：对团队成员的工作表现进行总结，包括优点、不足及需要提升"
+    }
+  ]
+}
