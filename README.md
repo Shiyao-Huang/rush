@@ -8,6 +8,14 @@
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 
 <p align="center">
+  <img src="assets/fig_rush_v04_pareto_scatter.svg" alt="Rush v0.4 Family vs Open Speech and Full-Duplex LLMs (VoiceBench Core-3 Pareto, Log-X)" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB and 2B-to-4B Ridge Bridge" width="960"/>
+</p>
+
+<p align="center">
   <img src="assets/rush_2b_v03_model_card.svg" alt="Rush-2B v0.3.0 audited model card summary" width="900"/>
 </p>
 

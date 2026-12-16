@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="540" fill="#fffaf7" rx="12"/>
+<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB &amp; Cross-Scale Ridge Bridging</text>
+<text x="48" y="62" font-size="13" fill="#52525b">All metrics audited on frozen official benchmarks (VoiceBench n=4,049, Full-Duplex-Bench v1.0+v1.5, 10,505 clean ASR clips; 0.0 pure-text drift).</text>
+<rect x="44" y="80" width="552" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="64" y="102" font-size="14.5" font-weight="700" fill="#18181b">(a) 5-Generation VoiceBench Full Core-3 Leap (n=4,049)</text>
+<line x1="78" y1="432.0" x2="575" y2="432.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="436.0" font-size="11" fill="#64748b" text-anchor="end">30%</text>
+<line x1="78" y1="370.0" x2="575" y2="370.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="374.0" font-size="11" fill="#64748b" text-anchor="end">40%</text>
+<line x1="78" y1="308.0" x2="575" y2="308.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="312.0" font-size="11" fill="#64748b" text-anchor="end">50%</text>
+<line x1="78" y1="246.0" x2="575" y2="246.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="250.0" font-size="11" fill="#64748b" text-anchor="end">60%</text>
+<line x1="78" y1="184.0" x2="575" y2="184.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="188.0" font-size="11" fill="#64748b" text-anchor="end">70%</text>
+<line x1="78" y1="122.0" x2="575" y2="122.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="70" y="126.0" font-size="11" fill="#64748b" text-anchor="end">80%</text>
+<text x="106.0" y="454" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.3B v0.1</text>
+<text x="216.2" y="454" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">0.8B v0.2</text>
+<text x="326.5" y="454" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">2B v0.2</text>
+<text x="436.8" y="454" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">2B v0.3 M1</text>
+<text x="547.0" y="454" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">4B v0.4 B3</text>
+<polyline points="106.0,289.6 216.2,259.1 326.5,242.7 436.8,225.9 547.0,172.3" fill="none" stroke="#e11d48" stroke-width="3.0"/>
+<circle cx="106.0" cy="289.6" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="106.0" y="278.6" font-size="10.8" font-weight="600" fill="#e11d48" text-anchor="middle">53.0%</text>
+<circle cx="216.2" cy="259.1" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="216.2" y="248.1" font-size="10.8" font-weight="600" fill="#e11d48" text-anchor="middle">57.9%</text>
+<circle cx="326.5" cy="242.7" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="326.5" y="231.7" font-size="10.8" font-weight="600" fill="#e11d48" text-anchor="middle">60.5%</text>
+<circle cx="436.8" cy="225.9" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="436.8" y="214.9" font-size="10.8" font-weight="600" fill="#e11d48" text-anchor="middle">63.2%</text>
+<circle cx="547.0" cy="172.3" r="4.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="547.0" y="160.3" font-size="10.8" font-weight="600" fill="#e11d48" text-anchor="middle">71.9%</text>
+<polyline points="106.0,367.3 216.2,394.6 326.5,292.3 436.8,270.6 547.0,173.8" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+<circle cx="106.0" cy="367.3" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="106.0" y="382.3" font-size="10.8" font-weight="600" fill="#2563eb" text-anchor="middle">40.4%</text>
+<circle cx="216.2" cy="394.6" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="216.2" y="409.6" font-size="10.8" font-weight="600" fill="#2563eb" text-anchor="middle">36.0%</text>
+<circle cx="326.5" cy="292.3" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="326.5" y="308.3" font-size="10.8" font-weight="600" fill="#2563eb" text-anchor="middle">52.5%</text>
+<circle cx="436.8" cy="270.6" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="436.8" y="286.6" font-size="10.8" font-weight="600" fill="#2563eb" text-anchor="middle">56.0%</text>
+<circle cx="547.0" cy="173.8" r="4.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<text x="547.0" y="191.8" font-size="10.8" font-weight="600" fill="#2563eb" text-anchor="middle">71.7%</text>
+<polyline points="106.0,340.1 216.2,347.9 326.5,394.7 436.8,387.7 547.0,342.7" fill="none" stroke="#0f766e" stroke-width="2.3"/>
+<circle cx="106.0" cy="340.1" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="106.0" y="330.1" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">44.8%</text>
+<circle cx="216.2" cy="347.9" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="216.2" y="337.9" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">43.6%</text>
+<circle cx="326.5" cy="394.7" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="326.5" y="384.7" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">36.0%</text>
+<circle cx="436.8" cy="387.7" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="436.8" y="377.7" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">37.1%</text>
+<circle cx="547.0" cy="342.7" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<text x="547.0" y="332.7" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">44.4%</text>
+<line x1="88" y1="482" x2="108" y2="482" stroke="#e11d48" stroke-width="3"/>
+<text x="114" y="486" font-size="11.5" font-weight="600" fill="#9f1239">Core-3 Macro (+18.9pp)</text>
+<line x1="278" y1="482" x2="298" y2="482" stroke="#2563eb" stroke-width="2.5"/>
+<text x="304" y="486" font-size="11.5" fill="#1d4ed8">OpenBookQA (+31.2pp)</text>
+<line x1="454" y1="482" x2="474" y2="482" stroke="#0f766e" stroke-width="2.5"/>
+<text x="480" y="486" font-size="11.5" fill="#115e59">MMSU (n=3,074)</text>
+<rect x="612" y="80" width="544" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="632" y="102" font-size="14.5" font-weight="700" fill="#18181b">(b) Hybrid L1/L2 Full-Duplex-Bench &amp; 2B-&gt;4B Ridge Bridge</text>
+<line x1="654" y1="291.0" x2="1132" y2="291.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="648" y="295.0" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
+<line x1="654" y1="249.8" x2="1132" y2="249.8" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="648" y="253.8" font-size="10.5" fill="#64748b" text-anchor="end">25%</text>
+<line x1="654" y1="208.5" x2="1132" y2="208.5" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="648" y="212.5" font-size="10.5" fill="#64748b" text-anchor="end">50%</text>
+<line x1="654" y1="167.2" x2="1132" y2="167.2" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="648" y="171.2" font-size="10.5" fill="#64748b" text-anchor="end">75%</text>
+<line x1="654" y1="126.0" x2="1132" y2="126.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="648" y="130.0" font-size="10.5" fill="#64748b" text-anchor="end">100%</text>
+<rect x="663.0" y="172.7" width="20" height="118.3" rx="3" fill="#2563eb" opacity="0.9"/>
+<text x="673.0" y="168.7" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">72</text>
+<rect x="687.0" y="208.8" width="20" height="82.2" rx="3" fill="#e11d48" opacity="0.9"/>
+<text x="697.0" y="204.8" font-size="9.5" font-weight="600" fill="#e11d48" text-anchor="middle">50</text>
+<rect x="711.0" y="147.9" width="20" height="143.1" rx="3" fill="#0f766e" opacity="0.9"/>
+<text x="721.0" y="143.9" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">87</text>
+<text x="697.0" y="308" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Gate v8</text>
+<rect x="775.0" y="162.8" width="20" height="128.2" rx="3" fill="#2563eb" opacity="0.9"/>
+<text x="785.0" y="158.8" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">78</text>
+<rect x="799.0" y="205.3" width="20" height="85.7" rx="3" fill="#e11d48" opacity="0.9"/>
+<text x="809.0" y="201.3" font-size="9.5" font-weight="600" fill="#e11d48" text-anchor="middle">52</text>
+<rect x="823.0" y="134.4" width="20" height="156.6" rx="3" fill="#0f766e" opacity="0.9"/>
+<text x="833.0" y="130.4" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">95</text>
+<text x="809.0" y="308" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Gate v9 L1</text>
+<rect x="887.0" y="163.2" width="20" height="127.8" rx="3" fill="#2563eb" opacity="0.9"/>
+<text x="897.0" y="159.2" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">77</text>
+<rect x="911.0" y="193.7" width="20" height="97.3" rx="3" fill="#e11d48" opacity="0.9"/>
+<text x="921.0" y="189.7" font-size="9.5" font-weight="600" fill="#e11d48" text-anchor="middle">59</text>
+<rect x="935.0" y="126.0" width="20" height="165.0" rx="3" fill="#0f766e" opacity="0.9"/>
+<text x="945.0" y="122.0" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">100</text>
+<text x="921.0" y="308" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">v9 + L2</text>
+<rect x="999.0" y="156.3" width="20" height="134.7" rx="3" fill="#2563eb" opacity="0.9"/>
+<text x="1009.0" y="152.3" font-size="9.5" font-weight="600" fill="#2563eb" text-anchor="middle">82</text>
+<rect x="1023.0" y="162.4" width="20" height="128.6" rx="3" fill="#e11d48" opacity="0.9"/>
+<text x="1033.0" y="158.4" font-size="9.5" font-weight="600" fill="#e11d48" text-anchor="middle">78</text>
+<rect x="1047.0" y="126.0" width="20" height="165.0" rx="3" fill="#0f766e" opacity="0.9"/>
+<text x="1057.0" y="122.0" font-size="9.5" font-weight="600" fill="#0f766e" text-anchor="middle">100</text>
+<text x="1033.0" y="308" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">v9 + L2-Cal</text>
+<rect x="654" y="318" width="10" height="10" rx="2" fill="#2563eb"/><text x="668" y="327" font-size="10.8" fill="#1d4ed8">4-Dim Macro (81.6%)</text>
+<rect x="798" y="318" width="10" height="10" rx="2" fill="#e11d48"/><text x="812" y="327" font-size="10.8" fill="#9f1239">6-Dim Ext. (77.9%, +28pp)</text>
+<rect x="974" y="318" width="10" height="10" rx="2" fill="#0f766e"/><text x="988" y="327" font-size="10.8" fill="#115e59">Backchannel (100%)</text>
+<rect x="632" y="344" width="504" height="152" rx="8" fill="#fffaf7" stroke="#f3e8e2"/>
+<text x="646" y="364" font-size="12.5" font-weight="700" fill="#18181b">2B-&gt;4B Ridge Bridge Ablation (Same 10,505 ASR Pool, 500 Steps / 11 min)</text>
+<line x1="676" y1="474.0" x2="914" y2="474.0" stroke="#e7e5e4" stroke-dasharray="2,2"/>
+<text x="670" y="477.0" font-size="9.5" fill="#64748b" text-anchor="end">0</text>
+<line x1="676" y1="429.7" x2="914" y2="429.7" stroke="#e7e5e4" stroke-dasharray="2,2"/>
+<text x="670" y="432.7" font-size="9.5" fill="#64748b" text-anchor="end">3</text>
+<line x1="676" y1="385.4" x2="914" y2="385.4" stroke="#e7e5e4" stroke-dasharray="2,2"/>
+<text x="670" y="388.4" font-size="9.5" fill="#64748b" text-anchor="end">6</text>
+<polyline points="676.5,382.1 699.8,404.1 723.6,406.4 771.2,409.6 866.4,409.5 914.0,408.9" fill="none" stroke="#71717a" stroke-width="2.2" stroke-dasharray="4,3"/>
+<polyline points="676.5,387.2 699.8,409.2 723.6,447.4 771.2,467.5 866.4,469.1 914.0,469.7" fill="none" stroke="#e11d48" stroke-width="2.8"/>
+<text x="914" y="403.9" font-size="10" fill="#52525b" text-anchor="end">Random: 4.41</text>
+<text x="914" y="463.7" font-size="10.5" font-weight="700" fill="#9f1239" text-anchor="end">Ridge: 0.29 (15.2x)</text>
+<text x="795" y="489" font-size="10" fill="#64748b" text-anchor="middle">Training Steps (1 to 500)</text>
+<text x="940" y="394" font-size="11.5" font-weight="700" fill="#9f1239">Step-500 Blind ASR Gate:</text>
+<text x="940" y="416" font-size="11" fill="#18181b">EN WER: 160.1% -&gt; 10.29%</text>
+<text x="940" y="436" font-size="11" fill="#18181b">ZH CER:  98.0% -&gt;  6.80%</text>
+<text x="940" y="456" font-size="11" fill="#115e59" font-weight="600">Gate &lt;15%: PASS in 11 min</text>
+<text x="940" y="476" font-size="10.5" fill="#52525b">Closed-form R2=0.32, cos=0.65</text>
+</svg>
