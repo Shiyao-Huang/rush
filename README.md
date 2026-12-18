@@ -12,6 +12,8 @@
 - **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (adds audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro / `93.65%` retention / `Volc-42 38/42 (90.48%)`, orthogonal model merging results, and RLVR stop-loss) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
 - **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenAdapter v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B / 4B` ablations)
+> **Sibling Project — [Hardware Arena](https://shiyao-huang.github.io/hardware-arena/)** ([GitHub](https://github.com/Shiyao-Huang/hardware-arena)): *LMArena for Edge AI Silicon* — live blind latency battles & acceleration leaderboard across 82 edge chips × small LLMs (Apple Silicon, RK3562, Jetson, etc.).
+
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 
 <p align="center">
