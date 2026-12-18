@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="560" fill="#fffaf7" rx="12"/>
+<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Rush-2B: 100% Apache-2.0 Commercial Alternative to EdgeIn-Omni-2B (PT_diff = 0.0)</text>
+<text x="48" y="62" font-size="13" fill="#52525b">Built to surpass EdgeIn-Omni-2B (CC BY-NC-SA): 6 metrics already ahead (Safety 100%, ST-TS 100%, OBQA Ret 81.25%, PT_diff 0.0, 314MB TTS, Apache-2.0); VAB-765 44.30% vs 47.80% (BF16).</text>
+<rect x="44" y="80" width="590" height="452" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="64" y="104" font-size="14.5" font-weight="700" fill="#18181b">(a) VoiceAgentBench-EN Macro (n=765, Real Speech, BF16)</text>
+<text x="248" y="141" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="end">EdgeIn-Omni-2B (CC BY-NC-SA)</text>
+<rect x="258" y="127" width="239.0" height="20" rx="4" fill="#2563eb" opacity="0.92"/>
+<text x="503.0" y="141" font-size="11.5" font-weight="700" fill="#2563eb">47.80%</text>
+<text x="555.0" y="141" font-size="9.6" fill="#64748b">Safety 95.0%</text>
+<text x="248" y="179" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="end">Rush-2B v0.6 (Apache-2.0) ★</text>
+<rect x="258" y="165" width="221.5" height="20" rx="4" fill="#e11d48" opacity="0.92"/>
+<text x="485.5" y="179" font-size="11.5" font-weight="700" fill="#e11d48">44.30%</text>
+<text x="537.5" y="179" font-size="9.6" fill="#64748b">Safety 100% | &gt;4B B3</text>
+<text x="248" y="217" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Rush-2B v1.2 Top-6 (Apache-2.0)</text>
+<rect x="258" y="203" width="218.2" height="20" rx="4" fill="#f43f5e" opacity="0.92"/>
+<text x="482.1" y="217" font-size="11.5" font-weight="700" fill="#f43f5e">43.63%</text>
+<text x="534.1" y="217" font-size="9.6" fill="#64748b">Safety 100% | Multi-Acc</text>
+<text x="248" y="255" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Rush-4B v0.4 B3 (Apache-2.0)</text>
+<rect x="258" y="241" width="214.4" height="20" rx="4" fill="#be123c" opacity="0.92"/>
+<text x="478.4" y="255" font-size="11.5" font-weight="700" fill="#be123c">42.88%</text>
+<text x="530.4" y="255" font-size="9.6" fill="#64748b">Safety 92.5%</text>
+<text x="248" y="293" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Rush-2B v0.3 M1 (Apache-2.0)</text>
+<rect x="258" y="279" width="198.9" height="20" rx="4" fill="#fb7185" opacity="0.92"/>
+<text x="462.9" y="293" font-size="11.5" font-weight="700" fill="#fb7185">39.79%</text>
+<text x="515.0" y="293" font-size="9.6" fill="#64748b">Safety 100%</text>
+<text x="248" y="331" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Rush-0.8B v0.2 (Apache-2.0)</text>
+<rect x="258" y="317" width="128.7" height="20" rx="4" fill="#fda4af" opacity="0.92"/>
+<text x="392.6" y="331" font-size="11.5" font-weight="700" fill="#fda4af">25.73%</text>
+<text x="444.6" y="331" font-size="9.6" fill="#64748b">Safety 100%</text>
+<text x="248" y="369" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Qwen2.5-Omni-3B</text>
+<rect x="258" y="355" width="114.3" height="20" rx="4" fill="#0f766e" opacity="0.92"/>
+<text x="378.3" y="369" font-size="11.5" font-weight="700" fill="#0f766e">22.86%</text>
+<text x="430.3" y="369" font-size="9.6" fill="#64748b">Safety 98.8%</text>
+<text x="248" y="407" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Rush-0.3B v0.1 (Apache-2.0)</text>
+<rect x="258" y="393" width="97.5" height="20" rx="4" fill="#94a3b8" opacity="0.92"/>
+<text x="361.5" y="407" font-size="11.5" font-weight="700" fill="#94a3b8">19.50%</text>
+<text x="413.5" y="407" font-size="9.6" fill="#64748b">Safety 97.5%</text>
+<text x="248" y="445" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">LFM2.5-Audio-1.5B ($10M cap)</text>
+<rect x="258" y="431" width="92.8" height="20" rx="4" fill="#71717a" opacity="0.92"/>
+<text x="356.8" y="445" font-size="11.5" font-weight="700" fill="#71717a">18.55%</text>
+<text x="408.8" y="445" font-size="9.6" fill="#64748b">Safety 91.3%</text>
+<text x="248" y="483" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Qwen2-Audio-7B-Instruct</text>
+<rect x="258" y="469" width="92.2" height="20" rx="4" fill="#a1a1aa" opacity="0.92"/>
+<text x="356.2" y="483" font-size="11.5" font-weight="700" fill="#a1a1aa">18.45%</text>
+<text x="408.2" y="483" font-size="9.6" fill="#64748b">Safety 86.3%</text>
+<text x="64" y="518" font-size="11" fill="#52525b">Note: Rush-2B v0.6 is within 3.50pp of non-commercial EdgeIn-2B while being 100% Apache-2.0 with 100% Safety (80/80).</text>
+<rect x="652" y="80" width="504" height="452" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="672" y="104" font-size="14.5" font-weight="700" fill="#18181b">(b) Verified v0.5–v1.2 Single-Subset &amp; Speech Highs (BF16)</text>
+<rect x="672" y="122" width="464" height="54" rx="8" fill="#f0fdfa" stroke="#e7e5e4"/>
+<text x="686" y="144" font-size="12.5" font-weight="700" fill="#18181b">Safety (VAB n=80)</text>
+<text x="1122" y="145" font-size="14" font-weight="700" fill="#0f766e" text-anchor="end">100.0% (80/80)</text>
+<text x="686" y="164" font-size="10.8" fill="#52525b">Rush-2B v0.6–v1.2 vs EdgeIn-2B 95.0% (+5.0pp)</text>
+<rect x="672" y="186" width="464" height="54" rx="8" fill="#fff1f2" stroke="#e7e5e4"/>
+<text x="686" y="208" font-size="12.5" font-weight="700" fill="#18181b">OBQA-100 Retention</text>
+<text x="1122" y="209" font-size="14" font-weight="700" fill="#e11d48" text-anchor="end">81.25% (52.0% acc)</text>
+<text x="686" y="228" font-size="10.8" fill="#52525b">Rush-2B v0.5 S3 (6.25Hz) &gt; EdgeIn-2B 77.50% (+3.75pp)</text>
+<rect x="672" y="250" width="464" height="54" rx="8" fill="#fff1f2" stroke="#e7e5e4"/>
+<text x="686" y="272" font-size="12.5" font-weight="700" fill="#18181b">Single-Tool (VAB n=141)</text>
+<text x="1122" y="273" font-size="14" font-weight="700" fill="#be123c" text-anchor="end">48.23% (TS 100.0%)</text>
+<text x="686" y="292" font-size="10.8" fill="#52525b">Rush-2B v1.1 (LibriSpeech 100h, param 75.8%, EN_WER 2.35%)</text>
+<rect x="672" y="314" width="464" height="54" rx="8" fill="#eff6ff" stroke="#e7e5e4"/>
+<text x="686" y="336" font-size="12.5" font-weight="700" fill="#18181b">MMSU-100 &amp; Parallel</text>
+<text x="1122" y="337" font-size="14" font-weight="700" fill="#2563eb" text-anchor="end">59.0% / 32.00%</text>
+<text x="686" y="356" font-size="10.8" fill="#52525b">Rush-2B v0.9 (CausalSVD Opus030+PolB1, Safety 100%)</text>
+<rect x="672" y="378" width="464" height="54" rx="8" fill="#f5f3ff" stroke="#e7e5e4"/>
+<text x="686" y="400" font-size="12.5" font-weight="700" fill="#18181b">Multi-Turn (VAB n=379)</text>
+<text x="1122" y="401" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="end">44.33%</text>
+<text x="686" y="420" font-size="10.8" fill="#52525b">Rush-2B v0.8 (CausalSVD ASR, Safety 100%)</text>
+<rect x="672" y="442" width="464" height="54" rx="8" fill="#f0fdfa" stroke="#e7e5e4"/>
+<text x="686" y="464" font-size="12.5" font-weight="700" fill="#18181b">Multi-Accent ASR (v1.2)</text>
+<text x="1122" y="465" font-size="14" font-weight="700" fill="#0f766e" text-anchor="end">15.82% -&gt; 12.12%</text>
+<text x="686" y="484" font-size="10.8" fill="#52525b">Unfrozen Top-6 Qwen3-ASR L12–L17 (-23.4% rel), EN_WER 2.26%</text>
+<text x="672" y="520" font-size="10.8" fill="#52525b">Speech/Text autopsy on v1.2 confirms 83.3%–91.7% lossless bridge retention on parallel &amp; multi-turn.</text>
+</svg>

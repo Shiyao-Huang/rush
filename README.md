@@ -1,5 +1,11 @@
 # Rush — Native Full-Duplex Speech LLMs (`v0.4.0 Rush-4B` · `v0.3.0 Rush-2B` · `v0.2.0 Rush-0.8B` · `v0.1.0 Rush-0.3B`)
 
+> **Rush-2B: 100% Apache-2.0 Open-Source Commercial Alternative to EdgeIn-Omni-2B — Built to Surpass EdgeIn-Omni-2B with Zero Text Degradation (`PT_diff == 0.0`)**  
+> **对标 EdgeIn-Omni-2B 的 100% Apache-2.0 可商用开源版本（目标：全面超越 EdgeIn-Omni-2B）**
+>
+> - **Already surpassing `EdgeIn-Omni-2B` on 6 hard dimensions (`BF16`)**: Safety (`100.0%` vs `95.0%`), Single-Tool Selection (`100.0%` vs `96.45%`), `OBQA-100` Retention (`81.25%` vs `77.50%`), Zero Text Degradation (`PT_diff == 0.0` vs `7/33` text degradation), Edge TTS footprint (`314 MB Kokoro` vs `870 MB Talker`), and Commercial License (**`100% Apache-2.0`** vs `CC BY-NC-SA 4.0`).
+> - **Transparent `VoiceAgentBench-EN-Core (n=765, BF16)` progress**: `Rush-2B v0.6` has closed to **`44.30%` vs `47.80%`** (only `3.50pp` behind, already surpassing `Rush-4B B3 42.88%`); `v1.3` is actively training to surpass `EdgeIn-Omni-2B` (`> 47.80%`).
+
 **Rush** is a **100% Apache-2.0** (zero commercial revenue cap, vs LFM Open License `$10M` cap) family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, `v0.3.0 Rush-2B`, and `v0.4.0 Rush-4B`) remain independently downloadable with historical weights preserved.**
 
 - **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (adds audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro / `93.65%` retention / `Volc-42 38/42 (90.48%)`, cross-scale `Q2 L8–15` lesion confirmation, and RLVR stop-loss) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
@@ -12,7 +18,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB and 2B-to-4B Ridge Bridge" width="960"/>
+  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB, Ridge Bridge and v0.5–v1.2 Milestones" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/fig_rush_vs_edgein_vab765.svg" alt="Rush (v0.5–v1.2, Apache-2.0, BF16) vs EdgeIn-Omni-2B (CC BY-NC-SA) and Open Peers on VoiceAgentBench-EN" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/fig_rush_bridge_width_depth_law.svg" alt="Bridge-NAS Law: 1L 16384d Width Inverted-U Turnover and Iso-Parametric Wide-Shallow Dominance" width="960"/>
 </p>
 
 <p align="center">
