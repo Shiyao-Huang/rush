@@ -120,13 +120,51 @@ export class ModelMenu {
     const live = this.isLive();
     const head = document.createElement('div');
     head.className = 'mm-head';
-    head.innerHTML = '<span class="mm-title">模型</span>';
+    head.innerHTML = '<span class="mm-title">前后台协同热切换（免重启）</span>';
     const mem = document.createElement('span');
     mem.className = 'mm-mem';
     const loaded = this.models.filter((m) => m.loaded).length;
     mem.textContent = this.runtime && this.runtime.mem_mb != null
       ? `已加载 ${loaded} 个 · 显存 ${fmtMB(this.runtime.mem_mb)}` : `已加载 ${loaded} 个`;
     head.appendChild(mem);
+
+    const presetsWrap = document.createElement('div');
+    presetsWrap.className = 'mm-presets';
+    presetsWrap.style.cssText = 'display:flex;flex-direction:column;gap:4px;padding:6px 10px 8px;border-bottom:1px solid var(--hairline,rgba(255,255,255,.08));';
+    const curAnchor = (this.getAnchorState && this.getAnchorState()) || { mode: 'anchor_producer', scale: '2b' };
+    const presets = [
+      { id: '2b_pi', label: '2B 主播 + pi Harness 编导', mode: 'anchor_producer', scale: '2b', modelId: 'async-v3-2b-mlx', producer_backend: 'pi-harness' },
+      { id: '2b_2b', label: '2B 主播 + 2B 编导（默认）', mode: 'anchor_producer', scale: '2b', modelId: 'async-v3-2b-mlx', producer_backend: 'async-v3-2b-mlx' },
+      { id: '03b_2b', label: '0.3B 快前台 + 2B 大后台编导', mode: 'anchor_producer', scale: '0.3b', modelId: 'rush-0.3b', producer_backend: 'async-v3-2b-mlx' },
+      { id: 'dual_03b', label: 'Dual-0.3B（0.3B 主播 + 0.3B 编导）', mode: 'dual_03b', scale: '0.3b', modelId: 'rush-0.3b', producer_backend: 'rush-0.3b' },
+      { id: '08b_2b', label: 'Rush-0.8B 主播 + 2B 编导', mode: 'anchor_producer', scale: '0.8b', modelId: 'rush-0.8b', producer_backend: 'async-v3-2b-mlx' },
+      { id: '4b_2b', label: 'Rush-4B 主播 + 2B 编导', mode: 'anchor_producer', scale: '4b', modelId: 'rush-4b', producer_backend: 'async-v3-2b-mlx' },
+      { id: 'single_2b', label: '2B 单主播（无编导对照）', mode: 'single', scale: '2b', modelId: 'async-v3-2b-mlx', producer_backend: 'rule' },
+      { id: 'single_03b', label: '0.3B 单主播（无编导对照）', mode: 'single', scale: '0.3b', modelId: 'rush-0.3b', producer_backend: 'rule' },
+    ];
+    for (const p of presets) {
+      const mInfo = p.modelId ? this.models.find((x) => x.id === p.modelId) : null;
+      const missing = !!(mInfo && mInfo.state === 'missing');
+      const isCur = (p.mode === 'single' && curAnchor.mode === 'single' && curAnchor.scale === p.scale)
+        || (p.mode === 'dual_03b' && curAnchor.mode === 'dual_03b')
+        || (p.mode === 'anchor_producer' && curAnchor.mode === 'anchor_producer' && curAnchor.scale === p.scale && (curAnchor.producer_backend || 'async-v3-2b-mlx') === p.producer_backend);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mm-row';
+      b.dataset.preset = p.id;
+      b.disabled = missing;
+      b.setAttribute('aria-selected', String(isCur));
+      b.style.cssText = 'width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;';
+      const badge = missing ? '未下载' : (isCur ? '当前' : (mInfo && mInfo.loaded ? '热切' : '加载并切'));
+      b.innerHTML = `<span>${p.label}</span><span style="opacity:.65;font-size:11px;">${badge}</span>`;
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (missing) return;
+        if (this.onAnchorPreset) this.onAnchorPreset(p);
+        this.close();
+      });
+      presetsWrap.appendChild(b);
+    }
 
     const list = document.createElement('div');
     list.className = 'mm-list';
@@ -176,8 +214,10 @@ export class ModelMenu {
       sw.disabled = st.cls === 'loading' || st.cls === 'missing' || (inUse && m.loaded);
       sw.setAttribute('aria-label', `${m.loaded ? '卸载' : '加载'} ${prettyModelName(m)}`);
       const swLabel = row.querySelector('.mm-switch');
-      swLabel.title = st.cls === 'missing' ? '这台 Mac 上还没有这个模型的权重' : inUse ? '当前对话正在使用，结束对话后才能卸载' : m.loaded ? '卸载（释放显存）' : '加载到显存';
-      swLabel.addEventListener('click', (e) => e.stopPropagation());
+      if (swLabel) {
+        swLabel.title = st.cls === 'missing' ? '这台 Mac 上还没有这个模型的权重' : inUse ? '当前对话正在使用，结束对话后才能卸载' : m.loaded ? '卸载（释放显存）' : '加载到显存';
+        swLabel.addEventListener('click', (e) => e.stopPropagation());
+      }
       sw.addEventListener('change', () => (sw.checked ? this.load(m.id) : this.unload(m.id)));
       row.addEventListener('click', () => this.select(m.id));
       row.addEventListener('keydown', (e) => {
@@ -191,7 +231,7 @@ export class ModelMenu {
     foot.textContent = '选择模型时会按需自动加载；关掉开关即可释放它占用的显存。';
     const focusedId = document.activeElement && document.activeElement.closest && this.menu.contains(document.activeElement)
       ? (document.activeElement.closest('.mm-row') || {}).dataset?.id : null;
-    this.menu.replaceChildren(head, list, foot);
+    this.menu.replaceChildren(head, presetsWrap, list, foot);
     if (focusedId) {
       const again = this.menu.querySelector(`.mm-row[data-id="${focusedId}"]`);
       if (again) again.focus({ preventScroll: true });

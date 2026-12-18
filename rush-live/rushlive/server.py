@@ -16,6 +16,7 @@ import platform
 import subprocess
 import threading
 import time
+from pathlib import Path
 from typing import Dict, Optional, Set
 
 import mlx.core as mx
@@ -76,17 +77,24 @@ def _load_locked(model: str, quant: str) -> RushEngine:
     try:
         old = engines().pop(model, None)
         del old
-        with GPU.lock:  # a reload must not run Metal work alongside other models' live sessions
-            mx.clear_cache()
-            if STATE["front"] is None:
-                from .encoder import AudioFrontend
+        spec = model_spec(model)
+        if spec.get("arch") == "async_v3_http":
+            from .async_v3_engine import AsyncV3Engine
 
-                STATE["front"] = AudioFrontend(dtype=mx.float16)
-            eng = RushEngine(model=model, quant=quant, front=STATE["front"])  # type: ignore[arg-type]
+            eng = AsyncV3Engine(model=model, quant=quant)
             eng.warmup()
-        engines()[model] = eng
+        else:
+            with GPU.lock:  # a reload must not run Metal work alongside other models' live sessions
+                mx.clear_cache()
+                if STATE["front"] is None:
+                    from .encoder import AudioFrontend
+
+                    STATE["front"] = AudioFrontend(dtype=mx.float16)
+                eng = RushEngine(model=model, quant=quant, front=STATE["front"])  # type: ignore[arg-type]
+                eng.warmup()
+        engines()[model] = eng  # type: ignore[assignment]
         STATE["quant"][model] = quant  # type: ignore[index]
-        return eng
+        return eng  # type: ignore[return-value]
     finally:
         LOADING.discard(model)
 
@@ -129,6 +137,11 @@ def live_sessions(model: Optional[str] = None) -> list:
 
 def _static_stack(model: str) -> dict:
     sp = model_spec(model)
+    if sp.get("arch") == "async_v3_http":
+        return {"model": model, "display": sp["display"], "note": sp.get("note"), "loaded": False,
+                "base": {"name": sp["base_name"], "frozen": True, "arch": "Async Anchor-Producer (MLX + HTTP :8016)"},
+                "encoder": {"name": "Qwen3-ASR 125Hz + Gate v5", "frozen": True},
+                "router": None, "adapters": {}}
     return {"model": model, "display": sp["display"], "note": sp.get("note"), "loaded": False,
             "base": {"name": sp["base_name"], "frozen": True,
                      "arch": "Qwen3.5 (18 GatedDeltaNet + 6 gated attention)" if sp["arch"] == "qwen3_5" else "Qwen3ForCausalLM"},
@@ -169,13 +182,26 @@ def models_payload() -> dict:
         else:
             ent["stack"] = _static_stack(m)
         data.append(ent)
+    hub_mlx_mb = round(mx.get_active_memory() / 2 ** 20, 1)
+    hub_rss_mb = 0.0
+    try:
+        hub_rss_mb = round(int(subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())], text=True).strip()) / 1024.0, 1)
+    except Exception:
+        pass
+    hub_mem_mb = round(max(hub_mlx_mb, hub_rss_mb), 1)
+    e2b = engines().get("async-v3-2b-mlx")
+    b2b_mb = round(float(e2b.meta.get("weights_mb") or 0.0), 1) if e2b else 0.0
+    total_mem_mb = round(hub_mem_mb + b2b_mb, 1)
     return {
         "object": "list",
         "data": data,
         "runtime": {"engine": "MLX", "mlx": mx.__version__, "chip": chip(), "os": platform.platform(),
                     "server": f"rush-live {__version__}", "quant_options": ["fp16", "w8", "w4"],
                     "default_quant": STATE["default_quant"],
-                    "mem_mb": round(mx.get_active_memory() / 2 ** 20, 1),
+                    "hub_mem_mb": hub_mem_mb,
+                    "backend_2b_mem_mb": b2b_mb,
+                    "total_mem_mb": total_mem_mb,
+                    "mem_mb": total_mem_mb,
                     "downloads": {"enabled": dl.enabled, "server": dl_server(), "reachable": dl.reachable},
                     "quant_notes": {"fp16": "参考精度", "w8": "与 fp32 参考几乎无损（tests/test_lm_parity.py）",
                                     "w4": "最小；回复会偏离参考（tests/test_lm_parity.py）"}},
@@ -294,6 +320,89 @@ def create_app() -> FastAPI:
                     h.session.engine = eng
         return models_payload()
 
+    @app.get("/v1/live/anchors")
+    async def list_anchors():
+        from .anchor_producer import AnchorRegistry
+        return AnchorRegistry.describe_all()
+
+    @app.get("/v1/live/observability")
+    async def live_observability():
+        rss_mb = 0.0
+        try:
+            rss_mb = round(int(subprocess.check_output(["ps", "-o", "rss=", "-p", str(os.getpid())], text=True).strip()) / 1024.0, 1)
+        except Exception:
+            pass
+        hub_mlx_mb = round(mx.get_active_memory() / 2 ** 20, 1)
+        hub_mem_mb = round(max(hub_mlx_mb, rss_mb), 1)
+        e2b = engines().get("async-v3-2b-mlx")
+        b2b_mb = round(float(e2b.meta.get("weights_mb") or 0.0), 1) if e2b else 0.0
+        total_mem_mb = round(hub_mem_mb + b2b_mb, 1)
+        sessions_out = []
+        for sid, hub in list(SESSIONS.items()):
+            sess = hub.session
+            if sess is None:
+                continue
+            m = sess.obs_metrics
+            turns = int(m.get("turns", 0))
+            hits = int(m.get("producer_hits", 0))
+            p_cnt = int(m.get("producer_count", 0))
+            ttfa_cnt = int(m.get("ttfa_count", 0))
+            tts_cnt = int(m.get("tts_ttfb_count", 0))
+            p = sess.anchor_coord.profile
+            sessions_out.append({
+                "session_id": sess.id,
+                "state": sess.state,
+                "anchor_scale": p.scale,
+                "model_id": p.model_id,
+                "anchor_mode": sess.anchor_coord.state.mode,
+                "producer_backend": sess.anchor_coord.state.producer_backend,
+                "hint_mode": p.hint_mode,
+                "persistent_kv": p.persistent_kv,
+                "turns": turns,
+                "producer_hits": hits,
+                "producer_hit_rate": round(hits / turns, 3) if turns else 0.0,
+                "avg_ttfa_ms": round(m["ttfa_ms_sum"] / ttfa_cnt, 1) if ttfa_cnt else None,
+                "avg_tts_ttfb_ms": round(m["tts_ttfb_ms_sum"] / tts_cnt, 1) if tts_cnt else None,
+                "avg_producer_ms": round(m["producer_ms_sum"] / p_cnt, 2) if p_cnt else None,
+                "hot_swaps": int(m.get("hot_swaps", 0)),
+                "history_turns": len(sess.anchor_coord.state.history) // 2,
+                "underruns": int(m.get("underruns", 0)),
+                "cartridges": sess.cartridge_composer.describe(p.scale),
+                "autoscale": {
+                    "enabled": sess.autoscale.enabled,
+                    "simulate_low_power": sess.autoscale.simulate_low_power,
+                    "pressure": sess.autoscale.last_pressure,
+                },
+                "recent_events": list(m.get("recent_events", []))[-20:],
+            })
+        return {"rss_mb": rss_mb, "hub_mem_mb": hub_mem_mb, "backend_2b_mem_mb": b2b_mb, "total_mem_mb": total_mem_mb, "active_sessions": len(sessions_out), "sessions": sessions_out}
+
+    @app.get("/v1/live/cartridges")
+    async def list_cartridges(scale: str = "2b"):
+        from .anchor_producer import CartridgeComposer
+        return CartridgeComposer().describe(scale)
+
+    @app.post("/v1/live/config")
+    async def save_live_config(body: dict):
+        from .tools import WebSearchTool
+        key = str(body.get("zhipu_api_key") or body.get("ZHIPU_API_KEY") or "").strip()
+        cfg_dir = Path.home() / "Library" / "Application Support" / "RushLive"
+        cfg_dir.mkdir(parents=True, exist_ok=True)
+        cfg_path = cfg_dir / "config.json"
+        data = {}
+        if cfg_path.exists():
+            try:
+                data = json.loads(cfg_path.read_text(encoding="utf-8"))
+            except Exception:
+                data = {}
+        if key:
+            data["ZHIPU_API_KEY"] = key
+            os.environ["ZHIPU_API_KEY"] = key
+        cfg_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.chmod(cfg_path, 0o600)
+        STATE["tools"] = WebSearchTool()
+        return {"ok": True, "web_search_available": bool(STATE["tools"].available)}
+
     @app.get("/samples/{name}.wav")
     async def sample(name: str):
         p = (SAMPLES_DIR / f"{name}.wav").resolve()
@@ -333,7 +442,26 @@ def create_app() -> FastAPI:
                         "model_load_failed", f"{cfg['model']} could not be loaded: {e!r}"[:300], "session.model",
                         etype="server_error"), first.get("event_id"))))
                     return
-            sess = LiveSession(eng, tts, cfg, hub.emit_threadsafe, tools=STATE.get("tools"))
+            if hasattr(eng, "reset_history"):
+                eng.reset_history()
+            def _resolve_prod(mid: str):
+                eng = engines().get(mid)
+                if eng is None:
+                    try:
+                        eng = ensure_engine(mid, None)
+                    except Exception:
+                        return None
+                return eng
+
+            sess = LiveSession(
+                eng,
+                tts,
+                cfg,
+                hub.emit_threadsafe,
+                tools=STATE.get("tools"),
+                producer_engine=engines().get("async-v3-2b-mlx") or engines().get("rush-0.3b"),
+                producer_resolver=_resolve_prod,
+            )
             hub.session = sess
             SESSIONS[sess.id] = hub
             started = {"type": "session.started", "session": {
@@ -429,6 +557,39 @@ async def _receive_loop(ws: WebSocket, hub: Hub, sess: LiveSession, sideband: bo
                 if not isinstance(text, str) or not text.strip() or len(text) > 2000:
                     raise ProtocolError("invalid_value", "text must be a non-empty string of at most 2000 characters", "text")
                 sess.text_turn(text.strip())
+            elif et == "rush.anchor.update":
+                scale = ev.get("scale")
+                mode = ev.get("mode")
+                p_back = ev.get("producer_backend")
+                def _resolve(mid: str):
+                    eng = engines().get(mid)
+                    if eng is None:
+                        try:
+                            eng = ensure_engine(mid, None)
+                        except Exception:
+                            return None
+                    return eng
+                await asyncio.get_running_loop().run_in_executor(
+                    None, lambda: sess.hot_swap_anchor(scale=scale, mode=mode, producer_backend=p_back, engine_resolver=_resolve)
+                )
+            elif et == "rush.cartridge.update":
+                sess.update_cartridges(list(ev.get("cartridges") or []), scale=ev.get("scale"))
+            elif et == "rush.autoscale.update":
+                def _resolve_as(mid: str):
+                    eng = engines().get(mid)
+                    if eng is None:
+                        try:
+                            eng = ensure_engine(mid, None)
+                        except Exception:
+                            return None
+                    return eng
+                await asyncio.get_running_loop().run_in_executor(
+                    None, lambda: sess.set_autoscale(
+                        enabled=ev.get("enabled"),
+                        simulate_low_power=ev.get("simulate_low_power"),
+                        engine_resolver=_resolve_as,
+                    )
+                )
             elif et == "rush.response.cancel":
                 sess.cancel_response()
             elif et == "session.close":
@@ -464,25 +625,37 @@ def _watch_parent() -> None:
 
 
 def _load_env_local() -> None:
-    """Secrets live only in rush-live/.env.local (gitignored) or the environment: KEY=VALUE lines, e.g.
-    ZHIPU_API_KEY=... (web search) and VOLC_API_KEY=... (Volcano TTS). Never logged; only key names are reported."""
+    """Secrets live only in .env.local / config.json (0600, gitignored) or env. Never logged; only key names are reported."""
     from .paths import ROOT
 
-    p = ROOT / ".env.local"
-    if not p.exists():
-        return
+    app_sup = Path.home() / "Library" / "Application Support" / "RushLive"
     names = []
-    for line in p.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+    for p in (ROOT / ".env.local", app_sup / ".env.local"):
+        if not p.exists():
             continue
-        k, v = line.split("=", 1)
-        k, v = k.strip(), v.strip().strip('"').strip("'")
-        if k and v and k not in os.environ:
-            os.environ[k] = v
-            names.append(k)
+        for line in p.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            if k and v and k not in os.environ:
+                os.environ[k] = v
+                names.append(k)
+    cfg_json = app_sup / "config.json"
+    if cfg_json.exists():
+        try:
+            obj = json.loads(cfg_json.read_text(encoding="utf-8"))
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    ks, vs = str(k).strip(), str(v).strip()
+                    if ks and vs and ks not in os.environ:
+                        os.environ[ks] = vs
+                        names.append(ks)
+        except Exception:
+            pass
     if names:
-        print(f"[rush-live] .env.local: {', '.join(names)}", flush=True)
+        print(f"[rush-live] .env.local: {', '.join(sorted(set(names)))}", flush=True)
 
 
 def main() -> None:
@@ -522,6 +695,10 @@ def main() -> None:
     STATE["tts"].warmup()  # type: ignore
     print(f"[rush-live] tts default engine: {STATE['tts'].default_engine}", flush=True)  # type: ignore
     pre = MODEL_IDS if args.models == "all" else [] if args.models == "none" else [x.strip() for x in args.models.split(",") if x.strip()]
+    if args.models != "none" and "async-v3-2b-mlx" not in pre and model_available("async-v3-2b-mlx"):
+        pre = ["async-v3-2b-mlx"] + pre
+    if args.models != "none" and "rush-0.3b" not in pre and model_available("rush-0.3b"):
+        pre.append("rush-0.3b")  # always preload rush-0.3b as real local background Producer
     for m in pre:
         load_engine(m, args.quant)
         print(f"[rush-live] {m} ready ({args.quant}) at {time.time() - t0:.1f}s", flush=True)

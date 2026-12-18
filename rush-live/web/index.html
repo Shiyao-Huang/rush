@@ -110,12 +110,39 @@
         <div class="tl">
           <canvas class="tl__canvas" data-timeline aria-label="最近 12 秒的双工时间线"></canvas>
           <ul class="tl__legend">
-            <li><i class="sw sw--you"></i>你的声音</li>
-            <li><i class="sw sw--rush"></i>Rush 的声音</li>
-            <li><i class="sw sw--p"></i>P(接话)</li>
+            <li><i class="sw sw--you"></i>User/Gate</li>
+            <li><i class="sw" style="background:#30D158"></i>Producer</li>
+            <li><i class="sw" style="background:#FF9500"></i>Anchor</li>
+            <li><i class="sw sw--rush"></i>Kokoro TTS</li>
             <li><i class="sw sw--barge"></i>打断</li>
-            <li><i class="sw sw--bc"></i>附和</li>
           </ul>
+        </div>
+
+        <div class="dual-io" data-dual-io style="margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:var(--fill,rgba(255,255,255,.04));border:1px solid var(--hairline,rgba(255,255,255,.08));font-size:12px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>① 早开口衔接 (Lead-in)</strong>
+              <span class="muted" data-io-lead-meta>极速直出 / &lt;250ms</span>
+            </div>
+            <div data-io-leadin style="color:#5AC8FA;word-break:break-word;">—</div>
+          </div>
+          <div style="height:1px;background:var(--hairline,rgba(255,255,255,.08));"></div>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>② 后台深脑输出 (Producer)</strong>
+              <span class="muted" data-io-prod-meta>等待触发…</span>
+            </div>
+            <div class="muted" data-io-prod-in style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">输入：—</div>
+            <div data-io-prod-out style="color:#30D158;word-break:break-word;">干货：—</div>
+          </div>
+          <div style="height:1px;background:var(--hairline,rgba(255,255,255,.08));"></div>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>③ 最终续接播报 (Commit)</strong>
+              <span class="muted" data-io-anch-meta>等待回复…</span>
+            </div>
+            <div data-io-anch-out style="color:#FF9500;word-break:break-word;">播报：—</div>
+          </div>
         </div>
 
         <dl class="gauges">
@@ -165,10 +192,49 @@
           <textarea data-instructions rows="3" maxlength="2000" placeholder="例如：你是简短幽默的私人语音助手，每次回答不超过两句话。" style="width:100%;resize:vertical;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:inherit;font:inherit;line-height:1.45;"></textarea>
           <span class="field__help">实时生效：同步作用于语音回复、文字消息与联网搜索总结（0.8B 遵循度最强）。</span>
         </label>
+        <h3>前后台协同 &amp; 主播热切换</h3>
+        <label class="field">
+          <span class="field__label">运行模式</span>
+          <select data-anchor-mode>
+            <option value="anchor_producer" selected>前后台协同 (Anchor + Producer)</option>
+            <option value="dual_03b">Dual-0.3B (0.3B 主播 + 0.3B 本地编导)</option>
+            <option value="single">单主播 (Single)</option>
+          </select>
+          <span class="field__help">后台编导模型：<b>rush-0.3b (本地真模型)</b> · <span data-producer-brief>等待停顿抢跑…</span></span>
+        </label>
+        <label class="field">
+          <span class="field__label">前台主播规格 (热切换)</span>
+          <select data-anchor-scale>
+            <option value="2b" selected>Rush-2B M1 (主力端侧 · L5_UARCH)</option>
+            <option value="0.3b">Rush-0.3B (超轻端侧 · LN_keyfree)</option>
+            <option value="0.8b">Rush-0.8B (轻量端侧 · LN_keyfree)</option>
+            <option value="4b">Rush-4B B3 (旗舰精度 · L2_AH)</option>
+          </select>
+          <span class="field__help" data-anchor-status>L5_UARCH · Persistent KV · idle</span>
+        </label>
+        <div class="field">
+          <span class="field__label">同尺寸技能卡带槽 (正交叠加)</span>
+          <div data-cartridge-list style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
+            <label><input type="checkbox" value="delta_anchor" checked data-cartridge-cb> Anchor协同</label>
+            <label><input type="checkbox" value="delta_safety" data-cartridge-cb> 安全防护</label>
+            <label><input type="checkbox" value="delta_persona" data-cartridge-cb> 口语风格</label>
+          </div>
+          <span class="field__help" data-cartridge-status>max |cos| = 0.0235 (正交)</span>
+        </div>
+        <label class="field field--row">
+          <span>省电 / 高负载自动降档 (2B ↔ 0.3B)</span>
+          <input type="checkbox" data-autoscale-sim>
+        </label>
         <h3>音色与轮次</h3>
         <label class="field">
           <span class="field__label">音色</span>
           <select data-voice><option value="auto">自动（按回复语言）</option></select>
+        </label>
+        <label class="field">
+          <span class="field__label">语速</span>
+          <output data-setting-out="speech_speed"></output>
+          <input type="range" min="0.75" max="1.50" step="0.05" value="1.00" data-setting="speech_speed">
+          <span class="field__help">实时调节语音回复语速（0.75× 慢速 – 1.50× 快速，保持音高不变）。</span>
         </label>
         <label class="field">
           <span class="field__label">说完判定置信度</span>
@@ -207,6 +273,10 @@
           <span>联网搜索（智谱 MCP + GLM）</span>
         </label>
         <p class="field__help">问到天气、新闻、股价、比分这类需要最新信息的问题时，Rush 会先说「我帮你查一下」，再联网搜索并用一两句话回答。只有转写出的中文问题会发送给智谱。</p>
+        <div class="field" style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+          <input type="password" placeholder="可选：更新 ZHIPU_API_KEY (0600 本地保存)" data-zhipu-key style="flex:1;min-width:0;padding:5px 8px;border-radius:8px;">
+          <button type="button" class="text-btn" data-save-config>保存</button>
+        </div>
       </section>
 
       <section class="pane" data-pane="events" role="tabpanel" hidden>

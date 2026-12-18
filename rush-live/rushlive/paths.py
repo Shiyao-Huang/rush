@@ -108,6 +108,18 @@ MODELS = {
         # such ends were followed by the user continuing within 330 ms (sess_b5fe0087e5) -> off, like 0.3B.
         "policy": {"eou_s1": None, "semantic": True, "echo_reject": True},
     },
+    "async-v3-2b-mlx": {
+        "display": "Rush-2B v0.3.0 (M1) 8-bit + MTP-4 (Gate v9)",
+        "note": "零 Whisper 原生全双工 · Gate v9 + Rush-2B v0.3.0 (M1) 8-bit MLX + MTP-4 + 单进程 Qwen3-TTS-0.6B (127.0.0.1:8016)",
+        "arch": "async_v3_http",
+        "base_name": "Qwen3.5-2B",
+        "base_dir": Path("."),
+        "endpoint": os.environ.get("RUSH_ASYNC_V3_URL", "http://127.0.0.1:8016"),
+        "duplex_base": BASE_VOCAB,
+        "stop_ids": (IM_END, ENDOFTEXT),
+        "adapters": {},
+        "policy": {"eou_s1": None, "semantic": True, "echo_reject": False},
+    },
 }
 
 
@@ -125,7 +137,7 @@ def model_spec(model: str) -> dict:
     if spec.get("router") and not _present(spec["router"], "routers"):
         spec["router"] = None
         spec["adapters"].pop("answer_en", None)
-    if not _present(spec["adapters"]["answer"], "adapters") and spec.get("fallback_answer"):
+    if spec["adapters"].get("answer") and not _present(spec["adapters"]["answer"], "adapters") and spec.get("fallback_answer"):
         spec["adapters"]["answer"] = spec["fallback_answer"]
     return spec
 
@@ -136,6 +148,17 @@ def model_available(model: str) -> bool:
         spec = model_spec(model)
     except Exception:
         return False
-    base_ok = Path(spec["base_dir"]).exists() and any(Path(spec["base_dir"]).glob("*.safetensors"))
+    if spec.get("arch") == "async_v3_http":
+        import urllib.request
+
+        ep = str(spec.get("endpoint", "http://127.0.0.1:8016")).rstrip("/")
+        try:
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(f"{ep}/health", timeout=0.4) as r:
+                return r.status == 200
+        except Exception:
+            return False
+    bdir = Path(spec["base_dir"])
+    base_ok = bdir.exists() and (bdir / "tokenizer.json").exists() and any(p.exists() for p in bdir.glob("*.safetensors"))
     front_ok = (not spec.get("frontend")) or _present(spec["frontend"], "encoders")
     return base_ok and front_ok and all(_present(ck, "adapters") for ck in spec["adapters"].values())

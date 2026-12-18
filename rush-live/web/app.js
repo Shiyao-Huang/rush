@@ -48,15 +48,15 @@ class App {
     this.session = 'idle';
     this.duplex = 'idle';
     this.serverSession = null;
-    this.modelId = 'rush-0.3b';
+    this.modelId = 'async-v3-2b-mlx';
     this.samplesSent = 0;
     this.currentResponse = null;
     this.cancelled = new Set();
     this.resumed = new Set();
     this.turnId = null;
     this.mock = false;
-    this.settingsDirty = { endpointing: false, barge_in: false, voice: false };
-    this.cfg = { voice: 'auto', eou_threshold: 0.88, max_silence_ms: 1280, barge_min_ms: 800, vad_threshold_db: 14, web_search: true, instructions: '' };
+    this.settingsDirty = { endpointing: false, barge_in: false, voice: false, output_speed: false };
+    this.cfg = { voice: 'auto', speech_speed: 1.0, eou_threshold: 0.88, max_silence_ms: 1280, barge_min_ms: 800, vad_threshold_db: 14, web_search: true, instructions: '', anchor_mode: 'anchor_producer', anchor_scale: '2b' };
     this.textOnly = localStorage.getItem('rush.output') === 'text'; // reply as text only (no voice)
 
     this.orb = new Orb($('[data-orb]'));
@@ -68,6 +68,42 @@ class App {
       onClose: () => this.toggleInspector(false),
       onTextOnly: (on) => this.setTextOnly(on),
     });
+    const cartBoxes = [...document.querySelectorAll('[data-cartridge-cb]')];
+    const sendCarts = () => {
+      if (!this.client || this.session !== 'live') return;
+      const scale = (this.inspector.anchorScaleSel && this.inspector.anchorScaleSel.value) || '2b';
+      const prefix = scale.replace('.', '');
+      const ids = cartBoxes.filter((b) => b.checked).map((b) => `${b.value}_${prefix}`);
+      this.client.send('rush.cartridge.update', { scale, cartridges: ids });
+    };
+    cartBoxes.forEach((b) => b.addEventListener('change', sendCarts));
+    const autoToggle = $('[data-autoscale-sim]');
+    if (autoToggle) {
+      autoToggle.addEventListener('change', () => {
+        if (this.client && this.session === 'live') {
+          this.client.send('rush.autoscale.update', { enabled: true, simulate_low_power: autoToggle.checked });
+        }
+      });
+    }
+    const saveCfgBtn = $('[data-save-config]');
+    const zhipuInput = $('[data-zhipu-key]');
+    if (saveCfgBtn && zhipuInput) {
+      saveCfgBtn.addEventListener('click', async () => {
+        const key = zhipuInput.value.trim();
+        if (!key) return;
+        try {
+          const r = await fetch('/v1/live/config', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ zhipu_api_key: key }),
+          });
+          const j = await r.json();
+          zhipuInput.value = '';
+          this.toast(j.web_search_available ? '智谱联网搜索配置已安全保存并启用。' : '配置已保存（0600）。');
+        } catch (_) {
+          this.toast('保存配置失败。');
+        }
+      });
+    }
 
     this.el = {
       start: $('[data-start]'),
@@ -91,15 +127,20 @@ class App {
     };
     this.chat = new ChatLog($('[data-chat]'));
 
+    this.anchorPreset = { mode: 'anchor_producer', scale: '2b', producer_backend: 'async-v3-2b-mlx' };
+    this.userPickedPreset = false;
     this.modelMenu = new ModelMenu({
       button: this.el.modelBtn,
       menu: $('[data-model-menu]'),
       activeId: () => this.modelId,
       isLive: () => this.session === 'live',
+      getAnchorState: () => this.anchorPreset,
+      onAnchorPreset: (p) => this.applyAnchorPreset(p),
       onSelect: (id) => this.switchModel(id),
       onModels: (body) => {
         this.allModels = body.data || [];
         this.runtimeInfo = body.runtime || this.runtimeInfo;
+        this.inspector.updateRuntimeMem(this.runtimeInfo);
         const cur = this.allModels.find((m) => m.id === this.modelId);
         if (cur && this.models) this.models = { model: cur, runtime: this.runtimeInfo };
       },
@@ -291,17 +332,26 @@ class App {
         const body = await res.json();
         const all = body.data || [];
         const saved = (() => { try { return localStorage.getItem('rush.model'); } catch (_) { return null; } })();
-        const model = all.find((m) => m.id === saved) || all.find((m) => m.id === this.modelId) || all[0];
+        const model = all.find((m) => m.id === saved && m.available) || all.find((m) => m.loaded) || all.find((m) => m.id === this.modelId) || all[0];
         this.allModels = all;
         this.runtimeInfo = body.runtime || null;
         this.renderModelMenu(all);
         if (model) {
-          this.modelId = model.id || this.modelId;
+          if (!this.userPickedPreset) {
+            this.modelId = model.id || this.modelId;
+            const idToScale = { 'rush-0.3b': '0.3b', 'rush-0.8b': '0.8b', 'async-v3-2b-mlx': '2b', 'rush-4b': '4b' };
+            if (idToScale[this.modelId]) {
+              this.anchorPreset.scale = idToScale[this.modelId];
+              this.anchorPreset.mode = 'anchor_producer';
+              this.anchorPreset.producer_backend = 'async-v3-2b-mlx';
+            }
+          }
           this.models = { model, runtime: body.runtime || null };
           const mock = !!(body.mock || (model.stack && /mock/i.test(String(model.stack.runtime || ''))));
           this.setMock(mock);
           this.renderModelPill(model, mock, body.runtime);
           this.inspector.renderStack(model, mock, body.runtime);
+          this.inspector.updateRuntimeMem(body.runtime);
         }
       }
     } catch (_) { /* server offline; the health poll reports it */ }
@@ -332,11 +382,40 @@ class App {
     }
   }
 
+  _formatAnchorPill(mode, scale, producerBackend) {
+    const s = String(scale || '0.3b').toLowerCase();
+    const labelMap = { '0.3b': '0.3B', '0.8b': '0.8B', '2b': '2B', '4b': '4B' };
+    const base = labelMap[s] || s.toUpperCase();
+    if (mode === 'single') return `${base} (单主播)`;
+    if (producerBackend === 'pi-harness') return `${base} + pi Harness编导`;
+    if (mode === 'dual_03b' || producerBackend === 'rush-0.3b') return 'Dual-0.3B (0.3B+0.3B)';
+    return `${base} + 2B 编导`;
+  }
+
+  applyAnchorPreset(preset) {
+    const mode = preset.mode || 'anchor_producer';
+    const scale = preset.scale || this.anchorPreset.scale || '2b';
+    const producer_backend = preset.producer_backend || 'rush-0.3b';
+    const scaleToModel = { '0.3b': 'rush-0.3b', '0.8b': 'rush-0.8b', '2b': 'async-v3-2b-mlx', '4b': 'rush-4b' };
+    if (preset.modelId || scaleToModel[scale]) this.modelId = preset.modelId || scaleToModel[scale];
+    this.userPickedPreset = true;
+    this.anchorPreset = { mode, scale, producer_backend };
+    if (this.el.modelPill) this.el.modelPill.textContent = this._formatAnchorPill(mode, scale, producer_backend);
+    if (this.inspector.anchorModeSel) this.inspector.anchorModeSel.value = mode;
+    if (this.inspector.anchorScaleSel) this.inspector.anchorScaleSel.value = scale;
+    this.cfg.anchor_mode = mode;
+    this.cfg.anchor_scale = scale;
+    this.inspector.timeline.setProducerEnabled(mode !== 'single');
+    if (this.client && this.session === 'live') {
+      this.client.send('rush.anchor.update', { mode, scale, producer_backend });
+    }
+  }
+
   renderModelPill(model, mock, runtime) {
     const name = prettyModelName(model);
     const rt = (runtime && runtime.engine) || model.runtime || (model.stack && model.stack.runtime) || '';
     const rtLabel = /^mlx/i.test(rt) ? 'MLX' : rt;
-    this.el.modelPill.textContent = mock || !rtLabel ? `${name} · 本机` : `${name} · ${rtLabel} · 本机`;
+    this.el.modelPill.textContent = this._formatAnchorPill(this.anchorPreset.mode, this.anchorPreset.scale) || `${name} · ${rtLabel} · 本机`;
   }
 
   setMock(mock) {
@@ -388,7 +467,7 @@ class App {
       this.wire(client);
       await client.connect();
 
-      const rush = { telemetry: true, output: { audio: !this.textOnly } };
+      const rush = { telemetry: true, output: { audio: !this.textOnly, speed: Number(this.cfg.speech_speed || 1.0) } };
       if (this.settingsDirty.endpointing) rush.endpointing = { eou_threshold: this.cfg.eou_threshold, max_silence_ms: this.cfg.max_silence_ms };
       if (this.settingsDirty.barge_in) rush.barge_in = { min_ms: this.cfg.barge_min_ms };
       if (this.settingsDirty.vad) rush.vad = { threshold_db: this.cfg.vad_threshold_db };
@@ -416,6 +495,9 @@ class App {
       this.setMock(!!(session.rush && session.rush.mock) || this.mock);
       this.inspector.applySession(session);
       this.cfg = { ...this.inspector.cfg }; // the server's effective values are the baseline
+      if (this.anchorPreset) {
+        client.send('rush.anchor.update', this.anchorPreset);
+      }
       this.audio.onChunk = (pcm, rms) => this.onChunk(pcm, rms);
       this.setSession('live');
       if (this.audio.muted) client.send('session.input_audio.mute');
@@ -518,12 +600,20 @@ class App {
     if (cfg.vad_threshold_db !== prev.vad_threshold_db) this.settingsDirty.vad = true;
     if (cfg.web_search !== prev.web_search) this.settingsDirty.tools = true;
     if (cfg.voice !== prev.voice) this.settingsDirty.voice = true;
+    if (cfg.speech_speed !== prev.speech_speed) this.settingsDirty.output_speed = true;
     if (cfg.instructions !== prev.instructions) this.settingsDirty.instructions = true;
+    if (this.client && this.session === 'live' && cfg.anchor_mode && cfg.anchor_scale && (cfg.anchor_mode !== prev.anchor_mode || cfg.anchor_scale !== prev.anchor_scale)) {
+      const payload = cfg.anchor_mode === 'dual_03b'
+        ? { mode: 'dual_03b', scale: '0.3b', producer_backend: 'rush-0.3b' }
+        : { mode: cfg.anchor_mode, scale: cfg.anchor_scale, producer_backend: 'rule' };
+      this.client.send('rush.anchor.update', payload);
+    }
     if (!this.client || this.session !== 'live') return;
     const session = {};
     if (this.settingsDirty.voice) session.audio = { output: { voice: cfg.voice } };
     if (this.settingsDirty.instructions) session.instructions = cfg.instructions || '';
     const rush = {};
+    if (this.settingsDirty.output_speed) rush.output = { audio: !this.textOnly, speed: Number(cfg.speech_speed || 1.0) };
     if (this.settingsDirty.endpointing) rush.endpointing = { eou_threshold: cfg.eou_threshold, max_silence_ms: cfg.max_silence_ms };
     if (this.settingsDirty.barge_in) rush.barge_in = { min_ms: cfg.barge_min_ms };
     if (this.settingsDirty.vad) rush.vad = { threshold_db: cfg.vad_threshold_db };
@@ -567,13 +657,15 @@ class App {
     });
 
     client.on('rush.tool', (e) => {
+      const toolLabel = e.name === 'deep_think' ? '深度思考' : (e.name === 'web_search' || !e.name ? '联网搜索' : e.name);
       if (e.phase === 'started') {
-        this.flashState('正在联网搜索…', 4000);
+        this.flashState(`正在${toolLabel}…`, 4000);
       } else if (e.phase === 'done') {
-        if (e.error) this.toast('联网搜索失败，已告诉你没查到。');
-        else this.flashState(`已联网搜索 · ${(e.sources || []).length} 个来源`, 2600);
+        if (e.error) this.toast(`${toolLabel}失败，已告诉你没查到。`);
+        else if (e.sources && e.sources.length) this.flashState(`已${toolLabel} · ${e.sources.length} 个来源`, 2600);
+        else this.flashState(`已${toolLabel}`, 2600);
       } else if (e.phase === 'unavailable') {
-        this.flashState('联网搜索未开启（缺少智谱 key）', 2600);
+        this.flashState(`${toolLabel}未开启`, 2600);
       }
       this.chat.tool(e);
       this.inspector.onTool(e);
@@ -615,6 +707,41 @@ class App {
       const seg = this.audio.play(bytesFromBase64(e.delta));
       this.exchange.addAudio(id, seg.start, seg.end, e.start_ms, e.end_ms);
       this.inspector.timeline.addRush(e.start_ms, e.end_ms, seg.rms);
+    });
+    client.on('rush.producer', (e) => {
+      this.inspector.onProducer(e);
+      if (e.phase === 'ready') {
+        const el = $('[data-producer-brief]');
+        if (el) el.textContent = `${e.producer_model || 'rush-0.3b'} (${Math.round(e.latency_ms || 0)}ms · ${e.producer_source || 'llm'}): ${(e.hint_preview || '').replace(/\n/g, ' ').slice(0, 64)}`;
+      }
+    });
+    client.on('rush.cartridge.updated', (e) => {
+      const el = $('[data-cartridge-status]');
+      if (el) el.textContent = `已挂 ${(e.mounted || []).length} 张 · max |cos| = ${e.max_orth_cos ?? 0}`;
+    });
+    client.on('rush.autoscale.updated', (e) => {
+      if (this.inspector.anchorScaleSel && e.active_scale) this.inspector.anchorScaleSel.value = e.active_scale;
+    });
+    client.on('rush.anchor.updated', (e) => {
+      this.inspector.timeline.onAnchorSwap(e);
+      if (e.model_id) this.modelId = e.model_id;
+      const mode = e.mode || 'anchor_producer';
+      const scale = String(e.scale || '2b').toLowerCase();
+      this.anchorPreset = { mode, scale, producer_backend: e.producer_backend || 'rush-0.3b' };
+      this.inspector.timeline.setProducerEnabled(mode !== 'single');
+      if (this.inspector.anchorModeSel) {
+        this.inspector.anchorModeSel.value = (mode === 'anchor_producer' && scale === '0.3b' && e.producer_backend === 'rush-0.3b') ? 'dual_03b' : mode;
+      }
+      if (this.inspector.anchorScaleSel) this.inspector.anchorScaleSel.value = scale;
+      if (this.el.modelPill) {
+        this.el.modelPill.textContent = this._formatAnchorPill(mode, scale, e.producer_backend);
+      }
+      const briefEl = $('[data-producer-brief]');
+      if (briefEl && mode === 'single') briefEl.textContent = '编导已关闭 (单主播对照模式)';
+      if (this.inspector.anchorStatusEl) {
+        const kv = e.persistent_kv ? 'Persistent KV' : 'Ephemeral KV';
+        this.inspector.anchorStatusEl.textContent = `${e.hint_mode} · ${kv} · ${e.producer_status || 'idle'} (${e.swap_ms}ms · ${e.history_turns ?? 0}t)`;
+      }
     });
 
     client.on('rush.interrupt', (e) => {

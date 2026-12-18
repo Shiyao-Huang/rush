@@ -238,14 +238,21 @@ class TTSHub:
         self.local = RushTTS(out_rate)
         self.volc = VolcTTS(out_rate)
         self.qwen3 = Qwen3TTS(out_rate)
-        self.voices = self.qwen3.voices + self.volc.voices + self.local.voices
+        self.kokoro_url = os.environ.get("RUSH_KOKORO_URL") or os.environ.get("RUSH_ASYNC_V3_URL") or "http://127.0.0.1:8016"
+        self.kokoro_voices = [
+            {"id": "kokoro:zf_001", "name": "Kokoro-82M-zh (中英双语极速)", "language": "zh-CN", "quality": "neural"},
+            {"id": "kokoro:zm_010", "name": "Kokoro-82M-zh (中英双语极速 · 男声)", "language": "zh-CN", "quality": "neural"},
+            {"id": "kokoro:af_maple", "name": "Kokoro-82M-en (Maple English)", "language": "en-US", "quality": "neural"},
+            {"id": "kokoro:af_sol", "name": "Kokoro-82M-en (Sol English)", "language": "en-US", "quality": "neural"},
+        ]
+        self.voices = self.kokoro_voices + self.qwen3.voices + self.volc.voices + self.local.voices
         prefer_qwen3 = os.environ.get("RUSH_QWEN3_TTS_DEFAULT", "0") == "1"
-        if self.qwen3.available and (prefer_qwen3 or not self.volc.available):
+        if prefer_qwen3 and self.qwen3.available:
             self.default_engine = "qwen3"
-        elif self.volc.available:
+        elif self.volc.available and os.environ.get("RUSH_VOLC_TTS_DEFAULT", "0") == "1":
             self.default_engine = "volc"
         else:
-            self.default_engine = "local"
+            self.default_engine = "kokoro"
         self.cloud_errors = 0
 
     def warmup(self) -> None:
@@ -261,29 +268,92 @@ class TTSHub:
             except Exception:
                 self.cloud_errors += 1
 
-    def pick_voice(self, lang: str, requested: Optional[str] = None) -> Optional[dict]:
+    def pick_voice(self, lang: str, requested: Optional[str] = None, offline_only: bool = False) -> Optional[dict]:
+        if requested and requested.startswith("kokoro:"):
+            return next((v for v in self.kokoro_voices if v["id"] == requested), self.kokoro_voices[0])
+        if requested == "auto:kokoro":
+            return self.kokoro_voices[0]
         if requested and requested.startswith("qwen3:") and self.qwen3.available:
             return self.qwen3.pick_voice(lang, requested)
         if requested == "auto:qwen3" and self.qwen3.available:
             return self.qwen3.pick_voice(lang)
-        if requested and requested.startswith("volc:") and self.volc.available:
+        if (not offline_only) and requested and requested.startswith("volc:") and self.volc.available:
             return next((v for v in self.volc.voices if v["id"] == requested), self.volc.voices[0])
         if requested in (None, "", "auto"):
+            if self.default_engine == "kokoro":
+                return self.kokoro_voices[0]
             if self.default_engine == "qwen3" and self.qwen3.available:
                 return self.qwen3.pick_voice(lang)
-            if self.volc.available:
+            if (not offline_only) and self.volc.available:
                 return self.volc.voices[0]  # Doubao voices are bilingual
-        return self.local.pick_voice(lang, None if requested in ("auto", "auto:local", "auto:qwen3") else requested)
+        return self.local.pick_voice(lang, None if requested in ("auto", "auto:local", "auto:qwen3", "auto:kokoro") else requested)
+
+    def _stream_kokoro(self, text: str, voice_id: str, cancel: Optional[threading.Event] = None,
+                       rate_hz: Optional[int] = None, speed: float = 1.0) -> Iterator[np.ndarray]:
+        import base64
+        import urllib.request
+        out_rate = int(rate_hz or self.out_rate)
+        payload = json.dumps({"text": text, "voice": voice_id, "speed": float(speed)}, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.kokoro_url.rstrip('/')}/v1/tts",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=15.0) as resp:
+            for raw_line in resp:
+                if cancel is not None and cancel.is_set():
+                    return
+                line = raw_line.decode("utf-8", errors="ignore").strip()
+                if not line:
+                    continue
+                ev = json.loads(line)
+                b64 = ev.get("pcm16_b64") or ""
+                if not b64:
+                    continue
+                pcm = np.frombuffer(base64.b64decode(b64), dtype="<i2")
+                sr = int(ev.get("sr") or 24000)
+                if sr != out_rate and len(pcm):
+                    g = int(np.gcd(sr, out_rate))
+                    f32 = resample_poly(pcm.astype(np.float32) / 32768.0, out_rate // g, sr // g)
+                    pcm = np.clip(f32 * 32768.0, -32768, 32767).astype(np.int16)
+                if len(pcm):
+                    yield pcm
 
     def stream(self, text: str, voice: Optional[dict], cancel: Optional[threading.Event] = None,
-               rate_hz: Optional[int] = None, lang: str = "zh") -> Iterator[np.ndarray]:
-        text_s = speakable(text)
+               rate_hz: Optional[int] = None, lang: str = "zh", speed: float = 1.0,
+               hidden_states_b64: str = "", hidden_shape: Optional[List[int]] = None) -> Iterator[np.ndarray]:
+        from .demux import demux_text
+
+        demuxed, _, _ = demux_text(text)
+        text_s = speakable(demuxed)
         if not text_s:
             return
+        if voice and voice["id"].startswith("kokoro:"):
+            sent = False
+            try:
+                for chunk in self._stream_kokoro(text_s, voice["id"], cancel=cancel, rate_hz=rate_hz, speed=speed):
+                    sent = True
+                    yield chunk
+                return
+            except Exception:
+                if sent:
+                    return
+                voice = self.local.pick_voice(lang)
         if voice and voice["id"].startswith("qwen3:"):
             sent = False
             try:
-                for chunk in self.qwen3.stream(text_s, voice["id"], cancel=cancel, rate_hz=rate_hz, lang=lang):
+                for chunk in self.qwen3.stream(
+                    text_s,
+                    voice["id"],
+                    cancel=cancel,
+                    rate_hz=rate_hz,
+                    lang=lang,
+                    speed=speed,
+                    hidden_states_b64=hidden_states_b64,
+                    hidden_shape=hidden_shape,
+                ):
                     sent = True
                     yield chunk
                 return

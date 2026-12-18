@@ -61,8 +61,11 @@ class Spark {
 }
 
 // ---------------------------------------------------------------------------
-// Duplex timeline (canvas)
+// 4-Lane Swimlane Duplex Timeline (canvas)
+// Lane 1: User & Gate v9 | Lane 2: Async Producer | Lane 3: Pluggable Anchor | Lane 4: Kokoro TTS & Audio
 // ---------------------------------------------------------------------------
+const SCALE_COLORS = { '0.3b': '#5856D6', '0.8b': '#32ADE6', '2b': '#FF9500', '4b': '#FFD60A' };
+
 export class Timeline {
   constructor(canvas, nowMs) {
     this.canvas = canvas;
@@ -71,8 +74,20 @@ export class Timeline {
     this.ticks = [];
     this.rush = [];
     this.markers = [];
+    this.producers = [];
+    this.anchors = [];
+    this.swaps = [];
+    this.currentScale = '2b';
+    this.producerEnabled = true;
+    this.underruns = 0;
+    this.hoverPos = null;
     this.threshold = null;
     this.active = false;
+    this.canvas.addEventListener('mousemove', (ev) => {
+      const r = this.canvas.getBoundingClientRect();
+      this.hoverPos = { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    });
+    this.canvas.addEventListener('mouseleave', () => { this.hoverPos = null; });
     this._frame = this._frame.bind(this);
     requestAnimationFrame(this._frame);
   }
@@ -81,6 +96,10 @@ export class Timeline {
     this.ticks = [];
     this.rush = [];
     this.markers = [];
+    this.producers = [];
+    this.anchors = [];
+    this.swaps = [];
+    this.underruns = 0;
   }
 
   addTick(t) {
@@ -106,11 +125,94 @@ export class Timeline {
     this._trim();
   }
 
+  onProducer(e) {
+    const at = e.at_ms != null ? e.at_ms : this.nowMs();
+    if (e.phase === 'triggered') {
+      this.producers.push({
+        id: e.response_id, turn_id: e.turn_id || null, t0: at, t1: at + 60, open: true, phase: 'triggered',
+        hint_mode: e.hint_mode || 'brief', preview: '', source: '', pacing_cue: '', model: e.producer_model || '2B',
+      });
+    } else {
+      let item = e.turn_id
+        ? this.producers.find((p) => p.turn_id === e.turn_id)
+        : this.producers.find((p) => p.open && p.id === e.response_id);
+      const dur = Math.max(30, Math.min(2000, e.latency_ms || (item ? at - item.t0 : 80)));
+      if (!item) {
+        item = { id: e.response_id, turn_id: e.turn_id || null, t0: at - dur, t1: at, open: false, phase: e.phase };
+        this.producers.push(item);
+      }
+      if (e.phase === 'ready') {
+        item.open = false;
+        item.t1 = item.t0 + dur;
+      } else {
+        item.t1 = Math.min(item.t0 + 2000, Math.max(item.t0 + 25, at));
+      }
+      item.phase = e.phase || 'ready';
+      item.hint_mode = e.hint_mode || item.hint_mode || 'brief';
+      item.preview = e.hint_preview || item.preview || '';
+      item.source = e.producer_source || item.source || 'memory';
+      item.pacing_cue = e.pacing_cue || item.pacing_cue || '';
+      if (e.consultant_badge) item.consultant_badge = e.consultant_badge;
+      if (e.consultant_ms != null) item.consultant_ms = e.consultant_ms;
+      if (e.producer_model) item.model = e.producer_model;
+    }
+    this._trim();
+  }
+
+  setProducerEnabled(on) {
+    this.producerEnabled = !!on;
+  }
+
+  onAnchorSwap(e) {
+    const t = this.nowMs();
+    const next = String(e.scale || this.currentScale).toLowerCase();
+    this.swaps.push({
+      t, prev: this.currentScale.toUpperCase(), next: next.toUpperCase(),
+      swap_ms: e.swap_ms, history_turns: e.history_turns ?? 0,
+    });
+    this.currentScale = next;
+    this._trim();
+  }
+
+  onResponse(e) {
+    const at = e.at_ms != null ? e.at_ms : this.nowMs();
+    const id = e.response_id;
+    if (e.phase === 'started') {
+      const scale = String(e.anchor_scale || this.currentScale).toLowerCase();
+      this.currentScale = scale;
+      this.anchors.push({
+        id, scale, t0: at, t1: at + 40, t_speak: null, open: true,
+        producer_hit: !!e.producer_hit, lead_in: !!e.speculative, leak_stripped: false, tts_ttfb_ms: null,
+      });
+    } else {
+      const a = this.anchors.find((x) => x.id === id);
+      if (a) {
+        a.t1 = Math.max(a.t0 + 20, at);
+        if (e.phase === 'first_audio') {
+          if (a.t_speak == null) a.t_speak = at;
+          if (e.tts && e.tts.ttfb_ms != null) a.tts_ttfb_ms = e.tts.ttfb_ms;
+        }
+        if (e.phase === 'done' || e.phase === 'interrupted') {
+          a.open = false;
+          if (e.anchor_scale) a.scale = String(e.anchor_scale).toLowerCase();
+          if (e.producer_hit != null) a.producer_hit = !!e.producer_hit;
+          if (e.lead_in_used != null) a.lead_in = !!e.lead_in_used;
+          if (e.leak_stripped) a.leak_stripped = true;
+          if (e.metrics && e.metrics.tts_ttfb_ms != null) a.tts_ttfb_ms = e.metrics.tts_ttfb_ms;
+        }
+      }
+    }
+    this._trim();
+  }
+
   _trim() {
     const cut = this.nowMs() - WINDOW_MS - 2000;
     while (this.ticks.length && this.ticks[0].t < cut) this.ticks.shift();
     while (this.rush.length && this.rush[0].t1 < cut) this.rush.shift();
     while (this.markers.length && this.markers[0].t < cut) this.markers.shift();
+    while (this.producers.length && this.producers[0].t1 < cut) this.producers.shift();
+    while (this.anchors.length && !this.anchors[0].open && this.anchors[0].t1 < cut) this.anchors.shift();
+    while (this.swaps.length && this.swaps[0].t < cut) this.swaps.shift();
   }
 
   _frame() {
@@ -130,7 +232,7 @@ export class Timeline {
     ctx.clearRect(0, 0, w, h);
 
     const now = this.nowMs();
-    const left = 40;
+    const left = 62;
     const plotW = w - left - 6;
     const x = (t) => left + ((t - (now - WINDOW_MS)) / WINDOW_MS) * plotW;
     const fg2 = cssVar('--fg-2') || 'rgba(235,238,245,.56)';
@@ -140,7 +242,16 @@ export class Timeline {
     const rushA = cssVar('--lane-rush-a') || '#FF8A4C';
     const rushB = cssVar('--lane-rush-b') || '#FF5E8A';
 
-    const lanes = { you: { top: 14, h: (h - 40) / 2 }, rush: { top: 14 + (h - 40) / 2 + 12, h: (h - 40) / 2 } };
+    const topPad = 14;
+    const botPad = 16;
+    const gap = 4;
+    const lh = (h - topPad - botPad - gap * 3) / 4;
+    const lanes = {
+      user:     { top: topPad,                  h: lh, label: 'User/Gate' },
+      producer: { top: topPad + (lh + gap),     h: lh, label: 'Producer' },
+      anchor:   { top: topPad + (lh + gap) * 2, h: lh, label: 'Anchor' },
+      tts:      { top: topPad + (lh + gap) * 3, h: lh, label: 'TTS/Audio' },
+    };
 
     // grid: one hairline per second
     ctx.strokeStyle = hair;
@@ -149,58 +260,37 @@ export class Timeline {
       const gx = Math.round(x(s)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(gx, 10);
-      ctx.lineTo(gx, h - 18);
+      ctx.lineTo(gx, h - 16);
       ctx.stroke();
     }
-    ctx.font = '11px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
-    ctx.fillStyle = fg2;
+    ctx.font = '10px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText('你', 4, lanes.you.top + lanes.you.h / 2);
-    ctx.fillText('Rush', 4, lanes.rush.top + lanes.rush.h / 2);
-    ctx.fillStyle = fg3;
-    ctx.textAlign = 'right';
-    ctx.fillText('now', w - 6, h - 8);
-    ctx.fillText(`−${WINDOW_MS / 1000} s`, left + 26, h - 8);
-    ctx.textAlign = 'left';
-
-    // lane baselines
     for (const lane of Object.values(lanes)) {
+      ctx.fillStyle = fg2;
+      ctx.fillText(lane.label, 4, lane.top + lane.h / 2);
       ctx.fillStyle = hair;
       ctx.fillRect(left, lane.top + lane.h / 2, plotW, 1);
     }
+    ctx.fillStyle = fg3;
+    ctx.textAlign = 'right';
+    ctx.fillText('now', w - 6, h - 7);
+    ctx.fillText(`−${WINDOW_MS / 1000} s`, left + 26, h - 7);
+    ctx.textAlign = 'left';
 
-    // mic level per tick
+    // Lane 1: User mic & Gate v9
     for (const t of this.ticks) {
       const x1 = x(t.t);
       const x0 = x(t.t - 160);
       if (x1 < left) continue;
       const lv = dbToLevel(t.db);
-      const bh = Math.max(1, lv * lanes.you.h * 0.92);
-      ctx.globalAlpha = t.speech ? 0.92 : 0.32;
+      const bh = Math.max(1, lv * lanes.user.h * 0.9);
+      ctx.globalAlpha = t.speech ? 0.92 : 0.3;
       ctx.fillStyle = you;
-      ctx.fillRect(Math.max(left, x0 + 0.5), lanes.you.top + (lanes.you.h - bh) / 2, Math.max(1, x1 - x0 - 1), bh);
+      ctx.fillRect(Math.max(left, x0 + 0.5), lanes.user.top + (lanes.user.h - bh) / 2, Math.max(1, x1 - x0 - 1), bh);
     }
     ctx.globalAlpha = 1;
-
-    // Rush audio
-    const grad = ctx.createLinearGradient(0, lanes.rush.top, 0, lanes.rush.top + lanes.rush.h);
-    grad.addColorStop(0, rushA);
-    grad.addColorStop(1, rushB);
-    for (const r of this.rush) {
-      const x0 = Math.max(left, x(r.t0));
-      const x1 = x(r.t1);
-      if (x1 < left) continue;
-      const lv = Math.min(1, Math.max(0.08, (20 * Math.log10(r.rms + 1e-9) + 50) / 38));
-      const bh = Math.max(2, lv * lanes.rush.h * 0.92);
-      ctx.fillStyle = grad;
-      ctx.globalAlpha = 0.9;
-      ctx.fillRect(x0, lanes.rush.top + (lanes.rush.h - bh) / 2, Math.max(1, x1 - x0), bh);
-    }
-    ctx.globalAlpha = 1;
-
-    // P(speak) over the You lane
     const pts = this.ticks.filter((t) => t.p != null && x(t.t) >= left);
-    const yP = (p) => lanes.you.top + lanes.you.h - p * lanes.you.h;
+    const yP = (p) => lanes.user.top + lanes.user.h - p * lanes.user.h;
     if (this.threshold != null) {
       ctx.setLineDash([3, 4]);
       ctx.strokeStyle = fg3;
@@ -213,7 +303,7 @@ export class Timeline {
     if (pts.length) {
       ctx.strokeStyle = cssVar('--fg') || '#fff';
       ctx.globalAlpha = 0.85;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       let prevT = null;
       for (const p of pts) {
@@ -227,10 +317,109 @@ export class Timeline {
       ctx.lineWidth = 1;
     }
 
-    // markers (labels placed on two rows; a label that does not fit is skipped, the line stays)
+    // Lane 2: Async Producer (colored by MultiProducerRouter source + PacingDirector badge)
+    if (!this.producerEnabled) {
+      ctx.fillStyle = fg3;
+      ctx.font = '10px -apple-system, sans-serif';
+      ctx.fillText('编导已关闭（单主播对照）', left + 8, lanes.producer.top + lanes.producer.h / 2);
+    }
+    const prodColors = { 'pi-harness': '#BF5AF2', device_fc: '#FF9F0A', memory: '#30D158', web_fact: '#64D2FF', chitchat: '#30D158', 'rush-0.3b': '#30D158' };
+    let hoverTip = null;
+    for (const p of this.producers) {
+      const endMs = p.open ? Math.min(now, p.t0 + 2000) : p.t1;
+      const x0 = Math.max(left, x(p.t0));
+      const x1 = Math.max(x0 + 4, x(endMs));
+      if (x1 < left) continue;
+      const col = p.phase === 'timeout' ? '#FF453A' : (p.phase === 'late_hold' ? '#FF9F0A' : (prodColors[p.source] || '#30D158'));
+      const by = lanes.producer.top + 4;
+      const bh = Math.max(8, lanes.producer.h - 8);
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.85;
+      ctx.fillRect(x0, by, x1 - x0, bh);
+      ctx.globalAlpha = 1;
+      const pTag = p.consultant_badge
+        ? `${p.consultant_badge}${p.consultant_ms != null ? ' ' + Math.round(p.consultant_ms) + 'ms' : ''}`
+        : ((p.model || '').includes('pi-harness') ? 'pi编导' : ((p.model || '').includes('GLM') ? 'GLM联网' : ((p.model || '').includes('2b') || (p.model || '').includes('2B') ? '2B编导' : '0.3B编导')));
+      if (x1 - x0 > 32) {
+        ctx.fillStyle = '#0b0e14';
+        ctx.font = '9px -apple-system, sans-serif';
+        ctx.fillText(pTag, x0 + 3, by + bh / 2);
+      }
+      if (p.pacing_cue) {
+        ctx.fillStyle = '#FFD60A';
+        ctx.font = '9px -apple-system, sans-serif';
+        ctx.fillText(`⚡${p.pacing_cue.slice(0, 8)}`, Math.min(x1 + 3, w - 70), by + bh / 2);
+      }
+      if (this.hoverPos && this.hoverPos.x >= x0 && this.hoverPos.x <= x1 && this.hoverPos.y >= by && this.hoverPos.y <= by + bh) {
+        hoverTip = `[${p.source || 'producer'} · ${p.hint_mode || 'brief'}] ${p.preview || p.phase}`;
+      }
+    }
+
+    // Lane 3: Pluggable Anchor (thinking translucent -> speaking solid) & Hot-Swap dividers
+    for (const a of this.anchors) {
+      const x0 = Math.max(left, x(a.t0));
+      const x1 = Math.max(x0 + 4, x(a.open ? now : a.t1));
+      if (x1 < left) continue;
+      const col = SCALE_COLORS[a.scale] || '#FF9500';
+      const by = lanes.anchor.top + 4;
+      const bh = Math.max(8, lanes.anchor.h - 8);
+      const xSpeak = a.t_speak != null ? Math.min(x1, Math.max(x0, x(a.t_speak))) : x1;
+      // thinking phase
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.38;
+      ctx.fillRect(x0, by, Math.max(2, xSpeak - x0), bh);
+      // speaking phase
+      if (x1 > xSpeak) {
+        ctx.globalAlpha = 0.94;
+        ctx.fillRect(xSpeak, by, x1 - xSpeak, bh);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#0b0e14';
+      ctx.font = '9.5px -apple-system, sans-serif';
+      const tag = `${a.scale.toUpperCase()}${a.leak_stripped ? ' 🧹' : ''}`;
+      if (x1 - x0 > 26) ctx.fillText(tag, x0 + 3, by + bh / 2);
+    }
+    for (const s of this.swaps) {
+      const sx = Math.round(x(s.t)) + 0.5;
+      if (sx < left) continue;
+      ctx.strokeStyle = '#BF5AF2';
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath();
+      ctx.moveTo(sx, lanes.anchor.top);
+      ctx.lineTo(sx, lanes.anchor.top + lanes.anchor.h);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#BF5AF2';
+      ctx.font = '9.5px -apple-system, sans-serif';
+      ctx.fillText(`⇄ ${s.prev}→${s.next} · ${s.swap_ms}ms · 记忆${s.history_turns}轮`, Math.min(sx + 3, w - 150), lanes.anchor.top + 6);
+    }
+
+    // Lane 4: Kokoro TTS & Audio
+    const grad = ctx.createLinearGradient(0, lanes.tts.top, 0, lanes.tts.top + lanes.tts.h);
+    grad.addColorStop(0, rushA);
+    grad.addColorStop(1, rushB);
+    for (const r of this.rush) {
+      const x0 = Math.max(left, x(r.t0));
+      const x1 = x(r.t1);
+      if (x1 < left) continue;
+      const lv = Math.min(1, Math.max(0.12, (20 * Math.log10(r.rms + 1e-9) + 50) / 38));
+      const bh = Math.max(2, lv * lanes.tts.h * 0.9);
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.9;
+      ctx.fillRect(x0, lanes.tts.top + (lanes.tts.h - bh) / 2, Math.max(1, x1 - x0), bh);
+    }
+    ctx.globalAlpha = 1;
+    const lastA = [...this.anchors].reverse().find((a) => a.tts_ttfb_ms != null);
+    ctx.fillStyle = fg2;
+    ctx.font = '9.5px -apple-system, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${lastA ? `TTFB ${Math.round(lastA.tts_ttfb_ms)}ms · ` : ''}underrun ${this.underruns}`, w - 6, lanes.tts.top + 7);
+    ctx.textAlign = 'left';
+
+    // markers (end, barge_in, backchannel, cancel)
     const colors = { end: fg2, barge_in: cssVar('--marker-barge') || '#FF6B5E', backchannel: cssVar('--marker-bc') || '#FFD60A', cancel: fg2 };
     const rowEnd = [-Infinity, -Infinity];
-    ctx.font = '10.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
+    ctx.font = '10px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
     for (const m of this.markers) {
       const mx = Math.round(x(m.t)) + 0.5;
       if (mx < left) continue;
@@ -238,7 +427,7 @@ export class Timeline {
       ctx.fillStyle = colors[m.kind] || fg2;
       ctx.beginPath();
       ctx.moveTo(mx, 8);
-      ctx.lineTo(mx, h - 18);
+      ctx.lineTo(mx, h - 16);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(mx, 8, 2.5, 0, Math.PI * 2);
@@ -248,8 +437,19 @@ export class Timeline {
       const lx = Math.min(mx + 5, w - tw - 4);
       const row = lx > rowEnd[0] + 6 ? 0 : lx > rowEnd[1] + 6 ? 1 : -1;
       if (row < 0) continue;
-      ctx.fillText(m.label, lx, row === 0 ? 9 : 22);
+      ctx.fillText(m.label, lx, row === 0 ? 8 : 20);
       rowEnd[row] = lx + tw;
+    }
+
+    if (hoverTip && this.hoverPos) {
+      const txt = hoverTip.slice(0, 64);
+      const tw = ctx.measureText(txt).width + 10;
+      const tx = Math.min(this.hoverPos.x + 6, w - tw - 4);
+      const ty = Math.max(4, this.hoverPos.y - 20);
+      ctx.fillStyle = 'rgba(18,22,30,0.92)';
+      ctx.fillRect(tx, ty, tw, 16);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(txt, tx + 5, ty + 8);
     }
   }
 }
@@ -258,6 +458,7 @@ export class Timeline {
 // Inspector
 // ---------------------------------------------------------------------------
 function fmtSetting(key, v) {
+  if (key === 'speech_speed') return `${Number(v).toFixed(2)}×`;
   if (key === 'eou_threshold') return Number(v).toFixed(2);
   if (key === 'vad_threshold_db') return `${Math.round(v)} dB`;
   return `${Math.round(v)} ms`;
@@ -340,6 +541,16 @@ export class Inspector {
       });
     }
     this.monitorToggle = root.querySelector('[data-monitor]');
+    this.anchorModeSel = root.querySelector('[data-anchor-mode]');
+    this.anchorScaleSel = root.querySelector('[data-anchor-scale]');
+    this.anchorStatusEl = root.querySelector('[data-anchor-status]');
+    const emitAnchor = () => {
+      if (this.onSettings && this.anchorModeSel && this.anchorScaleSel) {
+        this.onSettings({ ...this.cfg, anchor_mode: this.anchorModeSel.value, anchor_scale: this.anchorScaleSel.value });
+      }
+    };
+    if (this.anchorModeSel) this.anchorModeSel.addEventListener('change', emitAnchor);
+    if (this.anchorScaleSel) this.anchorScaleSel.addEventListener('change', emitAnchor);
 
     // log
     this.logList = root.querySelector('[data-log]');
@@ -385,12 +596,15 @@ export class Inspector {
     this._settingsTimer = setTimeout(() => {
       this.cfg = {
         voice: this.voiceSel.value || 'auto',
+        speech_speed: this.sliders.speech_speed ? Number(this.sliders.speech_speed.value) : 1.0,
         eou_threshold: Number(this.sliders.eou_threshold.value),
         max_silence_ms: Number(this.sliders.max_silence_ms.value),
         barge_min_ms: Number(this.sliders.barge_min_ms.value),
         vad_threshold_db: Number(this.sliders.vad_threshold_db.value),
         web_search: this.webSearch ? this.webSearch.checked : true,
         instructions: this.instructionsBox ? this.instructionsBox.value.trim() : '',
+        anchor_mode: this.anchorModeSel ? this.anchorModeSel.value : 'anchor_producer',
+        anchor_scale: this.anchorScaleSel ? this.anchorScaleSel.value : '2b',
       };
       this.timeline.threshold = this.cfg.eou_threshold;
       this.onSettings && this.onSettings(this.cfg);
@@ -402,6 +616,7 @@ export class Inspector {
     const ep = r.endpointing || {};
     const bi = r.barge_in || {};
     const voice = session && session.audio && session.audio.output && session.audio.output.voice;
+    if (r.output && r.output.speed != null) this._setSlider('speech_speed', r.output.speed);
     if (ep.eou_threshold != null) this._setSlider('eou_threshold', ep.eou_threshold);
     if (ep.max_silence_ms != null) this._setSlider('max_silence_ms', ep.max_silence_ms);
     if (bi.min_ms != null) this._setSlider('barge_min_ms', bi.min_ms);
@@ -441,8 +656,13 @@ export class Inspector {
   // ---- data from endpoints -----------------------------------------------------
   renderVoices(list) {
     const sel = this.voiceSel;
+    const localNeural = (list || []).filter((v) => /^qwen3:/.test(v.id || ''));
     const cloud = (list || []).filter((v) => /^volc:/.test(v.id || ''));
-    sel.replaceChildren(new Option(cloud.length ? '自动：豆包云端音色（火山引擎）' : '自动（按回复语言）', 'auto'));
+    const autoLabel = localNeural.length
+      ? '自动：Qwen3-TTS MLX（本地零云端）'
+      : (cloud.length ? '自动：豆包云端音色（火山引擎）' : '自动（按回复语言）');
+    sel.replaceChildren(new Option(autoLabel, 'auto'));
+    for (const v of localNeural) sel.appendChild(new Option(`${v.name} · 本地 MLX`, v.id));
     for (const v of cloud) sel.appendChild(new Option(`${v.name} · 云端`, v.id));
     sel.appendChild(new Option('本机音色（延迟最低）', 'auto:local'));
     const rank = { premium: 0, enhanced: 1, default: 2 };
@@ -556,12 +776,51 @@ export class Inspector {
     if (this.sparks.tick) this.sparks.tick.push(t.tick_ms);
   }
 
+  onProducer(e) {
+    this.timeline.onProducer(e);
+    const q = (s) => this.root.querySelector(s);
+    const mod = e.producer_model || '2B深推演';
+    if (e.phase === 'triggered') {
+      const m = q('[data-io-prod-meta]');
+      const o = q('[data-io-prod-out]');
+      const l = q('[data-io-leadin]');
+      if (m) m.textContent = `${mod} · 异步深算中…`;
+      if (o) o.textContent = '干货：…';
+      if (l && e.lead_in_text) l.textContent = e.lead_in_text;
+    } else if (e.phase === 'ready') {
+      const m = q('[data-io-prod-meta]');
+      const i = q('[data-io-prod-in]');
+      const o = q('[data-io-prod-out]');
+      const l = q('[data-io-leadin]');
+      const tc = Array.isArray(e.tool_calls) && e.tool_calls.length ? ` · 工具:${e.tool_calls.map((t) => t.name).join(',')}` : '';
+      const badge = e.consultant_badge ? ` · [${e.consultant_badge}${e.consultant_ms != null ? ' ' + Math.round(e.consultant_ms) + 'ms' : ''}]` : '';
+      if (m) m.textContent = `${mod} · ${Math.round(e.latency_ms || 0)}ms · ${e.producer_source || 'deep'}${tc}${badge}`;
+      if (i) i.textContent = `输入：${e.producer_input || '—'}`;
+      if (o) o.textContent = `干货：${e.producer_output || e.hint_preview || '—'}`;
+      if (l && e.lead_in_text) l.textContent = e.lead_in_text;
+      this._lastProducerBrief = e.producer_output || e.hint_preview || '';
+    }
+  }
+
   onMetrics(m) {
     this._set('rtf', fmt(m.rtf, 2, '×'));
-    this._set('mem', m.mem_mb != null ? `${Math.round(m.mem_mb)} MB` : '—');
-    this._set('peak', m.peak_mem_mb != null ? `峰值 ${Math.round(m.peak_mem_mb)} MB` : '');
+    if (this._totalMemMb != null) {
+      this._set('mem', `${(this._totalMemMb / 1024).toFixed(2)} GB`);
+    } else {
+      this._set('mem', m.mem_mb != null ? `${Math.round(m.mem_mb)} MB` : '—');
+      this._set('peak', m.peak_mem_mb != null ? `峰值 ${Math.round(m.peak_mem_mb)} MB` : '');
+    }
     this._set('p50', m.tick_p50_ms != null ? `p50 ${fmt(m.tick_p50_ms, 1)} · p95 ${fmt(m.tick_p95_ms, 1)} ms` : '');
     if (m.quant) this._set('quant', String(m.quant));
+  }
+
+  updateRuntimeMem(rt) {
+    if (!rt || rt.total_mem_mb == null) return;
+    this._totalMemMb = Number(rt.total_mem_mb);
+    this._set('mem', `${(this._totalMemMb / 1024).toFixed(2)} GB`);
+    if (rt.hub_mem_mb != null && rt.backend_2b_mem_mb != null) {
+      this._set('peak', `前台 ${(rt.hub_mem_mb / 1024).toFixed(2)} GB + 后台 ${(rt.backend_2b_mem_mb / 1024).toFixed(2)} GB`);
+    }
   }
 
   onTurnEnd(e) {
@@ -575,7 +834,15 @@ export class Inspector {
   }
 
   onResponse(e) {
+    this.timeline.onResponse(e);
     if (e.phase === 'started') {
+      const q = (s) => this.root.querySelector(s);
+      const am = q('[data-io-anch-meta]');
+      const ao = q('[data-io-anch-out]');
+      const l = q('[data-io-leadin]');
+      if (am) am.textContent = '生成中…';
+      if (ao) ao.textContent = '播报：…';
+      if (l) l.textContent = '（由前台模型实时自然开口）';
       // a new reply: its rows show "…" until measured (an interrupted reply still fills what was measured)
       for (const k of ['ttft', 'ttfa', 'ttxt', 'spec', 'tts', 'tps', 'len', 'stop', 'voice']) this._set(k, '…');
       this._set('mode', e.mode === 'text' ? '仅文字' : '语音');
@@ -608,6 +875,16 @@ export class Inspector {
       this._fillReply(e.metrics, end);
       if (e.voice) this._set('voice', String(e.voice));
       this._addHistory(e, end);
+      const q = (s) => this.root.querySelector(s);
+      const am = q('[data-io-anch-meta]');
+      const ao = q('[data-io-anch-out]');
+      const l = q('[data-io-leadin]');
+      const scaleLbl = `${String(e.anchor_scale || '0.3b').toUpperCase()} 主播`;
+      const ttfa = e.metrics && e.metrics.first_audio_ms != null ? `首音 ${Math.round(e.metrics.first_audio_ms)}ms` : '';
+      const hit = e.lead_in_used ? ' · 早开口晚承诺' : (e.producer_hit ? ' · 命中简报' : ' · 极速直出');
+      if (am) am.textContent = `${scaleLbl}${ttfa ? ' · ' + ttfa : ''}${hit}`;
+      if (l && !e.lead_in_used) l.textContent = '（纯闲聊极速直出，跳过编导）';
+      if (ao) ao.textContent = `播报：${e.text || e.spoken_text || '—'}`;
     }
   }
 

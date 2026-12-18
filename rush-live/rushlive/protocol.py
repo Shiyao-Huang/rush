@@ -7,14 +7,14 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-MODEL_IDS = ["rush-0.3b", "rush-0.3b-edge", "rush-0.8b"]
+MODEL_IDS = ["async-v3-2b-mlx", "rush-0.3b", "rush-0.3b-edge", "rush-0.8b"]
 DEFAULT_RUSH = {
     "telemetry": False,
     "endpointing": {"eou_threshold": 0.88, "max_silence_ms": 1280},
     "barge_in": {"min_ms": 800},  # 800 ms sustained speech required to cut Rush off (prevents noise/short-pause false cuts)
     "vad": {"threshold_db": 14.0},  # speech frames must be this far above the room's noise floor (and voiced)
     "tools": {"web_search": True},
-    "output": {"audio": True},  # false = text-only replies: no voice, text appears as it decodes  # zh questions about weather/news/... are answered via Zhipu web search + GLM
+    "output": {"audio": True, "speed": 1.0},  # false = text-only replies: no voice, text appears as it decodes  # zh questions about weather/news/... are answered via Zhipu web search + GLM
 }
 
 
@@ -73,12 +73,14 @@ def validate_rush(r: Any, base: dict, path: str = "session.rush") -> dict:
         if not isinstance(tl["web_search"], bool):
             raise ProtocolError("invalid_type", f"{path}.tools.web_search must be a boolean", f"{path}.tools.web_search")
         out["tools"]["web_search"] = tl["web_search"]
-    out.setdefault("output", {"audio": True})
-    oc = _only(r.get("output"), ["audio"], f"{path}.output")
+    out.setdefault("output", {"audio": True, "speed": 1.0})
+    oc = _only(r.get("output"), ["audio", "speed"], f"{path}.output")
     if "audio" in oc:
         if not isinstance(oc["audio"], bool):
             raise ProtocolError("invalid_type", f"{path}.output.audio must be a boolean", f"{path}.output.audio")
         out["output"]["audio"] = oc["audio"]
+    if "speed" in oc:
+        out["output"]["speed"] = float(_num(oc["speed"], 0.75, 1.50, f"{path}.output.speed"))
     return out
 
 

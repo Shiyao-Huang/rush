@@ -30,7 +30,21 @@ VOICES: List[dict] = [
 
 
 def _default_url() -> str:
-    return os.environ.get("RUSH_QWEN3_TTS_URL", "").strip().rstrip("/")
+    url = os.environ.get("RUSH_QWEN3_TTS_URL", "").strip().rstrip("/")
+    if url:
+        return url
+    # Auto-detect local MLX Qwen3-TTS + HiddenBridge v2 server on 127.0.0.1:18620
+    try:
+        conn = http.client.HTTPConnection("127.0.0.1", 18620, timeout=0.35)
+        conn.request("GET", "/health")
+        resp = conn.getresponse()
+        body = resp.read()
+        conn.close()
+        if resp.status == 200 and json.loads(body.decode("utf-8")).get("ok"):
+            return "http://127.0.0.1:18620"
+    except Exception:
+        pass
+    return ""
 
 
 class Qwen3TTS:
@@ -105,6 +119,9 @@ class Qwen3TTS:
         cancel: Optional[threading.Event] = None,
         rate_hz: Optional[int] = None,
         lang: Optional[str] = None,
+        speed: float = 1.0,
+        hidden_states_b64: str = "",
+        hidden_shape: Optional[List[int]] = None,
     ) -> Iterator[np.ndarray]:
         """Stream int16 PCM chunks from POST /v1/tts/stream. Raises on network/HTTP errors."""
         if not self.available:
@@ -116,10 +133,11 @@ class Qwen3TTS:
         if lang is None:
             lang = "en" if speaker.endswith("_en") else "zh"
 
-        body = json.dumps(
-            {"text": text, "voice": speaker, "language": lang, "sample_rate": out_rate},
-            ensure_ascii=False,
-        ).encode("utf-8")
+        req_obj: Dict[str, object] = {"text": text, "voice": speaker, "language": lang, "sample_rate": out_rate, "speed": float(speed)}
+        if hidden_states_b64 and hidden_shape:
+            req_obj["hidden_states_b64"] = hidden_states_b64
+            req_obj["hidden_shape"] = hidden_shape
+        body = json.dumps(req_obj, ensure_ascii=False).encode("utf-8")
         headers = {"Content-Type": "application/json", "Accept": "application/octet-stream"}
 
         conn, prefix = self._connect()
@@ -137,7 +155,7 @@ class Qwen3TTS:
             while True:
                 if cancel is not None and cancel.is_set():
                     return
-                raw = resp.read(4096)
+                raw = resp.read(2048)
                 if not raw:
                     break
                 buf = carry + raw

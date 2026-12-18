@@ -232,18 +232,24 @@ export class ChatLog {
     const r = this._reply(e.response_id);
     if (!r) return;
     r.tool.hidden = false;
+    const label = e.name === 'deep_think' ? '深度思考' : (e.name === 'web_search' || !e.name ? '联网搜索' : e.name);
     if (e.phase === 'started') {
       r.tool.dataset.state = 'busy';
-      r.tool.textContent = `联网搜索「${e.query || ''}」…`;
+      r.tool.textContent = `${label}${e.query ? `「${e.query}」` : ''}…`;
     } else if (e.phase === 'done') {
       r.tool.dataset.state = e.error ? 'error' : 'done';
-      const n = (e.sources || []).length;
-      r.tool.textContent = e.error
-        ? '联网搜索失败'
-        : `已联网搜索 · ${n} 个来源 · 搜索 ${fmtMs(e.search_ms)} · ${e.model || 'GLM'} ${fmtMs(e.answer_ms)}`;
+      if (e.error) {
+        r.tool.textContent = `${label}失败`;
+      } else {
+        const parts = [`已${label}`];
+        if (e.sources && e.sources.length) parts.push(`${e.sources.length} 个来源`);
+        if (e.search_ms != null) parts.push(`搜索 ${fmtMs(e.search_ms)}`);
+        if (e.answer_ms != null) parts.push(`${e.model || 'GLM'} ${fmtMs(e.answer_ms)}`);
+        r.tool.textContent = parts.join(' · ');
+      }
     } else if (e.phase === 'unavailable') {
       r.tool.dataset.state = 'off';
-      r.tool.textContent = '联网搜索未开启';
+      r.tool.textContent = `${label}未开启`;
     }
   }
 

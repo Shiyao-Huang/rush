@@ -24,12 +24,24 @@ import uuid
 from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Deque, Dict, Iterator, List, Optional
+from typing import Any, Callable, Deque, Dict, Iterator, List, Optional
 
 import mlx.core as mx
 import numpy as np
 from scipy.signal import resample_poly
 
+from .anchor_producer import (
+    AnchorProducerCoordinator,
+    AnchorRegistry,
+    AutoScalePolicy,
+    CartridgeComposer,
+    MultiProducerRouter,
+    PacingDirector,
+    default_local_producer,
+    format_producer_hint,
+    sanitize_anchor_output,
+)
+from .async_v3_engine import AudioDelta
 from .audio import AudioRing, StreamResampler, VoiceVAD, echo_coherence, frame_db
 from .engine import DecodeConfig, Route, RushEngine, Stop, Token
 from .paths import MAX_UTTERANCE_TICKS, RUNS_DIR, TICK_MS, TICK_SAMPLES
@@ -47,6 +59,7 @@ TOOL_WAIT_S = 1.5  # longest the reply is held for the zh transcript that decide
 RESUME_TICKS = 3
 ECHO_REJECT_P = 0.35
 SILENCE_MIN_P = 0.45  # silence-fallback turns below this peak P(speak) are noise/phantom triggers, not real requests
+SILENCE_NOISE_MAX_TICKS = 6  # >= 960 ms of voiced speech is a real turn (e.g. English on zh-heavy gate), not a cough/knock
 SPEC_MIN_SILENT_TICKS = 2  # wait 320 ms before speculative decode to avoid 66% mid-sentence waste & GPU lock stalls
 SPEC_P = 0.45
 INTERRUPT_CONTEXT_CHARS = 48
@@ -54,7 +67,7 @@ STOP_WORDS_ZH = ("停", "等一下", "等等", "等会", "别说", "不要说", 
 MERGE_WINDOW_MS = 1500  # barge-in this soon after Rush started = the user was still mid-turn
 ECHO_MAX_LAG_MS = 300
 ECHO_COHERENCE = 0.25  # calibrated for MacBook speaker-to-mic reverb (real echo NCC ~0.10-0.30, not 0.9+)
-PLAYBACK_VAD_BOOST_DB = 4.0  # extra SNR margin while Rush is playing audio to prevent self-echo barge-in
+PLAYBACK_VAD_BOOST_DB = 2.0  # extra SNR margin while Rush is playing audio to prevent self-echo barge-in
 MIN_BACKCHANNEL_TICKS = 2  # ignore 1-tick (160 ms) echo/click spikes during playback
 ECHO_DELAY_MS = 120
 OUT_LEAD_MS = 160
@@ -118,11 +131,19 @@ class Response:
     tts_ttfb_ms: Optional[float] = None  # first audio chunk of the first segment, measured at the TTS client
     route: Optional[dict] = None  # DualFFN-MoE expert choice for this reply (0.3B)
     early_text: Optional[str] = None  # zh transcript computed while the reply was speculative (tool routing)
+    inline_qwen3: bool = False  # on-device MLX Qwen3-TTS (RTF > 1.0): prebuffer response to guarantee 0 underruns
     early_done: threading.Event = field(default_factory=threading.Event)
     text_mode: bool = False  # rush.output.audio = false: no TTS, the text streams to the client as it decodes
     first_text_ms: Optional[float] = None  # text-only: response start (turn end) -> first text on screen
     spec_lead_ms: Optional[float] = None  # how long before the confirmed turn end the draft started decoding
     n_tokens: int = 0
+    producer_hit: bool = False
+    lead_in_used: bool = False
+    leak_stripped: bool = False
+    anchor_scale: str = ""
+    hint_mode: str = ""
+    persistent_kv: bool = True
+    _producer_done: bool = False
     emitted: str = ""  # text-only: text already sent to the client
     wait_ms: float = 0.0  # time the speculative decoder sat paused waiting for the turn end (not decoding)
     last_token_wall: Optional[float] = None
@@ -130,10 +151,15 @@ class Response:
 
 
 class LiveSession:
-    def __init__(self, engine: RushEngine, tts: TTSHub, cfg: dict, emit: Callable[[dict], None], tools=None) -> None:
+    def __init__(self, engine: RushEngine, tts: TTSHub, cfg: dict, emit: Callable[[dict], None], tools=None,
+                 producer_engine=None, producer_resolver=None) -> None:
         self.id = "sess_" + uuid.uuid4().hex[:10]
         self.engine, self.tts, self.cfg, self._emit = engine, tts, cfg, emit
         self.tools = tools  # WebSearchTool (Zhipu MCP + GLM) or None
+        self.producer_engine = producer_engine
+        self.producer_resolver = producer_resolver
+        self._prestart_turn_id: Optional[str] = None
+        self._prestart_producer: Optional[dict] = None
         self.rate = int(cfg["rate"])
         self.decode_cfg = DecodeConfig(max_sentences=3, soft_units=36, hard_units=80)
         self.lock = threading.RLock()
@@ -165,6 +191,17 @@ class LiveSession:
         self.out_cursor_ms = 0.0
         self.pending_interrupted = ""
         self.ov_onset: Optional[int] = None
+        init_scale = "2b" if "2b" in str(cfg.get("model", "")) else ("0.8b" if "0.8b" in str(cfg.get("model", "")) else "0.3b")
+        self.anchor_coord = AnchorProducerCoordinator(anchor_scale=init_scale)
+        self.anchor_coord.state.mode = str((cfg.get("rush") or {}).get("anchor_mode") or "anchor_producer")
+        self.cartridge_composer = CartridgeComposer()
+        self.pacing_director = PacingDirector()
+        self.autoscale = AutoScalePolicy()
+        self.obs_metrics: Dict[str, Any] = {
+            "turns": 0, "producer_hits": 0, "producer_ms_sum": 0.0, "producer_count": 0,
+            "ttfa_ms_sum": 0.0, "ttfa_count": 0, "tts_ttfb_ms_sum": 0.0, "tts_ttfb_count": 0,
+            "hot_swaps": 0, "underruns": 0, "recent_events": deque(maxlen=60),
+        }
         self.ov_ticks = 0
         self.closed = threading.Event()
         self.tick_hist: Deque[float] = deque(maxlen=64)
@@ -188,6 +225,8 @@ class LiveSession:
         self._emit(ev)
         if ev.get("type") != "session.output_audio.delta":
             self.trace("server", ev)
+        if ev.get("type") in ("rush.turn", "rush.producer", "rush.anchor.updated", "rush.response", "rush.interrupt"):
+            self.obs_metrics["recent_events"].append(ev)
 
     def trace(self, kind: str, payload: dict) -> None:
         with self._trace_lock:
@@ -352,7 +391,10 @@ class LiveSession:
         t0 = time.perf_counter()
         h = self.engine.features(mic, ref, k)
         t1 = time.perf_counter()
-        ts = self.engine.turn_score(h, k)
+        if getattr(self.engine, "supports_speaking_state", False):
+            ts = self.engine.turn_score(h, k, assistant_speaking=(self.state == "speaking"))
+        else:
+            ts = self.engine.turn_score(h, k)
         t2 = time.perf_counter()
         info.update(p_speak=ts.p_speak, reflex=ts.reflex, enc_ms=(t1 - t0) * 1000, lm_ms=(t2 - t1) * 1000)
         sc = type("Score", (), {})()
@@ -364,18 +406,28 @@ class LiveSession:
     def _policy_user(self, t: int, speech: bool, info: dict) -> None:
         ep = self.cfg["rush"]["endpointing"]
         if speech:
+            if self.state == "endpointing":
+                self.ep_resume_ticks = getattr(self, "ep_resume_ticks", 0) + 1
+                if self.ep_resume_ticks < 2:
+                    return  # debounce single-tick noise blips during endpointing
+                self.ep_resume_ticks = 0
+                self.ep_pmax = 0.0
+                self._drop_spec("speech_resumed")
+                self._prestart_turn_id = None
+                self._prestart_producer = None
+                self._set_state("user_speaking", "speech_resumed")
+            else:
+                self.ep_resume_ticks = 0
+                self._drop_spec("speech_resumed")
             self.last_speech = t
             self.speech_ticks += 1
             self.gate = None  # an in-flight stop-check is stale once the user keeps talking
-            self._drop_spec("speech_resumed")
-            if self.state == "endpointing":
-                self.ep_pmax = 0.0
-                self._set_state("user_speaking", "speech_resumed")
             if t - self.utt_start + 1 > MAX_UTTERANCE_TICKS:
                 # Still talking past the longest training clip (12 s): keep listening and slide the window to the
                 # latest 12 s. (Ending the turn here made continued speech cancel every reply in a loop.)
                 self.utt_start = t - MAX_UTTERANCE_TICKS + 1
             return
+        self.ep_resume_ticks = 0
         silent = t - self.last_speech
         if self.state == "user_speaking":
             self._set_state("endpointing", "pause")
@@ -389,8 +441,15 @@ class LiveSession:
         # Context = utterance incl. the trailing silence seen so far (what training clips look like at <|speak|>).
         sc = self._score(self.utt_start, t, info)
         self.ep_pmax = max(self.ep_pmax, sc.p)
+        if (
+            self.anchor_coord.state.mode in ("anchor_producer", "dual_03b")
+            and self.turn_id is not None
+            and self._prestart_turn_id != self.turn_id
+        ):
+            self._prestart_turn_id = self.turn_id
+            self._start_async_producer(self.turn_id, sc)
         pol = self.engine.spec.get("policy") or {}
-        if silent >= SPEC_MIN_SILENT_TICKS and self.spec is None and sc.p >= SPEC_P:
+        if (not getattr(self.engine, "disable_speculative", False)) and silent >= SPEC_MIN_SILENT_TICKS and self.spec is None and sc.p >= SPEC_P:
             self._start_spec(sc)  # decode the reply now; audio is held until the turn end is confirmed
         if silent == 1 and pol.get("eou_s1") and sc.p >= pol["eou_s1"]:
             self._decide_end(t, "semantic", sc)  # model-specific: this head is calibrated at the 1st silent tick
@@ -401,7 +460,7 @@ class LiveSession:
                 # The turn overlapped Rush's own playback and the dual-channel [mic; tts_ref] turn head never
                 # believed a user turn ended: treat it as residual echo, not a request.
                 self._abandon(t, "echo_rejected", p_max=round(self.ep_pmax, 4))
-            elif pol.get("semantic", True) and self.ep_pmax < SILENCE_MIN_P:
+            elif pol.get("semantic", True) and self.ep_pmax < SILENCE_MIN_P and self.speech_ticks < SILENCE_NOISE_MAX_TICKS:
                 # Low-confidence silence fallback (e.g. desk noise / cough / breath): drop instead of babbling.
                 self._abandon(t, "low_p_silence", p_max=round(self.ep_pmax, 4))
             else:
@@ -447,20 +506,24 @@ class LiveSession:
             self._end_turn(t, cause, sc, transcript_done=not merged, known_text=text if (zh and not merged) else None)
 
     def _start_spec(self, sc) -> None:
+        if self.anchor_coord.state.mode in ("anchor_producer", "dual_03b"):
+            box = self._prestart_producer
+            if box is not None and box.get("turn_id") == self.turn_id and not box["done"].is_set():
+                return  # wait for background Producer brief before launching speculative decode
         interrupted = self.pending_interrupted
         r = Response(id="spec", source="speech", turn_id=self.turn_id, started_ms=self.now_ms(),
                      started_wall=time.perf_counter(), spec_utt_start=self.utt_start, text_mode=self._text_mode())
         self.spec = r
-        if self._web_route():
-            # transcribe now, in parallel with the draft: by the confirmed turn end (>= 3 ticks later) the text is
-            # ready, so tool routing costs no latency; the caption reuses it (the turn cache is consumed once)
-            r.transcript_job = lambda: self._emit_early_transcript(sc, r.turn_id, r)
-            threading.Thread(target=self._early_transcribe, args=(r, sc), daemon=True).start()
-        else:
-            r.transcript_job = lambda: self._emit_transcript(sc, r.turn_id, r)
+        if not getattr(self.engine, "disable_bg_transcript", False):
+            if self._web_route():
+                r.transcript_job = lambda: self._emit_early_transcript(sc, r.turn_id, r)
+                threading.Thread(target=self._early_transcribe, args=(r, sc), daemon=True).start()
+            else:
+                r.transcript_job = lambda: self._emit_transcript(sc, r.turn_id, r)
         self.trace("spec_start", {"turn_id": self.turn_id, "p_speak": round(sc.p, 4), "context_ticks": sc.k})
         self._launch(r, lambda: self.engine.answer(sc.h, sc.k, interrupted_text=interrupted, cfg=self.decode_cfg,
-                                                   cancel=r.cancel, instructions=self.cfg.get("instructions") or ""))
+                                                   cancel=r.cancel, instructions=self._speech_instructions(r),
+                                                   **self._async_v3_speech_args(r, early_transcript=self._web_route())))
 
     def _drop_spec(self, why: str) -> None:
         if self.spec is not None:
@@ -489,6 +552,9 @@ class LiveSession:
         self.prev_turn = {"utt_start": self.utt_start, "turn_id": turn_id, "end_ms": self.now_ms(),
                           "speech_ticks": self.speech_ticks}
         spec = self.spec
+        if spec is not None and self.anchor_coord.state.mode in ("anchor_producer", "dual_03b") and not spec.producer_hit:
+            self._drop_spec("producer_ready")
+            spec = None
         if spec is not None and spec.spec_utt_start == self.utt_start and not spec.cancel.is_set():
             if self._web_route() and not known_text and not spec.early_done.is_set():
                 # tools on but the zh transcript is still decoding (0.8B under load: up to ~2 s): hold the draft's
@@ -513,12 +579,34 @@ class LiveSession:
             return
         self._drop_spec("context_changed")
 
+        if self._tools_on():
+            if known_text:
+                if language_of(known_text) == "zh" and needs_web(known_text):
+                    self._web_turn(turn_id, known_text, cause)
+                    return
+            else:
+                r = Response(id="spec", source="speech", turn_id=turn_id, started_ms=self.now_ms(),
+                             started_wall=time.perf_counter(), spec_utt_start=self.utt_start,
+                             text_mode=self._text_mode())
+                if not transcript_done and not getattr(self.engine, "disable_bg_transcript", False):
+                    r.transcript_job = lambda: self._emit_early_transcript(sc, turn_id, r)
+                    threading.Thread(target=self._early_transcribe, args=(r, sc), daemon=True).start()
+                self.pending = (r, turn_id, cause, sc, transcript_done)
+                self._set_state("thinking", cause)
+                self._launch(r, lambda: self.engine.answer(sc.h, sc.k, interrupted_text=interrupted,
+                                                           cfg=self.decode_cfg, cancel=r.cancel,
+                                                           instructions=self._speech_instructions(r),
+                                                           **self._async_v3_speech_args(r, early_transcript=True)))
+                threading.Thread(target=self._await_transcript, args=(self.pending,), daemon=True).start()
+                return
+
         def gen():
             return self.engine.answer(sc.h, sc.k, interrupted_text=interrupted, cfg=self.decode_cfg, cancel=resp.cancel,
-                                      instructions=self.cfg.get("instructions") or "")
+                                      instructions=self._speech_instructions(resp),
+                                      **self._async_v3_speech_args(resp, early_transcript=False))
 
         resp = self._new_response("speech", turn_id)
-        if not transcript_done:
+        if not transcript_done and not getattr(self.engine, "disable_bg_transcript", False):
             resp.transcript_job = lambda: self._emit_transcript(sc, turn_id, resp)
         self._set_state("thinking", cause)
         self._launch(resp, gen)
@@ -551,6 +639,8 @@ class LiveSession:
     def _web_route(self) -> bool:
         """Route zh questions that need fresh facts (天气/新闻/股市/搜一下…) even without a key: Rush then says how to
         turn web search on, instead of the model inventing results (「我已搜索到相关信息」, app session 2026-11-30)."""
+        if getattr(self.engine, "disable_cloud_tools", False):
+            return False
         return bool(self.tools is not None and self.cfg["rush"]["tools"]["web_search"])
 
     def _web_turn(self, turn_id: str, text: str, cause: str) -> None:
@@ -575,6 +665,8 @@ class LiveSession:
         """Everything measured about one reply so far (also for replies that were cut short)."""
         st = r.stop
         n = st.n_tokens if (st and st.n_tokens) else r.n_tokens
+        if len(r.decoded.strip()) >= 4 and n <= max(2, len(r.decoded.strip()) // 4):
+            n = max(n, len(r.decoded.strip()))
         # generation speed = tokens after the first / time between first and last token, minus the draft's pause for
         # the turn end. Prefill (reading the utterance) is not decoding: it shows up in first_token_ms instead.
         dec = None
@@ -585,7 +677,7 @@ class LiveSession:
                 "first_token_ms": rd(r.first_token_ms), "first_text_ms": rd(r.first_text_ms),
                 "first_audio_ms": rd(r.first_audio_ms), "tts_ttfb_ms": rd(r.tts_ttfb_ms), "spec_lead_ms": rd(r.spec_lead_ms),
                 "tokens": n, "chars": len(r.decoded), "decode_ms": rd(dec),
-                "decode_tps": round((r.n_tokens - 1) / (dec / 1000.0), 1) if (dec and r.source in ("speech", "text")) else None,
+                "decode_tps": round((n - 1) / (dec / 1000.0), 1) if (dec and n >= 2 and r.source in ("speech", "text")) else None,
                 "total_ms": rd((time.perf_counter() - r.started_wall) * 1000.0)}
 
     def _await_transcript(self, pending) -> None:
@@ -633,6 +725,9 @@ class LiveSession:
         ok = bool(text) and language_of(text) == "zh"
         self.trace("transcript", {"turn_id": turn_id, "text": text, "accepted": ok, "source": "turn adapter ASR mode"})
         if ok:
+            self.anchor_coord.state.history.append({"role": "user", "content": text})
+            if len(self.anchor_coord.state.history) > 48:
+                self.anchor_coord.state.history = self.anchor_coord.state.history[-48:]
             self.emit({"type": "session.input_transcript.delta", "delta": text, "turn_id": turn_id,
                        "start_ms": sc.lo * TICK_MS, "end_ms": (sc.hi + 1) * TICK_MS})
 
@@ -683,6 +778,9 @@ class LiveSession:
         ok = bool(text) and language_of(text) == "zh"
         self.trace("transcript", {"turn_id": turn_id, "text": text, "accepted": ok, "source": "turn adapter ASR mode"})
         if ok:
+            self.anchor_coord.state.history.append({"role": "user", "content": text})
+            if len(self.anchor_coord.state.history) > 48:
+                self.anchor_coord.state.history = self.anchor_coord.state.history[-48:]
             self.emit({"type": "session.input_transcript.delta", "delta": text, "turn_id": turn_id,
                        "start_ms": sc.lo * TICK_MS, "end_ms": (sc.hi + 1) * TICK_MS})
 
@@ -769,6 +867,8 @@ class LiveSession:
         self.ov_onset, self.ov_ticks = None, 0
 
     def _barge_in(self, onset: int, t: int, kind: str, coherence: Optional[float] = None) -> None:
+        if kind == "barge_in":
+            self.pacing_director.record_barge_in()
         r = self.resp
         now = self.now_ms()
         if r is None:
@@ -786,6 +886,7 @@ class LiveSession:
             self._cancel_response(r, kind)
         self.emit({"type": "rush.interrupt", "kind": kind, "at_ms": round(now), "onset_ms": onset * TICK_MS,
                    "reaction_ms": round(now - onset * TICK_MS), "response_id": r.id if r else None, "merge": merge,
+                   "spoken_text": spoken,
                    "coherence": None if coherence is None else round(coherence, 3)})
         if r:
             self.emit({"type": "rush.response", "phase": "interrupted", "response_id": r.id, "at_ms": round(now),
@@ -812,8 +913,14 @@ class LiveSession:
     def _split_spoken(self, r: Response, cut_ms: float):
         spoken, unspoken = [], []
         for s in r.segments:
-            if s.start_ms is None or s.start_ms >= cut_ms:
+            if s.start_ms is None:
                 unspoken.append(s.text)
+            elif s.start_ms >= cut_ms:
+                if s.pos > 0 and len(s.pcm) > 0:
+                    n = max(1, int(round(len(s.text) * min(1.0, s.pos / len(s.pcm)))))
+                    spoken.append(s.text[:n]); unspoken.append(s.text[n:])
+                else:
+                    unspoken.append(s.text)
             elif s.end_ms is not None and s.end_ms <= cut_ms:
                 spoken.append(s.text)
             else:
@@ -844,11 +951,19 @@ class LiveSession:
             r = Response(id=f"resp_{self.resp_seq}", source=source, turn_id=turn_id, started_ms=self.now_ms(),
                          started_wall=time.perf_counter(), text_mode=self._text_mode())
             r.confirmed.set()
+        p = self.anchor_coord.profile
+        r.anchor_scale = r.anchor_scale or p.scale
+        r.hint_mode = r.hint_mode or p.hint_mode
+        r.persistent_kv = p.persistent_kv
         self.resp = r
         self.ov_onset, self.ov_ticks = None, 0
+        actual_mid = getattr(self.engine, "model_id", p.model_id)
         self.emit({"type": "rush.response", "phase": "started", "response_id": r.id, "turn_id": turn_id,
                    "at_ms": round(self.now_ms()), "source": source, "speculative": adopt is not None,
                    "mode": "text" if r.text_mode else "voice",
+                   "anchor_scale": p.scale, "model_id": actual_mid, "engine_class": type(self.engine).__name__,
+                   "anchor_mode": self.anchor_coord.state.mode, "hint_mode": p.hint_mode,
+                   "persistent_kv": p.persistent_kv, "producer_hit": r.producer_hit,
                    "decode": {"temperature": self.decode_cfg.temperature,
                               "repetition_penalty": self.decode_cfg.repetition_penalty,
                               "no_repeat_ngram": self.decode_cfg.no_repeat_ngram,
@@ -870,15 +985,248 @@ class LiveSession:
     def _launch(self, r: Response, gen_factory: Callable[[], Iterator[object]]) -> None:
         threading.Thread(target=self._run_response, args=(r, gen_factory), daemon=True, name=f"{self.id}-{r.id}").start()
 
+    def _inline_audio_args(self, r: Response) -> Dict[str, Any]:
+        req_v = str(self.cfg.get("voice") or "auto")
+        if r.text_mode or not hasattr(self.engine, "endpoint"):
+            return {}
+        if not (req_v in ("", "auto", "auto:qwen3", "auto:kokoro") or req_v.startswith("qwen3:") or req_v.startswith("kokoro:")):
+            return {}
+        return {
+            "stream_audio": True,
+            "tts_voice": req_v if (req_v.startswith("qwen3:") or req_v.startswith("kokoro:")) else "",
+            "tts_speed": float(self.cfg["rush"]["output"].get("speed", 1.0)),
+        }
+
+    def _start_async_producer(self, turn_id: str, sc) -> None:
+        """True async prestart at endpointing (~160-200ms pause) using real local rush-0.3b LLM."""
+        if self.anchor_coord.state.mode not in ("anchor_producer", "dual_03b"):
+            return
+        p = self.anchor_coord.profile
+        t0 = time.perf_counter()
+        self.anchor_coord.state.turn_idx += 1
+        tidx = self.anchor_coord.state.turn_idx
+        self.anchor_coord.state.producer_status = "prestarting"
+        prod_mid = self.anchor_coord.state.producer_backend or "async-v3-2b-mlx"
+        done_ev = threading.Event()
+        box: Dict[str, Any] = {"turn_id": turn_id, "done": done_ev, "t0": t0, "hint": "", "source": "chitchat",
+                               "parallel": [prod_mid], "pacing_cue": "", "latency_ms": 0.0}
+        self._prestart_producer = box
+        self.emit({"type": "rush.producer", "phase": "triggered", "response_id": "prestart",
+                   "turn_id": turn_id, "at_ms": round(self.now_ms()),
+                   "hint_mode": p.hint_mode, "anchor_scale": p.scale,
+                   "producer_model": prod_mid, "producer_backend": prod_mid})
+
+        def _worker():
+            try:
+                user_text = ""
+                if hasattr(self.engine, "endpoint"):
+                    try:
+                        user_text = self.engine.transcribe(sc.ts) or ""
+                    except Exception:
+                        user_text = ""
+                if not user_text:
+                    for h in reversed(self.anchor_coord.state.history):
+                        if h.get("role") == "user" and h.get("content"):
+                            user_text = str(h["content"])
+                            break
+                tool_calls: List[Dict[str, Any]] = []
+                if prod_mid == "pi-harness":
+                    aud_b64 = ""
+                    if hasattr(sc, "h") and hasattr(sc.h, "pcm") and len(sc.h.pcm):
+                        try:
+                            from .async_v3_engine import _pcm_to_wav_b64
+                            aud_b64 = _pcm_to_wav_b64(sc.h.pcm)
+                        except Exception:
+                            aud_b64 = ""
+                    src, plan, par, tool_calls = MultiProducerRouter.run_pi_harness_producer(
+                        user_text, self.anchor_coord.state.history, audio_b64=aud_b64
+                    )
+                else:
+                    prod_eng = self.producer_resolver(prod_mid) if self.producer_resolver else self.producer_engine
+                    if prod_eng is None:
+                        prod_eng = self.engine if not hasattr(self.engine, "endpoint") else None
+                    src, plan, par = MultiProducerRouter.run_llm_producer(
+                        user_text, self.anchor_coord.state.history, producer_engine=prod_eng
+                    )
+                pacing_cue = self.pacing_director.evaluate(user_text)
+                hint = format_producer_hint(plan, p, turn_idx=tidx)
+                if pacing_cue:
+                    hint = f"{hint}\nPacing: {pacing_cue}"
+                lat_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                box.update({"hint": hint, "source": src, "parallel": par, "pacing_cue": pacing_cue, "latency_ms": lat_ms, "tool_calls": tool_calls})
+                self.anchor_coord.state.last_producer_brief = hint
+                self.anchor_coord.state.producer_status = "ready"
+                self.obs_metrics["producer_ms_sum"] += lat_ms
+                self.obs_metrics["producer_count"] += 1
+                p_in = f"用户: {user_text[:60]} (历史 {len(self.anchor_coord.state.history) // 2} 轮)"
+                c_tool = next((t for t in tool_calls if t.get("badge")), None)
+                c_badge = str(c_tool.get("badge") or "") if c_tool else ""
+                c_ms = c_tool.get("latency_ms") if c_tool else None
+                c_actions = c_tool.get("action_lines") or [] if c_tool else []
+                self.emit({"type": "rush.producer", "phase": "ready", "response_id": "prestart",
+                           "turn_id": turn_id, "at_ms": round(self.now_ms()), "latency_ms": lat_ms,
+                           "hint_mode": p.hint_mode, "hint_preview": hint[:140],
+                           "producer_input": p_in, "producer_output": hint,
+                           "producer_model": prod_mid, "producer_source": src, "parallel_sources": par,
+                           "tool_calls": tool_calls, "consultant_badge": c_badge,
+                           "consultant_ms": c_ms, "action_lines": c_actions,
+                           "pacing_cue": pacing_cue, "lead_in_used": False, "leak_stripped": False})
+            finally:
+                done_ev.set()
+
+        threading.Thread(target=_worker, daemon=True, name=f"{self.id}-producer").start()
+
+    def _run_speech_producer(self, r: Response) -> str:
+        """Reuse prestarted real rush-0.3b Producer brief (with bounded late_hold) or run now if missed."""
+        if self.anchor_coord.state.mode not in ("anchor_producer", "dual_03b") or r._producer_done:
+            return ""
+        p = self.anchor_coord.profile
+        r._producer_done = True
+        r.anchor_scale = p.scale
+        r.hint_mode = p.hint_mode
+        r.persistent_kv = p.persistent_kv
+        box = self._prestart_producer
+        if box is not None and box.get("turn_id") == r.turn_id:
+            done_ev: threading.Event = box["done"]
+            wait_s = 2.5 if self.anchor_coord.state.producer_backend == "pi-harness" else 0.6
+            if not done_ev.is_set():
+                t_wait = time.perf_counter()
+                done_ev.wait(wait_s)
+                held_ms = (time.perf_counter() - t_wait) * 1000.0
+                if held_ms > 10.0:
+                    self.emit({"type": "rush.producer", "phase": "late_hold", "response_id": r.id,
+                               "turn_id": r.turn_id, "at_ms": round(self.now_ms()),
+                               "latency_ms": round(held_ms, 1), "hint_mode": p.hint_mode,
+                               "producer_model": self.anchor_coord.state.producer_backend or "async-v3-2b-mlx"})
+            r.producer_hit = bool(box.get("hint"))
+            r.lead_in_used = bool(r.id == "spec" or r.spec_utt_start is not None)
+            self.anchor_coord.state.producer_status = "idle"
+            return str(box.get("hint") or "")
+        # Fallback if no endpointing prestart occurred
+        t0 = time.perf_counter()
+        self.anchor_coord.state.turn_idx += 1
+        self.anchor_coord.state.producer_status = "prestarting"
+        self.emit({"type": "rush.producer", "phase": "triggered", "response_id": r.id,
+                   "turn_id": r.turn_id, "at_ms": round(self.now_ms()),
+                   "hint_mode": p.hint_mode, "anchor_scale": p.scale,
+                   "producer_model": "rush-0.3b", "producer_backend": self.anchor_coord.state.producer_backend})
+        latest_user = ""
+        for h in reversed(self.anchor_coord.state.history):
+            if h.get("role") == "user" and h.get("content"):
+                latest_user = str(h["content"])
+                break
+        prod_mid = self.anchor_coord.state.producer_backend or "async-v3-2b-mlx"
+        tool_calls: List[Dict[str, Any]] = []
+        if prod_mid == "pi-harness":
+            producer_source, plan, parallel_sources, tool_calls = MultiProducerRouter.run_pi_harness_producer(
+                latest_user, self.anchor_coord.state.history
+            )
+        else:
+            prod_eng = self.producer_resolver(prod_mid) if self.producer_resolver else self.producer_engine
+            if prod_eng is None:
+                prod_eng = self.engine if not hasattr(self.engine, "endpoint") else None
+            producer_source, plan, parallel_sources = MultiProducerRouter.run_llm_producer(
+                latest_user, self.anchor_coord.state.history, producer_engine=prod_eng
+            )
+        pacing_cue = self.pacing_director.evaluate(latest_user)
+        hint = format_producer_hint(plan, p, turn_idx=self.anchor_coord.state.turn_idx)
+        if pacing_cue:
+            hint = f"{hint}\nPacing: {pacing_cue}"
+        self.anchor_coord.state.last_producer_brief = hint
+        self.anchor_coord.state.producer_status = "ready"
+        lat_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        self.obs_metrics["producer_ms_sum"] += lat_ms
+        self.obs_metrics["producer_count"] += 1
+        r.producer_hit = True
+        r.lead_in_used = bool(r.id == "spec" or r.spec_utt_start is not None)
+        self.emit({"type": "rush.producer", "phase": "ready", "response_id": r.id,
+                   "turn_id": r.turn_id, "at_ms": round(self.now_ms()), "latency_ms": lat_ms,
+                   "hint_mode": p.hint_mode, "hint_preview": hint[:140],
+                   "producer_input": f"用户: {latest_user[:60]} (历史 {len(self.anchor_coord.state.history) // 2} 轮)",
+                   "producer_output": hint,
+                   "producer_model": prod_mid, "producer_source": producer_source, "parallel_sources": parallel_sources,
+                   "tool_calls": tool_calls,
+                   "pacing_cue": pacing_cue, "lead_in_used": r.lead_in_used, "leak_stripped": False})
+        self.anchor_coord.state.producer_status = "idle"
+        return hint
+
+    def _speech_instructions(self, r: Response) -> str:
+        base = (self.cfg.get("instructions") or "").strip()
+        if hasattr(self.engine, "endpoint"):
+            return base
+        hint = self._run_speech_producer(r)
+        hist = self.anchor_coord.state.history[-4:]
+        mem = "；".join(
+            f"{'用户' if m.get('role') == 'user' else '你'}：{str(m.get('content', ''))[:40]}"
+            for m in hist if m.get("content")
+        )
+        parts = [p for p in (base, f"最近对话：{mem}" if mem else "", hint) if p]
+        return "\n".join(parts)
+
+    def _async_v3_speech_args(self, r: Response, early_transcript: bool = False) -> Dict[str, Any]:
+        if not hasattr(self.engine, "endpoint"):
+            return {}
+        args = self._inline_audio_args(r)
+        args["early_transcript"] = bool(early_transcript)
+        hint = self._run_speech_producer(r)
+        if hint:
+            args["producer_hint"] = hint
+        return args
+
     def _run_response(self, r: Response, gen_factory: Callable[[], Iterator[object]]) -> None:
         deltas: "queue.Queue" = queue.Queue()
+        hidden_q: "queue.Queue" = queue.Queue()
+        inline_segs: Dict[int, Segment] = {}
+        inline_mode = threading.Event()
+        inline_decided = threading.Event()
 
         def decoder():
+            used_inline = False
             try:
                 for ev in gen_factory():
                     if r.cancel.is_set():
                         break
+                    if isinstance(ev, AudioDelta):
+                        if not used_inline:
+                            used_inline = True
+                            r.inline_qwen3 = str(self.cfg.get("voice") or "").startswith("qwen3:")
+                            inline_mode.set()
+                            inline_decided.set()
+                        if ev.text:
+                            cleaned = sanitize_anchor_output(ev.text)
+                            if cleaned != ev.text:
+                                r.leak_stripped = True
+                            if not cleaned:
+                                continue
+                            seg = Segment(text=cleaned, pcm=np.zeros(0, dtype=np.int16))
+                            with self.lock:
+                                if r.cancel.is_set():
+                                    break
+                                r.voice = "Vivian (Qwen3-TTS)" if r.inline_qwen3 else "Kokoro-82M-zh (中英双语极速)"
+                                r.segments.append(seg)
+                                if r.confirmed.is_set():
+                                    self.out_q.append(seg)
+                                else:
+                                    r.held.append(seg)
+                            inline_segs[ev.clause_idx] = seg
+                        elif ev.pcm is not None and ev.clause_idx in inline_segs:
+                            pcm = ev.pcm
+                            if ev.sr != self.rate and len(pcm):
+                                g = int(np.gcd(ev.sr, self.rate))
+                                f32 = resample_poly(pcm.astype(np.float32) / 32768.0, self.rate // g, ev.sr // g)
+                                pcm = np.clip(f32 * 32768.0, -32768, 32767).astype(np.int16)
+                            seg = inline_segs[ev.clause_idx]
+                            with self.lock:
+                                if r.tts_ttfb_ms is None:
+                                    r.tts_ttfb_ms = (time.perf_counter() - (r.first_token_wall or r.started_wall)) * 1000.0
+                                seg.pcm = np.concatenate([seg.pcm, pcm])
+                        elif ev.done and ev.clause_idx in inline_segs:
+                            with self.lock:
+                                inline_segs[ev.clause_idx].done = True
+                        continue
                     if isinstance(ev, Token):
+                        if not used_inline:
+                            inline_decided.set()
                         r.n_tokens += 1
                         r.last_token_wall = time.perf_counter()
                         if r.pause_pending_ms:  # this token came after the draft's pause: the pause was mid-reply
@@ -892,6 +1240,8 @@ class LiveSession:
                                     self.emit({"type": "rush.response", "phase": "first_token", "response_id": r.id,
                                                "at_ms": round(self.now_ms()), "latency_ms": round(r.first_token_ms, 1)})
                         r.decoded += ev.delta
+                        if getattr(ev, "hidden_states_b64", "") and getattr(ev, "hidden_shape", None):
+                            hidden_q.put_nowait((ev.hidden_states_b64, ev.hidden_shape))
                         deltas.put(ev.delta)
                         if not r.confirmed.is_set() and _first_segment_ready(r.decoded):
                             # speculative draft: stop after the first speakable segment until the turn end is
@@ -913,12 +1263,30 @@ class LiveSession:
             except Exception as exc:
                 self.emit({"type": "error", "error": {"type": "server_error", "code": "decode_failed", "message": repr(exc)[:300]}})
             finally:
+                if used_inline:
+                    with self.lock:
+                        for seg in inline_segs.values():
+                            seg.done = True
+                inline_decided.set()
                 r.decode_done = True
                 deltas.put(None)
 
         threading.Thread(target=decoder, daemon=True).start()
         if r.text_mode:
             self._stream_text(r, deltas)
+            return
+
+        inline_decided.wait(timeout=15.0)
+        if inline_mode.is_set():
+            while True:
+                d = deltas.get()
+                if d is None:
+                    break
+            r.confirmed.wait()
+            with self.lock:
+                job, r.transcript_job = r.transcript_job, None
+            if job and not r.cancel.is_set():
+                threading.Thread(target=job, daemon=True).start()
             return
 
         def text_iter():
@@ -940,11 +1308,12 @@ class LiveSession:
 
         try:
             transcript_started = False
+            last_h_b64, last_h_shape = "", None
             for seg_text in segments(text_iter()):
                 if r.cancel.is_set():
                     return
                 lang = language_of(r.decoded or seg_text)
-                v = self.tts.pick_voice(lang, self.cfg["voice"])
+                v = self.tts.pick_voice(lang, self.cfg["voice"], offline_only=getattr(self.engine, "disable_cloud_tools", False))
                 r.voice = v["name"] if v else None
                 with self.lock:
                     if r.cancel.is_set():
@@ -956,8 +1325,21 @@ class LiveSession:
                     else:
                         r.held.append(seg)  # speculative: wait for the turn end to be confirmed
                 t_seg = time.perf_counter()
+                tts_speed = float(self.cfg["rush"]["output"].get("speed", 1.0))
+                while not hidden_q.empty():
+                    last_h_b64, last_h_shape = hidden_q.get_nowait()
+                seg_h_b64, seg_h_shape = last_h_b64, last_h_shape
                 try:
-                    for chunk in self.tts.stream(seg_text, v, cancel=r.cancel, rate_hz=self.rate, lang=lang):
+                    for chunk in self.tts.stream(
+                        seg_text,
+                        v,
+                        cancel=r.cancel,
+                        rate_hz=self.rate,
+                        lang=lang,
+                        speed=tts_speed,
+                        hidden_states_b64=seg_h_b64,
+                        hidden_shape=seg_h_shape,
+                    ):
                         if r.cancel.is_set():
                             return
                         with self.lock:
@@ -1021,11 +1403,38 @@ class LiveSession:
         r.finished = True
         st = r.stop
         audio_ms = sum(len(s.pcm) for s in r.segments) * 1000.0 / self.rate
+        clean_text = sanitize_anchor_output(r.decoded)
+        if clean_text != r.decoded:
+            r.leak_stripped = True
+            r.decoded = clean_text
+        if r.source in ("speech", "text", "tool") and clean_text.strip():
+            self.anchor_coord.state.history.append({"role": "assistant", "content": clean_text.strip()})
+            if len(self.anchor_coord.state.history) > 48:
+                self.anchor_coord.state.history = self.anchor_coord.state.history[-48:]
+        self.obs_metrics["turns"] += 1
+        if r.producer_hit:
+            self.obs_metrics["producer_hits"] += 1
+        if r.first_audio_ms is not None:
+            self.obs_metrics["ttfa_ms_sum"] += float(r.first_audio_ms)
+            self.obs_metrics["ttfa_count"] += 1
+        if r.tts_ttfb_ms is not None:
+            self.obs_metrics["tts_ttfb_ms_sum"] += float(r.tts_ttfb_ms)
+            self.obs_metrics["tts_ttfb_count"] += 1
+        p = self.anchor_coord.profile
+        m_done = self._reply_metrics(r)
+        n_tok = m_done["tokens"]
         self.emit({"type": "rush.response", "phase": "done", "response_id": r.id, "at_ms": round(self.now_ms()),
-                   "text": r.decoded, "tokens": st.n_tokens if st else 0,
-                   "decode_tps": self._reply_metrics(r)["decode_tps"],
+                   "text": r.decoded, "tokens": n_tok,
+                   "decode_tps": m_done["decode_tps"],
                    "audio_ms": round(audio_ms), "stop": st.reason if st else "unknown", "voice": r.voice,
-                   "route": r.route, "mode": "text" if r.text_mode else "voice", "metrics": self._reply_metrics(r)})
+                   "route": r.route, "mode": "text" if r.text_mode else "voice",
+                   "anchor_scale": r.anchor_scale or p.scale, "model_id": getattr(self.engine, "model_id", p.model_id),
+                   "engine_class": type(self.engine).__name__,
+                   "anchor_mode": self.anchor_coord.state.mode, "hint_mode": r.hint_mode or p.hint_mode,
+                   "persistent_kv": p.persistent_kv, "producer_hit": r.producer_hit,
+                   "anchor_input_brief": self.anchor_coord.state.last_producer_brief if r.producer_hit else "",
+                   "lead_in_used": r.lead_in_used, "leak_stripped": r.leak_stripped,
+                   "metrics": self._reply_metrics(r)})
         if self.resp is r:
             self.resp = None
             if self.state in ("speaking", "thinking"):
@@ -1055,6 +1464,7 @@ class LiveSession:
                     seg = self.out_q[0]
                     if seg.pos >= len(seg.pcm):
                         if seg.done:
+                            seg.end_ms = self.out_cursor_ms
                             self.out_q.popleft()  # finished (or empty after a failed synthesis)
                             continue
                         break  # streaming TTS has not delivered more audio yet
@@ -1068,8 +1478,8 @@ class LiveSession:
                                 r.first_audio_ms = (time.perf_counter() - r.started_wall) * 1000
                                 self.emit({"type": "rush.response", "phase": "first_audio", "response_id": r.id,
                                            "at_ms": round(now), "latency_ms": round(r.first_audio_ms, 1), "voice": r.voice,
-                                           "tts": {"engine": "volc" if (r.voice or "").endswith("(Doubao)") else "local",
-                                                   "transport": getattr(self.tts.volc, "transport", None) if (r.voice or "").endswith("(Doubao)") else None,
+                                           "tts": {"engine": "qwen3" if "(Qwen3-TTS)" in (r.voice or "") else ("volc" if (r.voice or "").endswith("(Doubao)") else "local"),
+                                                   "transport": "http" if "(Qwen3-TTS)" in (r.voice or "") else (getattr(self.tts.volc, "transport", None) if (r.voice or "").endswith("(Doubao)") else None),
                                                    "ttfb_ms": None if r.tts_ttfb_ms is None else round(r.tts_ttfb_ms, 1)}})
                                 self._set_state("speaking", "first_audio")
                     part = seg.pcm[seg.pos: seg.pos + chunk]
@@ -1088,14 +1498,153 @@ class LiveSession:
                         self.out_q.popleft()
 
     # ================================================================== client commands
+    def hot_swap_anchor(
+        self,
+        scale: Optional[str] = None,
+        mode: Optional[str] = None,
+        producer_backend: Optional[str] = None,
+        engine_resolver: Optional[Callable[[str], object]] = None,
+    ) -> dict:
+        """Hot-swap Anchor scale (0.3b/0.8b/2b/4b) or mode inside a live WS session without losing history."""
+        t0 = time.perf_counter()
+        err_ev = None
+        with self.lock:
+            target_scale = "0.3b" if (mode == "dual_03b" and not scale) else scale
+            if target_scale:
+                plugin = AnchorRegistry.get(target_scale)
+                if engine_resolver is not None and plugin.model_id != self.cfg.get("model"):
+                    new_eng = engine_resolver(plugin.model_id)
+                    if new_eng is None:
+                        err_ev = {
+                            "type": "error",
+                            "error": {
+                                "type": "server_error",
+                                "code": "model_not_available",
+                                "message": f"本地未下载或无法加载 {plugin.model_id}，已保持当前模型",
+                            },
+                        }
+                    else:
+                        self.anchor_coord.switch_anchor(target_scale)
+                        self.engine = new_eng  # type: ignore
+                        self.cfg["model"] = plugin.model_id
+                        if hasattr(new_eng, "_history") and self.anchor_coord.profile.persistent_kv:
+                            with getattr(new_eng, "_lock", threading.RLock()):
+                                new_eng._history = list(self.anchor_coord.state.history[-24:])
+                                if hasattr(new_eng, "_session_id"):
+                                    new_eng._session_id = f"rush_{uuid.uuid4().hex[:10]}"
+                else:
+                    self.anchor_coord.switch_anchor(target_scale)
+            if err_ev is None:
+                if mode == "dual_03b":
+                    self.anchor_coord.state.mode = "dual_03b"
+                    self.anchor_coord.state.producer_backend = "rush-0.3b"
+                else:
+                    if mode in ("single", "anchor_producer"):
+                        self.anchor_coord.state.mode = mode
+                    if producer_backend in ("pi-harness", "async-v3-2b-mlx", "rush-0.3b", "rule"):
+                        self.anchor_coord.state.producer_backend = producer_backend
+            p = self.anchor_coord.profile
+            if err_ev is None:
+                self.obs_metrics["hot_swaps"] += 1
+            swap_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            info = {
+                "type": "rush.anchor.updated",
+                "scale": p.scale,
+                "model_id": getattr(self.engine, "model_id", p.model_id),
+                "engine_class": type(self.engine).__name__,
+                "mode": self.anchor_coord.state.mode,
+                "producer_backend": self.anchor_coord.state.producer_backend,
+                "hint_mode": p.hint_mode,
+                "persistent_kv": p.persistent_kv,
+                "producer_status": self.anchor_coord.state.producer_status,
+                "history_turns": len(self.anchor_coord.state.history) // 2,
+                "swap_ms": swap_ms,
+            }
+        if err_ev is not None:
+            self.emit(err_ev)
+            self.emit(info)
+            return {**info, "error": "model_not_available"}
+        self.emit(info)
+        return info
+
+    def update_cartridges(self, cartridges: List[str], scale: Optional[str] = None) -> dict:
+        s = str(scale or self.anchor_coord.profile.scale).lower()
+        self.cartridge_composer.set_mounted(s, cartridges)
+        desc = self.cartridge_composer.describe(s)
+        ev = {"type": "rush.cartridge.updated", **desc}
+        self.emit(ev)
+        return ev
+
+    def set_autoscale(
+        self,
+        enabled: Optional[bool] = None,
+        simulate_low_power: Optional[bool] = None,
+        engine_resolver: Optional[Callable[[str], object]] = None,
+    ) -> dict:
+        if enabled is not None:
+            self.autoscale.enabled = bool(enabled)
+        if simulate_low_power is not None:
+            self.autoscale.simulate_low_power = bool(simulate_low_power)
+        target = self.autoscale.evaluate(self.anchor_coord.profile.scale)
+        if target is None and not self.autoscale.simulate_low_power and self.anchor_coord.profile.scale == "0.3b" and simulate_low_power is False:
+            target = "2b"
+        swapped = None
+        if target and target != self.anchor_coord.profile.scale:
+            swapped = self.hot_swap_anchor(scale=target, engine_resolver=engine_resolver)
+        ev = {
+            "type": "rush.autoscale.updated",
+            "enabled": self.autoscale.enabled,
+            "simulate_low_power": self.autoscale.simulate_low_power,
+            "pressure": self.autoscale.last_pressure,
+            "active_scale": self.anchor_coord.profile.scale,
+            "swapped": swapped is not None,
+        }
+        self.emit(ev)
+        return ev
+
     def text_turn(self, text: str) -> None:
         with self.lock:
             if self.resp is not None and not self.resp.finished:
                 self._barge_in(int(self.now_ms() // TICK_MS), int(self.now_ms() // TICK_MS), "cancel")
             r = self._new_response("text", None)
             self._set_state("thinking", "text")
-            self._launch(r, lambda: self.engine.text_answer(text, cfg=self.decode_cfg, cancel=r.cancel,
-                                                            instructions=self.cfg.get("instructions") or ""))
+            prompt_text = text
+            if self.anchor_coord.state.mode in ("anchor_producer", "dual_03b"):
+                self.anchor_coord.state.turn_idx += 1
+                self.anchor_coord.state.producer_status = "prestarting"
+                plan = default_local_producer(text, self.anchor_coord.state.history)
+                self.anchor_coord.state.producer_status = "ready"
+                hint = format_producer_hint(plan, self.anchor_coord.profile, turn_idx=self.anchor_coord.state.turn_idx)
+                self.anchor_coord.state.last_producer_brief = hint
+                prompt_text = f"{text}\n{hint}"
+                self.anchor_coord.state.producer_status = "idle"
+            self.anchor_coord.state.history.append({"role": "user", "content": text})
+
+            def _gen():
+                acc: List[str] = []
+                for ev in self.engine.text_answer(
+                    prompt_text,
+                    cfg=self.decode_cfg,
+                    cancel=r.cancel,
+                    instructions=self.cfg.get("instructions") or "",
+                    **self._inline_audio_args(r),
+                ):
+                    if isinstance(ev, Token):
+                        ev = Token(
+                            id=ev.id,
+                            delta=sanitize_anchor_output(ev.delta),
+                            hidden_states_b64=ev.hidden_states_b64,
+                            hidden_shape=ev.hidden_shape,
+                        )
+                        acc.append(ev.delta)
+                    elif isinstance(ev, AudioDelta) and ev.text:
+                        ev = AudioDelta(clause_idx=ev.clause_idx, text=sanitize_anchor_output(ev.text), pcm=ev.pcm, sr=ev.sr, done=ev.done)
+                    yield ev
+                reply_clean = sanitize_anchor_output("".join(acc))
+                if reply_clean:
+                    self.anchor_coord.state.history.append({"role": "assistant", "content": reply_clean})
+
+            self._launch(r, _gen)
 
     def commentary(self, content: str) -> None:
         with self.lock:

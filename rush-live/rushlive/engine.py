@@ -88,6 +88,8 @@ class TurnScore:
 class Token:
     id: int
     delta: str
+    hidden_states_b64: str = ""
+    hidden_shape: Optional[List[int]] = None
 
 
 @dataclass
