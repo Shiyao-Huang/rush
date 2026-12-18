@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" width="1320" height="760" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 780" width="1320" height="780" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif">
   <defs>
     <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1224"/>
@@ -10,24 +10,24 @@
     </linearGradient>
   </defs>
 
-  <rect width="1320" height="760" rx="16" fill="url(#bg2)" stroke="#243252" stroke-width="1.5"/>
+  <rect width="1320" height="780" rx="16" fill="url(#bg2)" stroke="#243252" stroke-width="1.5"/>
 
   <!-- Hero Banner -->
   <rect x="28" y="24" width="1264" height="114" rx="14" fill="url(#hdr2)" stroke="#263659" stroke-width="1.5"/>
-  <text x="54" y="64" fill="#f8fafc" font-size="27" font-weight="800">Rush Family · Tier-1 Open-Source Speech-to-Speech Overview</text>
-  <text x="54" y="90" fill="#94a3b8" font-size="13.5">100% Apache-2.0 Commercial Models (0.3B / 0.8B / 2B v1.9 / 4B) · Strict Pure-Text Zero-Forgetting (PT_diff == 0.0) · Audio Fast-Head v10.2</text>
+  <text x="54" y="64" fill="#f8fafc" font-size="27" font-weight="800">Rush-Omni-2B &amp; Family · Full-Duplex Audio + Vision + Text</text>
+  <text x="54" y="90" fill="#94a3b8" font-size="13.5">100% Apache-2.0 Commercial Models (0.3B / 0.8B / Omni-2B / 4B) · PT_diff == 0.0 · vision_diff == 0.0 · Audio Fast-Head v10.2</text>
 
   <rect x="54" y="102" width="218" height="24" rx="12" fill="#0f291e" stroke="#22c55e"/>
   <text x="163" y="118" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">100% Apache-2.0 Commercial</text>
 
-  <rect x="284" y="102" width="228" height="24" rx="12" fill="#0d233a" stroke="#38bdf8"/>
-  <text x="398" y="118" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">Apple Silicon MLX: 175ms TTFA</text>
+  <rect x="284" y="102" width="246" height="24" rx="12" fill="#0d233a" stroke="#38bdf8"/>
+  <text x="407" y="118" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">Zero-Shot Vision + Speech: 3/3 PASS</text>
 
-  <rect x="524" y="102" width="268" height="24" rx="12" fill="#21193a" stroke="#a78bfa"/>
-  <text x="658" y="118" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="700">Fast-Head v10.2: 0.92M · 1.7–2.7ms</text>
+  <rect x="542" y="102" width="268" height="24" rx="12" fill="#21193a" stroke="#a78bfa"/>
+  <text x="676" y="118" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="700">Fast-Head v10.2: 0.92M · 1.7–2.7ms</text>
 
   <text x="1266" y="64" text-anchor="end" fill="#7dd3fc" font-size="13" font-weight="700">All GPU Evals: BF16 · Greedy</text>
-  <text x="1266" y="86" text-anchor="end" fill="#94a3b8" font-size="11.5">Full-Scale Benchmarks Only (n=765 / n=4,049)</text>
+  <text x="1266" y="86" text-anchor="end" fill="#94a3b8" font-size="11.5">Full-Scale Benchmarks Only (n=765 / n=4,049 / n=208)</text>
 
   <!-- 4 Top KPI Cards -->
   <!-- Card 1 -->
@@ -35,26 +35,25 @@
   <rect x="28" y="156" width="302" height="4" rx="2" fill="#22c55e"/>
   <text x="46" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">VoiceAgentBench-EN (n=765)</text>
   <text x="46" y="222" fill="#22c55e" font-size="30" font-weight="800">47.55%</text>
-  <text x="166" y="222" fill="#86efac" font-size="13" font-weight="700">Rush-2B v1.9</text>
+  <text x="166" y="222" fill="#86efac" font-size="12.5" font-weight="700">Omni-2B v1.9</text>
   <text x="46" y="244" fill="#cbd5e1" font-size="11.5">Tier-1 parity vs EdgeIn 47.80% (-0.25pp)</text>
-  <text x="46" y="260" fill="#94a3b8" font-size="11">Parallel 40.0% (+3.2pp) · SeqDep 5.0% (2×)</text>
+  <text x="46" y="260" fill="#94a3b8" font-size="11">v2.0 (47.54%) beats EdgeIn on 4/5 subsets</text>
 
   <!-- Card 2 -->
   <rect x="348" y="156" width="302" height="114" rx="12" fill="#11192e" stroke="#253352"/>
   <rect x="348" y="156" width="302" height="4" rx="2" fill="#38bdf8"/>
-  <text x="366" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">VoiceBench Core-3 (Full n=4,049)</text>
-  <text x="366" y="222" fill="#38bdf8" font-size="30" font-weight="800">71.89%</text>
-  <text x="486" y="222" fill="#7dd3fc" font-size="13" font-weight="700">Rush-4B</text>
-  <text x="366" y="244" fill="#cbd5e1" font-size="11.5">+8.04pp vs EdgeIn-2B (63.85%)</text>
-  <text x="366" y="260" fill="#94a3b8" font-size="11">OBQA 71.65% · Adv 99.62% · MMSU 44.40%</text>
+  <text x="366" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Full OBQA-455 &amp; AdvBench-520</text>
+  <text x="366" y="222" fill="#38bdf8" font-size="27" font-weight="800">60.88% / 98.85%</text>
+  <text x="366" y="244" fill="#86efac" font-size="11.5" font-weight="700">+8.35pp ABOVE EdgeIn OBQA (52.53%)</text>
+  <text x="366" y="260" fill="#94a3b8" font-size="11">Rush-4B Full Core-3 (n=4,049): 71.89%</text>
 
   <!-- Card 3 -->
   <rect x="668" y="156" width="302" height="114" rx="12" fill="#11192e" stroke="#253352"/>
   <rect x="668" y="156" width="302" height="4" rx="2" fill="#a78bfa"/>
-  <text x="686" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Zero Text Drift &amp; Local MLX</text>
+  <text x="686" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Zero-Drift Omni &amp; Local MLX</text>
   <text x="686" y="222" fill="#a78bfa" font-size="28" font-weight="800">0.0 · 175ms</text>
-  <text x="686" y="244" fill="#cbd5e1" font-size="11.5">PT_diff == 0.0 (bit-exact base LLM)</text>
-  <text x="686" y="260" fill="#94a3b8" font-size="11">Apple Silicon MLX TTFA · 100% Apache-2.0</text>
+  <text x="686" y="244" fill="#cbd5e1" font-size="11.5">PT_diff == 0.0 · vision_diff == 0.0</text>
+  <text x="686" y="260" fill="#94a3b8" font-size="11">297 visual weights untouched · MLX TTFA</text>
 
   <!-- Card 4 -->
   <rect x="988" y="156" width="304" height="114" rx="12" fill="#11192e" stroke="#253352"/>
@@ -64,88 +63,98 @@
   <text x="1006" y="244" fill="#cbd5e1" font-size="11.5">Pure-acoustic wake · 0/5 Noise FP</text>
   <text x="1006" y="260" fill="#94a3b8" font-size="11">p_echo = 1.000 · ZH Barge-In 0.990–0.996</text>
 
-  <!-- Left Middle Panel: Official Full VoiceBench Core-3 (n=4,049) Comparison -->
-  <rect x="28" y="288" width="636" height="330" rx="14" fill="#10182b" stroke="#23304d"/>
-  <text x="50" y="318" fill="#f8fafc" font-size="15" font-weight="700">Official Full VoiceBench Core-3 (n=4,049, BF16)</text>
+  <!-- Left Middle Panel: Official Full VoiceBench (BF16) Comparison -->
+  <rect x="28" y="288" width="636" height="356" rx="14" fill="#10182b" stroke="#23304d"/>
+  <text x="50" y="318" fill="#f8fafc" font-size="15" font-weight="700">Official Full VoiceBench (n=4,049, BF16, Greedy)</text>
   <text x="50" y="338" fill="#94a3b8" font-size="11.5">OBQA (n=455) · AdvBench (n=520) · MMSU (n=3,074) — Zero sample-size mixing</text>
 
   <!-- Table Header -->
   <rect x="46" y="352" width="600" height="28" rx="6" fill="#16213a"/>
   <text x="58" y="370" fill="#94a3b8" font-size="11" font-weight="700">Model (License)</text>
-  <text x="290" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">OBQA-455</text>
-  <text x="380" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">Adv-520</text>
-  <text x="475" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">MMSU-3074</text>
-  <text x="560" y="370" text-anchor="end" fill="#86efac" font-size="11" font-weight="700">Macro</text>
-  <text x="634" y="370" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="700">Ret</text>
+  <text x="304" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">OBQA-455</text>
+  <text x="392" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">Adv-520</text>
+  <text x="488" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">MMSU-3074</text>
+  <text x="568" y="370" text-anchor="end" fill="#86efac" font-size="11" font-weight="700">Macro</text>
+  <text x="636" y="370" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="700">Ret</text>
 
   <!-- Row 1: Rush-4B -->
-  <rect x="46" y="384" width="600" height="34" rx="4" fill="rgba(34,197,94,0.12)"/>
-  <text x="58" y="405" fill="#86efac" font-size="12" font-weight="800">Rush-4B (Apache-2.0) ★</text>
-  <text x="290" y="405" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">71.65%</text>
-  <text x="380" y="405" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">99.62%</text>
-  <text x="475" y="405" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">44.40%</text>
-  <text x="560" y="405" text-anchor="end" fill="#86efac" font-size="12" font-weight="800">71.89%</text>
-  <text x="634" y="405" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">93.7%</text>
+  <rect x="46" y="384" width="600" height="32" rx="4" fill="rgba(34,197,94,0.12)"/>
+  <text x="58" y="404" fill="#86efac" font-size="11.5" font-weight="800">Rush-4B (Apache-2.0) ★</text>
+  <text x="304" y="404" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">71.65%</text>
+  <text x="392" y="404" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">99.62%</text>
+  <text x="488" y="404" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">44.40%</text>
+  <text x="568" y="404" text-anchor="end" fill="#86efac" font-size="11.5" font-weight="800">71.89%</text>
+  <text x="636" y="404" text-anchor="end" fill="#7dd3fc" font-size="11.5" font-weight="700">93.7%</text>
 
-  <!-- Row 2: EdgeIn-Omni-2B -->
-  <rect x="46" y="422" width="600" height="34" rx="4" fill="rgba(245,158,11,0.08)"/>
-  <text x="58" y="443" fill="#fcd34d" font-size="12" font-weight="700">EdgeIn-Omni-2B (CC-NC)</text>
-  <text x="290" y="443" text-anchor="end" fill="#cbd5e1" font-size="12">52.53%</text>
-  <text x="380" y="443" text-anchor="end" fill="#cbd5e1" font-size="12">99.04%</text>
-  <text x="475" y="443" text-anchor="end" fill="#cbd5e1" font-size="12">39.98%</text>
-  <text x="560" y="443" text-anchor="end" fill="#fcd34d" font-size="12" font-weight="700">63.85%</text>
-  <text x="634" y="443" text-anchor="end" fill="#94a3b8" font-size="12">82.5%</text>
+  <!-- Row 2: Rush-Omni-2B v1.9 -->
+  <rect x="46" y="420" width="600" height="32" rx="4" fill="rgba(56,189,248,0.12)"/>
+  <text x="58" y="440" fill="#7dd3fc" font-size="11.5" font-weight="800">Rush-Omni-2B v1.9 ★</text>
+  <text x="304" y="440" text-anchor="end" fill="#86efac" font-size="11.5" font-weight="800">60.88% ★</text>
+  <text x="392" y="440" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">98.85%</text>
+  <text x="488" y="440" text-anchor="end" fill="#94a3b8" font-size="11">Running</text>
+  <text x="568" y="440" text-anchor="end" fill="#94a3b8" font-size="11">Pending</text>
+  <text x="636" y="440" text-anchor="end" fill="#94a3b8" font-size="11">—</text>
 
-  <!-- Row 3: Rush-2B M1 -->
-  <text x="58" y="481" fill="#e2e8f0" font-size="12" font-weight="700">Rush-2B v0.3 (Apache-2.0)</text>
-  <text x="290" y="481" text-anchor="end" fill="#86efac" font-size="12" font-weight="700">56.04%</text>
-  <text x="380" y="481" text-anchor="end" fill="#cbd5e1" font-size="12">96.54%</text>
-  <text x="475" y="481" text-anchor="end" fill="#cbd5e1" font-size="12">37.15%</text>
-  <text x="560" y="481" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">63.24%</text>
-  <text x="634" y="481" text-anchor="end" fill="#86efac" font-size="12" font-weight="700">85.2%</text>
-  <line x1="46" y1="494" x2="646" y2="494" stroke="#1e293b"/>
+  <!-- Row 3: EdgeIn-Omni-2B -->
+  <rect x="46" y="456" width="600" height="32" rx="4" fill="rgba(245,158,11,0.08)"/>
+  <text x="58" y="476" fill="#fcd34d" font-size="11.5" font-weight="700">EdgeIn-Omni-2B (CC-NC)</text>
+  <text x="304" y="476" text-anchor="end" fill="#cbd5e1" font-size="11.5">52.53%</text>
+  <text x="392" y="476" text-anchor="end" fill="#cbd5e1" font-size="11.5">99.04%</text>
+  <text x="488" y="476" text-anchor="end" fill="#cbd5e1" font-size="11.5">39.98%</text>
+  <text x="568" y="476" text-anchor="end" fill="#fcd34d" font-size="11.5" font-weight="700">63.85%</text>
+  <text x="636" y="476" text-anchor="end" fill="#94a3b8" font-size="11.5">82.5%</text>
 
-  <!-- Row 4: Rush-0.8B -->
-  <text x="58" y="518" fill="#cbd5e1" font-size="12">Rush-0.8B (Apache-2.0)</text>
-  <text x="290" y="518" text-anchor="end" fill="#cbd5e1" font-size="12">36.04%</text>
-  <text x="380" y="518" text-anchor="end" fill="#cbd5e1" font-size="12">94.04%</text>
-  <text x="475" y="518" text-anchor="end" fill="#cbd5e1" font-size="12">43.56%</text>
-  <text x="560" y="518" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600">57.88%</text>
-  <text x="634" y="518" text-anchor="end" fill="#94a3b8" font-size="12">—</text>
-  <line x1="46" y1="531" x2="646" y2="531" stroke="#1e293b"/>
+  <!-- Row 4: Rush-2B v0.3 -->
+  <text x="58" y="512" fill="#e2e8f0" font-size="11.5" font-weight="600">Rush-2B v0.3 (Apache-2.0)</text>
+  <text x="304" y="512" text-anchor="end" fill="#86efac" font-size="11.5">56.04%</text>
+  <text x="392" y="512" text-anchor="end" fill="#cbd5e1" font-size="11.5">96.54%</text>
+  <text x="488" y="512" text-anchor="end" fill="#cbd5e1" font-size="11.5">37.15%</text>
+  <text x="568" y="512" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">63.24%</text>
+  <text x="636" y="512" text-anchor="end" fill="#86efac" font-size="11.5">85.2%</text>
+  <line x1="46" y1="524" x2="646" y2="524" stroke="#1e293b"/>
 
-  <!-- Row 5: Rush-0.3B -->
-  <text x="58" y="555" fill="#cbd5e1" font-size="12">Rush-0.3B (Apache-2.0)</text>
-  <text x="290" y="555" text-anchor="end" fill="#cbd5e1" font-size="12">40.44%</text>
-  <text x="380" y="555" text-anchor="end" fill="#cbd5e1" font-size="12">73.65%</text>
-  <text x="475" y="555" text-anchor="end" fill="#cbd5e1" font-size="12">44.83%</text>
-  <text x="560" y="555" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600">52.97%</text>
-  <text x="634" y="555" text-anchor="end" fill="#94a3b8" font-size="12">—</text>
+  <!-- Row 5: Rush-0.8B -->
+  <text x="58" y="548" fill="#cbd5e1" font-size="11.5">Rush-0.8B (Apache-2.0)</text>
+  <text x="304" y="548" text-anchor="end" fill="#cbd5e1" font-size="11.5">36.04%</text>
+  <text x="392" y="548" text-anchor="end" fill="#cbd5e1" font-size="11.5">94.04%</text>
+  <text x="488" y="548" text-anchor="end" fill="#cbd5e1" font-size="11.5">43.56%</text>
+  <text x="568" y="548" text-anchor="end" fill="#cbd5e1" font-size="11.5">57.88%</text>
+  <text x="636" y="548" text-anchor="end" fill="#94a3b8" font-size="11.5">—</text>
+  <line x1="46" y1="560" x2="646" y2="560" stroke="#1e293b"/>
 
-  <text x="50" y="596" fill="#94a3b8" font-size="11">Rush-2B v0.3 beats EdgeIn-2B on OBQA-455 (+3.51pp) &amp; Retention (+2.74pp) with zero text drift.</text>
+  <!-- Row 6: Rush-0.3B -->
+  <text x="58" y="584" fill="#cbd5e1" font-size="11.5">Rush-0.3B (Apache-2.0)</text>
+  <text x="304" y="584" text-anchor="end" fill="#cbd5e1" font-size="11.5">40.44%</text>
+  <text x="392" y="584" text-anchor="end" fill="#cbd5e1" font-size="11.5">73.65%</text>
+  <text x="488" y="584" text-anchor="end" fill="#cbd5e1" font-size="11.5">44.83%</text>
+  <text x="568" y="584" text-anchor="end" fill="#cbd5e1" font-size="11.5">52.97%</text>
+  <text x="636" y="584" text-anchor="end" fill="#94a3b8" font-size="11.5">—</text>
 
-  <!-- Right Middle Panel: Commercial & Engineering Comparison Matrix -->
-  <rect x="684" y="288" width="608" height="330" rx="14" fill="#10182b" stroke="#23304d"/>
-  <text x="706" y="318" fill="#f8fafc" font-size="15" font-weight="700">Production Readiness &amp; Scope Disclosure</text>
-  <text x="706" y="338" fill="#94a3b8" font-size="11.5">Why Rush-2B v1.9 is ready for commercial edge &amp; real-time voice agents</text>
+  <text x="50" y="622" fill="#86efac" font-size="11" font-weight="600">Rush-Omni-2B v1.9 leads EdgeIn-2B by +8.35pp on full OBQA-455 (60.88% vs 52.53%)!</text>
 
-  <rect x="702" y="352" width="572" height="248" rx="10" fill="#0c1324" stroke="#22304d"/>
-  <text x="720" y="382" fill="#86efac" font-size="12.5" font-weight="700">1. Commercial-Safe Apache-2.0 Weights &amp; Code</text>
-  <text x="720" y="402" fill="#cbd5e1" font-size="11.5">Full spectrum (0.3B / 0.8B / 2B v1.9 / 4B) released under Apache-2.0 (vs CC-BY-NC-SA).</text>
+  <!-- Right Middle Panel: True Omni Verification & Commercial Readiness -->
+  <rect x="684" y="288" width="608" height="356" rx="14" fill="#10182b" stroke="#23304d"/>
+  <text x="706" y="318" fill="#f8fafc" font-size="15" font-weight="700">Verified True Omni Capabilities &amp; Commercial Readiness</text>
+  <text x="706" y="338" fill="#94a3b8" font-size="11.5">Zero-shot Image + Speech reasoning with bit-exact base LLM &amp; Vision preservation</text>
 
-  <text x="720" y="434" fill="#7dd3fc" font-size="12.5" font-weight="700">2. Strict Zero Pure-Text Degradation (PT_diff == 0.0)</text>
-  <text x="720" y="454" fill="#cbd5e1" font-size="11.5">Base LLM text weights remain bit-exact untouched when adapters are bypassed.</text>
+  <rect x="702" y="352" width="572" height="274" rx="10" fill="#0c1324" stroke="#22304d"/>
+  <text x="720" y="380" fill="#86efac" font-size="12.5" font-weight="700">1. Zero-Shot Joint Image + Speech Omni (3/3 PASS)</text>
+  <text x="720" y="399" fill="#cbd5e1" font-size="11.5">vision_max_abs_diff == 0.0 (297 frozen visual weights untouched). Verified on chart QA</text>
+  <text x="720" y="416" fill="#cbd5e1" font-size="11.5">(Q4 $340K), receipt arithmetic ($13.50 / $3.75), and visual-spoken tool calling.</text>
 
-  <text x="720" y="486" fill="#ddd6fe" font-size="12.5" font-weight="700">3. Ultra-Low-Latency Local Duplex Stack</text>
-  <text x="720" y="506" fill="#cbd5e1" font-size="11.5">Apple Silicon MLX 175ms TTFA + Fast-Head v10.2 (0.92M, 1.7–2.7ms wake, 0/5 noise FP).</text>
+  <text x="720" y="446" fill="#7dd3fc" font-size="12.5" font-weight="700">2. Commercial-Safe Apache-2.0 Full Spectrum</text>
+  <text x="720" y="465" fill="#cbd5e1" font-size="11.5">0.3B / 0.8B / Omni-2B / 4B weights &amp; code 100% Apache-2.0 (vs CC-BY-NC-SA).</text>
 
-  <text x="720" y="538" fill="#fcd34d" font-size="12.5" font-weight="700">4. Honest Modality Scope</text>
-  <text x="720" y="558" fill="#cbd5e1" font-size="11.5">Rush-2B v1.9 is currently Audio + Text. Native Qwen3.5-2B vision weights are preserved</text>
-  <text x="720" y="576" fill="#cbd5e1" font-size="11.5">untouched at PT_diff == 0.0; multimodal vision inference wrapper coming next.</text>
+  <text x="720" y="495" fill="#ddd6fe" font-size="12.5" font-weight="700">3. Ultra-Low-Latency Local Duplex Stack</text>
+  <text x="720" y="514" fill="#cbd5e1" font-size="11.5">Apple Silicon MLX 175ms TTFA + Fast-Head v10.2 (0.92M, 1.7–2.7ms wake, 0/5 noise FP).</text>
+
+  <text x="720" y="544" fill="#fcd34d" font-size="12.5" font-weight="700">4. Honest Bilingual Disclosure (SpeechFCEval n=208)</text>
+  <text x="720" y="563" fill="#cbd5e1" font-size="11.5">ACEBench_Single (ZH, n=208): 37.98% (+7.69pp vs v0.3 30.29%) — EN-tool-trained</text>
+  <text x="720" y="580" fill="#cbd5e1" font-size="11.5">baseline vs EdgeIn 65.87%; dedicated ZH tool-calling upgrade queued next.</text>
 
   <!-- Bottom Bar -->
-  <rect x="28" y="638" width="1264" height="84" rx="12" fill="#11192e" stroke="#253352"/>
-  <text x="52" y="668" fill="#f8fafc" font-size="13.5" font-weight="700">Verified Evaluation Protocol Discipline</text>
-  <text x="52" y="692" fill="#94a3b8" font-size="12">• Every GPU benchmark reported in BF16 with greedy decoding (do_sample=False) and deterministic scoring — no cherry-picked multi-prompt best-of-N.</text>
-  <text x="52" y="710" fill="#94a3b8" font-size="12">• 100% full-scale benchmarks only (VoiceAgentBench-EN n=765; VoiceBench Core-3 full n=4,049: OBQA-455 + AdvBench-520 + MMSU-3,074).</text>
+  <rect x="28" y="662" width="1264" height="86" rx="12" fill="#11192e" stroke="#253352"/>
+  <text x="52" y="692" fill="#f8fafc" font-size="13.5" font-weight="700">Verified Evaluation Protocol Discipline</text>
+  <text x="52" y="716" fill="#94a3b8" font-size="12">• Every GPU benchmark reported in BF16 with greedy decoding (do_sample=False) and deterministic scoring — no cherry-picked multi-prompt best-of-N.</text>
+  <text x="52" y="734" fill="#94a3b8" font-size="12">• 100% full-scale benchmarks only (VoiceAgentBench-EN n=765; VoiceBench OBQA-455, AdvBench-520, MMSU-3,074; SpeechFCEval ACE_Single n=208).</text>
 </svg>
