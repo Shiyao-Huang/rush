@@ -51,6 +51,17 @@
   <img src="assets/rush_2b_v03_model_card.svg" alt="Rush-2B v0.3.0 audited model card summary" width="900"/>
 </p>
 
+### Rush-Omni-2B server (Audio + Vision + Text)
+
+[`rush_2b/serve_rush_omni_2b.py`](rush_2b/serve_rush_omni_2b.py) is an OpenAI-compatible server (`GET /health`, `POST /v1/chat/completions`) on CUDA/BF16. Message content parts may be `text`, `image` / `image_url` (data URI, local path, or base64) and `input_audio` (base64 WAV). Text-only and image+text requests run with the audio adapters disabled; requests containing audio run the speech path, and image + speech are handled in one forward pass.
+
+```bash
+huggingface-cli download swmt/Rush-2B --local-dir ./Rush-2B
+python3 rush_2b/serve_rush_omni_2b.py --ckpt-dir ./Rush-2B/adapter --port 8015
+```
+
+`--ckpt-dir` must be the directory that directly contains `audio_lora/`, `llm_lora/` and `connector.safetensors` (`adapter/` in the downloaded repo). Current limitation: the server imports `rush_audio_frontend` (`Qwen3ASR125HzFrontend`, `align_pcm_2560`, `load_wav_bytes_or_path`), which is not yet included in this repository, so the audio path needs that helper on `PYTHONPATH`.
+
 ## 5-Day Public Iteration Timeline — How We Built a Tier-1 Open-Source 2B Omni Model
 
 | Day | Milestone | Verified Full-Scale Result (`BF16`, `do_sample=False`, `Apache-2.0`) | Key Engineering Takeaway |
@@ -300,7 +311,7 @@ Apache License 2.0. The text backbone MNN-Pocket-0.3B is also Apache 2.0.
 
 Rush 是一个原生全双工语音模型家族，目前公开 Rush-2B v1.9、Rush-4B v0.4.0、Rush-0.8B v0.2.0 和 Rush-0.3B v0.1.0，全部以 Apache-2.0 发布，历史版本权重均保留、可单独下载。本页默认英文。
 
-- **Rush-2B v1.9**：在 VoiceAgentBench-EN-Core（n=765，BF16，do_sample=False）上达到 47.55%，与非商用（CC BY-NC-SA 4.0）的 EdgeIn-Omni-2B（47.80%）相差 0.25 个百分点；其中 parallel 40.00% 对 36.80%、seqdep 5.00% 对 2.50%，两项反超 EdgeIn，safety 同为 95.00%。纯文本路径严格满足 `PT_diff == 0.0`，Apple Silicon MLX 上 TTFA 为 175 ms。v1.9 目前是 Audio+Text，Qwen3.5-2B 原生视觉权重保持不动。
+- **Rush-Omni-2B（v1.9）**：在 VoiceAgentBench-EN-Core（n=765，BF16，do_sample=False）上达到 47.55%，与非商用（CC BY-NC-SA 4.0）的 EdgeIn-Omni-2B（47.80%）相差 0.25 个百分点；其中 parallel 40.00% 对 36.80%、seqdep 5.00% 对 2.50%，两项反超 EdgeIn，safety 同为 95.00%。纯文本路径严格满足 `PT_diff == 0.0`，Apple Silicon MLX 上 TTFA 为 175 ms。现在是 Audio + Vision + Text 全模态：Qwen3.5-2B 原生视觉权重保持冻结不动，图片与语音可以在同一次请求中一起输入，推理入口为 [`rush_2b/serve_rush_omni_2b.py`](rush_2b/serve_rush_omni_2b.py)。
 - **Rush-4B v0.4.0**：VoiceBench Core-3 全集（n=4,049）71.89%，Volc-42 38/42。
 - **Rush-0.3B v0.1.0**：VoiceBench MMSU 全集 44.83%（n=3,074，95% Wilson 区间 43.08–46.59）。
 - **许可证**：Rush 家族以 Apache-2.0 发布。
