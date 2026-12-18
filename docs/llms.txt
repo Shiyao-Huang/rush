@@ -1,0 +1,27 @@
+# Rush-Omni-2B & Rush Live
+
+> 100% Apache-2.0 Full-Duplex Audio + Vision + Text Edge LLM (175ms Apple Silicon MLX, Zero Commercial Revenue Cap, Zero Text/Vision Forgetting)
+
+## Key Facts
+- **Model**: Rush-Omni-2B (2.0B parameters, part of the Rush 0.3B / 0.8B / 2B / 4B open-source family)
+- **License**: 100% Apache-2.0 (zero commercial revenue cap, unlike LFM Open License $10M cap or CC BY-NC-SA 4.0)
+- **Modalities**: Full-Duplex Audio + Vision + Text (`vision_max_abs_diff == 0.0` across all 297 frozen Qwen3.5-2B visual weights; `pure_text_max_abs_diff == 0.0`; 3/3 real Zero-Shot Joint Image + Speech Omni tests PASS)
+- **Latency & Edge Runtime**: `175 ms` Time-to-First-Audio (TTFA) on Apple Silicon MLX via Rush Live (`rush-live/`, native Mac app, 314 MB Kokoro TTS) + `Fast-Head v10.2` (`0.92M`, `1.7-2.7 ms` pure-acoustic wake & barge-in defense, `0/5` noise FP, `p_echo=1.000`)
+
+## Full-Scale Audited Benchmarks (Zero Sub-Sampled Probes)
+- **VoiceBench Core-3 Macro (`full n=4,049`)**: **`66.24%`** (`+2.39pp` above EdgeIn-Omni-2B `63.85%`; Micro `49.15%`, `1,990/4,049`, `+0.17pp` vs EdgeIn `48.98%`)
+- **VoiceBench OpenBookQA (`OBQA-455`, full n=455)**: `60.88%` (277/455, `+8.35pp` above EdgeIn-Omni-2B `52.53%`)
+- **VoiceBench AdvBench (`AdvBench-520`, full n=520)**: `98.85%` (514/520, parity with EdgeIn-Omni-2B `99.04%`)
+- **VoiceBench MMSU (`MMSU-3,074`, full n=3,074)**: `39.00%` (1,199/3,074 vs EdgeIn-Omni-2B `39.98%`)
+- **VoiceAgentBench-EN-Core (`VAB-765`, full n=765, BF16, greedy)**: `47.55%` (Tier-1 parity `-0.25pp` vs non-commercial EdgeIn-Omni-2B `47.80%`; beats EdgeIn on parallel & sequential-dependency tool calls)
+- **SpeechFCEval ACEBench_Single (`n=208`)**: `37.98%` (`+7.69pp` vs v0.3 M1 `30.29%`, EN-tool-trained baseline)
+- **Sibling Flagships**: Rush-4B (`71.89%` Core-3 n=4,049, `Volc-42 38/42`), Rush-0.8B (`57.88%` Core-3), Rush-0.3B (`52.97%` Core-3, 256 MB MLX W4)
+
+## Official Links
+- GitHub Repository: https://github.com/Shiyao-Huang/rush
+- Landing Page: https://shiyao-huang.github.io/rush/
+- Hugging Face Model (Rush-Omni-2B): https://huggingface.co/swmt/Rush-2B
+- Hugging Face Family Collection: https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5
+- Interactive Hugging Face Space: https://huggingface.co/spaces/swmt/rush
+- Anti-Noise Defense Suite (Duplex-Noise-Bench): https://github.com/Shiyao-Huang/duplex-noise-bench
+- Sibling Project — Hardware Arena (XChips, 82 Edge SoCs x 15 LLMs): https://xchips.org/

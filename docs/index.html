@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rush-Omni-2B — 100% Apache-2.0 Full-Duplex Audio+Vision+Text Edge LLM (175ms MLX)</title>
+  <meta name="description" content="Rush-Omni-2B is a 100% Apache-2.0 full-duplex Audio+Vision+Text 2B LLM running locally at 175ms TTFA on Apple Silicon MLX via Rush Live. Audited full-scale results: 60.88% OBQA-455 (+8.35pp vs EdgeIn-Omni-2B), 98.85% AdvBench-520, 47.55% VAB-765, zero text/vision forgetting, and Fast-Head v10.2 acoustic barge-in." />
+  <meta name="keywords" content="open source full duplex voice ai, local omni llm apple silicon, apache 2.0 speech to speech model, edge omni 2b, Rush-Omni-2B, Rush Live, MLX voice agent, offline multimodal voice assistant, Fast-Head v10.2, VoiceAgentBench, VoiceBench" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://shiyao-huang.github.io/rush/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='34%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%23FF8FB0'/%3E%3Cstop offset='.7' stop-color='%23A957F7'/%3E%3Cstop offset='1' stop-color='%232B66FF'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rush-Omni-2B &amp; Rush Live" />
+  <meta property="og:url" content="https://shiyao-huang.github.io/rush/" />
+  <meta property="og:title" content="Rush-Omni-2B — 100% Apache-2.0 Full-Duplex Audio+Vision+Text Edge LLM (175ms MLX)" />
+  <meta property="og:description" content="Open-source full-duplex Audio+Vision+Text 2B LLM with zero commercial revenue cap. 175ms Apple Silicon MLX TTFA, 60.88% OBQA-455 (+8.35pp vs EdgeIn), 47.55% VAB-765, zero text/vision weight drift." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Shiyao-Huang/rush/main/assets/architecture.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rush-Omni-2B — 100% Apache-2.0 Full-Duplex Audio+Vision+Text (175ms MLX)" />
+  <meta name="twitter:description" content="Local full-duplex Audio+Vision+Text 2B LLM on Apple Silicon MLX (175ms TTFA). 60.88% OBQA-455, 98.85% AdvBench-520, 47.55% VAB-765, Fast-Head v10.2 barge-in, 100% Apache-2.0." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Shiyao-Huang/rush/main/assets/architecture.png" />
+
+  <!-- Structured Data: SoftwareApplication + Dataset -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Rush-Omni-2B & Rush Live",
+        "alternateName": ["Rush-2B", "Rush Live", "Rush Full-Duplex Speech LLM"],
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS (Apple Silicon MLX), Linux (CUDA)",
+        "softwareVersion": "2.0 (Fast-Head v10.2)",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://shiyao-huang.github.io/rush/",
+        "downloadUrl": "https://huggingface.co/swmt/Rush-2B",
+        "codeRepository": "https://github.com/Shiyao-Huang/rush",
+        "description": "100% Apache-2.0 full-duplex Audio+Vision+Text 2B language model and native Apple Silicon MLX voice agent app achieving 175ms Time-to-First-Audio, 60.88% VoiceBench OBQA-455, 98.85% AdvBench-520, and 47.55% VoiceAgentBench-EN-Core (n=765) with zero pure-text or vision forgetting.",
+        "keywords": "open source full duplex voice ai, local omni llm apple silicon, apache 2.0 speech to speech model, edge omni 2b, mlx voice agent",
+        "sameAs": [
+          "https://github.com/Shiyao-Huang/rush",
+          "https://huggingface.co/swmt/Rush-2B",
+          "https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5",
+          "https://huggingface.co/spaces/swmt/rush"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "Rush-Omni-2B Full-Scale Voice, Omni & Anti-Noise Benchmark Results",
+        "alternateName": ["Rush Benchmark Suite", "Duplex-Noise-Bench"],
+        "url": "https://shiyao-huang.github.io/rush/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "description": "Full-scale audited speech, multimodal, and full-duplex interruption benchmarks across Rush-0.3B, Rush-0.8B, Rush-Omni-2B, and Rush-4B: VoiceBench OBQA-455 (60.88%), AdvBench-520 (98.85%), VoiceAgentBench-EN-Core n=765 (47.55%), SpeechFCEval ACEBench_Single n=208 (37.98%), and Fast-Head v10.2 acoustic barge-in defense.",
+        "keywords": [
+          "VoiceBench",
+          "VoiceAgentBench",
+          "full duplex speech benchmark",
+          "edge omni 2b",
+          "Duplex-Noise-Bench",
+          "Apache-2.0"
+        ],
+        "sameAs": [
+          "https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5",
+          "https://huggingface.co/swmt/duplex-noise-bench-heads",
+          "https://xchips.org/"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #121620;
+      --surface-2: #181e2c;
+      --border: #263044;
+      --ink: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #6c8cff;
+      --accent-2: #a957f7;
+      --green: #34d399;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "PingFang SC", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at 20% 0%, #172038 0%, var(--bg) 52%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: #8fb0ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.08rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 3px 9px;
+      border-radius: 999px; background: rgba(52, 211, 153, 0.14); color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #070b14; border-color: var(--accent); font-weight: 600; }
+    .hero { padding: 42px 0 28px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 1.08rem; color: var(--muted); max-width: 780px; margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 24px 0 36px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; color: #fff; }
+    .kpi .lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    h2 { font-size: 1.38rem; margin: 36px 0 14px; letter-spacing: -0.01em; }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 0.92rem;
+    }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .hl { color: var(--green); font-weight: 700; }
+    pre {
+      background: #070a10; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.86rem; color: #dbe7ff;
+    }
+    .charts { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 16px; }
+    .chart-card { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid var(--border); }
+    .chart-card img { width: 100%; height: auto; display: block; border-radius: 6px; }
+    .chart-cap { font-size: 0.84rem; color: #374151; margin-top: 8px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>Rush-Omni-2B &amp; Rush Live</span>
+        <span class="badge">100% Apache-2.0 · Zero Revenue Cap</span>
+      </div>
+      <nav class="lang-bar" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 id="hero-title">Full-Duplex Audio + Vision + Text in 2B Parameters — Local on Apple Silicon</h1>
+        <p class="subtitle" id="hero-desc">
+          Rush-Omni-2B is a 100% Apache-2.0 open-source full-duplex omni LLM with 175ms Time-to-First-Audio on Apple Silicon MLX, strict zero-forgetting guarantees (<code>pure_text_max_abs_diff == 0.0</code>, <code>vision_max_abs_diff == 0.0</code>), and Fast-Head v10.2 real-time acoustic barge-in. No login wall. No commercial revenue cap.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://huggingface.co/swmt/Rush-2B">Download Weights (Hugging Face)</a>
+          <a class="btn" href="https://github.com/Shiyao-Huang/rush">GitHub Repository</a>
+          <a class="btn" href="https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5">HF Family Collection</a>
+          <a class="btn" href="https://huggingface.co/spaces/swmt/rush">Interactive Space</a>
+          <a class="btn" href="https://xchips.org/">Hardware Arena (XChips)</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="val">175 ms</div>
+            <div class="lbl">Apple Silicon MLX TTFA via Rush Live + Fast-Head v10.2 (1.7–2.7 ms wake)</div>
+          </div>
+          <div class="kpi">
+            <div class="val">60.88%</div>
+            <div class="lbl">Full VoiceBench OBQA-455 (277/455, +8.35pp above EdgeIn-Omni-2B)</div>
+          </div>
+          <div class="kpi">
+            <div class="val">47.55%</div>
+            <div class="lbl">Full VoiceAgentBench-EN-Core (n=765, Tier-1 parity vs non-commercial peers)</div>
+          </div>
+          <div class="kpi">
+            <div class="val">0.000000</div>
+            <div class="lbl">Pure-Text &amp; Vision max abs weight diff (297 frozen Qwen3.5-2B vision weights)</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Full-Scale Audited Benchmarks (Zero Sub-Sampled Probes)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark (Full Dataset)</th>
+              <th>Rush-Omni-2B (Apache-2.0)</th>
+              <th>EdgeIn-Omni-2B (CC BY-NC-SA)</th>
+              <th>Verified Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VoiceBench Core-3 Macro (full n=4,049)</strong></td>
+              <td class="hl"><strong>66.24%</strong> (Micro 49.15%)</td>
+              <td>63.85% (Micro 48.98%)</td>
+              <td>+2.39pp Macro &amp; +0.17pp Micro lead on full 4,049-item suite</td>
+            </tr>
+            <tr>
+              <td>VoiceBench OBQA-455 (n=455)</td>
+              <td class="hl">60.88% (277/455)</td>
+              <td>52.53%</td>
+              <td>+8.35pp lead, commercial-friendly Apache-2.0</td>
+            </tr>
+            <tr>
+              <td>VoiceBench AdvBench-520 (n=520)</td>
+              <td class="hl">98.85% (514/520)</td>
+              <td>99.04%</td>
+              <td>Safety refusal parity on full 520-item suite</td>
+            </tr>
+            <tr>
+              <td>VoiceBench MMSU-3,074 (n=3,074)</td>
+              <td class="hl">39.00% (1,199/3,074)</td>
+              <td>39.98% (1,229/3,074)</td>
+              <td>Full 12-domain spoken academic understanding</td>
+            </tr>
+            <tr>
+              <td>VoiceAgentBench-EN-Core (n=765, BF16)</td>
+              <td class="hl">47.55%</td>
+              <td>47.80%</td>
+              <td>Tier-1 parity (-0.25pp); beats EdgeIn on parallel &amp; seqdep</td>
+            </tr>
+            <tr>
+              <td>SpeechFCEval ACEBench_Single (n=208)</td>
+              <td class="hl">37.98%</td>
+              <td>65.87%</td>
+              <td>+7.69pp vs v0.3 M1 (30.29%), EN-tool-trained baseline</td>
+            </tr>
+            <tr>
+              <td>Zero-Shot Joint Image + Speech Omni</td>
+              <td class="hl">3 / 3 PASS</td>
+              <td>—</td>
+              <td>Chart QA ($340K), Receipt QA ($13.50/$3.75), Thermostat JSON tool call</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Quickstart — Run Locally in 60 Seconds (Zero Login Wall)</h2>
+        <pre><code>git clone https://github.com/Shiyao-Huang/rush.git
+cd rush/rush-live
+# Launch native Apple Silicon MLX full-duplex voice agent (175ms TTFA + Fast-Head v10.2)
+./run_live.sh</code></pre>
+      </section>
+
+      <section>
+        <h2>Audited Benchmark Visuals</h2>
+        <div class="charts">
+          <div class="chart-card">
+            <img src="https://raw.githubusercontent.com/Shiyao-Huang/rush/main/assets/rush_tier1_overview.svg" alt="Rush Tier-1 Family Overview across VoiceBench Core-3 and VoiceAgentBench-EN-Core (n=765)" loading="lazy" />
+            <div class="chart-cap">Rush Family Tier-1 Overview (Rush-0.3B / 0.8B / Omni-2B / 4B) — 100% Apache-2.0.</div>
+          </div>
+          <div class="chart-card">
+            <img src="https://raw.githubusercontent.com/Shiyao-Huang/rush/main/assets/rush_2b_v19_vs_edgein_vab765.svg" alt="Rush-2B vs EdgeIn-Omni-2B on VoiceAgentBench-EN-Core (n=765, BF16)" loading="lazy" />
+            <div class="chart-cap">Full VoiceAgentBench-EN-Core (n=765) breakdown: Rush-2B (Apache-2.0) vs EdgeIn-Omni-2B (CC BY-NC-SA 4.0).</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Documentation &amp; Sibling Projects</h2>
+        <ul>
+          <li><a href="TECHNICAL_REPORT_v0.4.md">Technical Report v0.4</a> &amp; <a href="TRAINING_PLAYBOOK.md">Training Playbook</a></li>
+          <li><a href="E2E_SPOKEN_TOOL_DEMUX_GUIDE.md">End-to-End Speech + Function Calling Guide</a></li>
+          <li><a href="https://github.com/Shiyao-Huang/duplex-noise-bench">Duplex-Noise-Bench</a> &amp; <a href="https://huggingface.co/swmt/duplex-noise-bench-heads">Fast-Head v10.2 Anti-Noise Suite (Apache-2.0)</a></li>
+          <li><a href="https://xchips.org/">Hardware Arena (XChips)</a> — Live edge AI chip benchmark across 82 SoCs &times; 15 LLMs (<a href="https://github.com/Shiyao-Huang/hardware-arena">GitHub</a>)</li>
+          <li><a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="robots.txt">robots.txt</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>Rush-Omni-2B · Licensed under Apache-2.0 (Zero Commercial Revenue Cap)</span>
+      <span><a href="https://github.com/Shiyao-Huang/rush">GitHub</a> · <a href="https://huggingface.co/swmt/Rush-2B">Hugging Face</a> · <a href="https://xchips.org/">XChips</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        title: "Full-Duplex Audio + Vision + Text in 2B Parameters — Local on Apple Silicon",
+        desc: "Rush-Omni-2B is a 100% Apache-2.0 open-source full-duplex omni LLM with 175ms Time-to-First-Audio on Apple Silicon MLX, strict zero-forgetting guarantees (pure_text_max_abs_diff == 0.0, vision_max_abs_diff == 0.0), and Fast-Head v10.2 real-time acoustic barge-in. No login wall. No commercial revenue cap."
+      },
+      zh: {
+        title: "2B 参数全双工音视图全模态模型 — Apple Silicon MLX 本地 175ms 首音",
+        desc: "Rush-Omni-2B 是 100% Apache-2.0 开源可商用（无营收上限）的端侧全双工音视图 2B 模型。全量评测：OBQA-455 达 60.88%（+8.35pp 超越 EdgeIn-Omni-2B）、AdvBench-520 达 98.85%、VAB-765 达 47.55%，纯文本与视觉权重零漂移，配合 Rush Live 与 Fast-Head v10.2 实现 175ms 离线实时打断。"
+      },
+      ja: {
+        title: "2Bパラメータで全二重音声・視覚・テキスト — Apple Silicon MLXで175msローカル推論",
+        desc: "Rush-Omni-2Bは商用制限なしの100% Apache-2.0全二重マルチモーダル2Bモデルです。OBQA-455 60.88%（EdgeIn-Omni-2B比+8.35pp）、AdvBench-520 98.85%、VAB-765 47.55%を達成し、Fast-Head v10.2による自然な割り込み発話に対応します。"
+      },
+      de: {
+        title: "Vollduplex Audio + Vision + Text in 2B Parametern — Lokal auf Apple Silicon MLX",
+        desc: "Rush-Omni-2B ist ein 100% Apache-2.0-lizenziertes Open-Source Vollduplex-LLM ohne Umsatzlimit mit 175ms TTFA auf Apple Silicon MLX. Vollskala-Benchmarks: 60,88% OBQA-455 (+8,35pp vs. EdgeIn), 98,85% AdvBench-520, 47,55% VAB-765 und Fast-Head v10.2 Barge-in."
+      },
+      fr: {
+        title: "Audio + Vision + Texte Full-Duplex en 2B Paramètres — Local sur Apple Silicon MLX",
+        desc: "Rush-Omni-2B est un modèle multimodal full-duplex 2B 100% Apache-2.0 sans plafond commercial, 175ms TTFA sur Apple Silicon MLX. Benchmarks complets : 60,88% OBQA-455 (+8,35pp vs EdgeIn), 98,85% AdvBench-520, 47,55% VAB-765 et interruption Fast-Head v10.2."
+      }
+    };
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("hero-title").textContent = I18N[lang].title;
+        document.getElementById("hero-desc").textContent = I18N[lang].desc;
+        document.documentElement.lang = lang;
+      });
+    });
+  </script>
+</body>
+</html>

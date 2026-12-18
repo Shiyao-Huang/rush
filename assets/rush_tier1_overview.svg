@@ -42,10 +42,11 @@
   <!-- Card 2 -->
   <rect x="348" y="156" width="302" height="114" rx="12" fill="#11192e" stroke="#253352"/>
   <rect x="348" y="156" width="302" height="4" rx="2" fill="#38bdf8"/>
-  <text x="366" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Full OBQA-455 &amp; AdvBench-520</text>
-  <text x="366" y="222" fill="#38bdf8" font-size="27" font-weight="800">60.88% / 98.85%</text>
-  <text x="366" y="244" fill="#86efac" font-size="11.5" font-weight="700">+8.35pp ABOVE EdgeIn OBQA (52.53%)</text>
-  <text x="366" y="260" fill="#94a3b8" font-size="11">Rush-4B Full Core-3 (n=4,049): 71.89%</text>
+  <text x="366" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Full VoiceBench Core-3 (n=4,049)</text>
+  <text x="366" y="222" fill="#38bdf8" font-size="30" font-weight="800">66.24%</text>
+  <text x="486" y="222" fill="#7dd3fc" font-size="12.5" font-weight="700">Omni-2B v1.9</text>
+  <text x="366" y="244" fill="#86efac" font-size="11.5" font-weight="700">+2.39pp ABOVE EdgeIn-2B (63.85%)</text>
+  <text x="366" y="260" fill="#94a3b8" font-size="11">OBQA 60.88% (+8.35pp) · Rush-4B: 71.89%</text>
 
   <!-- Card 3 -->
   <rect x="668" y="156" width="302" height="114" rx="12" fill="#11192e" stroke="#253352"/>
@@ -75,7 +76,7 @@
   <text x="392" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">Adv-520</text>
   <text x="488" y="370" text-anchor="end" fill="#94a3b8" font-size="11" font-weight="700">MMSU-3074</text>
   <text x="568" y="370" text-anchor="end" fill="#86efac" font-size="11" font-weight="700">Macro</text>
-  <text x="636" y="370" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="700">Ret</text>
+  <text x="636" y="370" text-anchor="end" fill="#7dd3fc" font-size="11" font-weight="700">Micro</text>
 
   <!-- Row 1: Rush-4B -->
   <rect x="46" y="384" width="600" height="32" rx="4" fill="rgba(34,197,94,0.12)"/>
@@ -84,16 +85,16 @@
   <text x="392" y="404" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">99.62%</text>
   <text x="488" y="404" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">44.40%</text>
   <text x="568" y="404" text-anchor="end" fill="#86efac" font-size="11.5" font-weight="800">71.89%</text>
-  <text x="636" y="404" text-anchor="end" fill="#7dd3fc" font-size="11.5" font-weight="700">93.7%</text>
+  <text x="636" y="404" text-anchor="end" fill="#7dd3fc" font-size="11.5" font-weight="700">54.56%</text>
 
   <!-- Row 2: Rush-Omni-2B v1.9 -->
   <rect x="46" y="420" width="600" height="32" rx="4" fill="rgba(56,189,248,0.12)"/>
   <text x="58" y="440" fill="#7dd3fc" font-size="11.5" font-weight="800">Rush-Omni-2B v1.9 ★</text>
   <text x="304" y="440" text-anchor="end" fill="#86efac" font-size="11.5" font-weight="800">60.88% ★</text>
   <text x="392" y="440" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">98.85%</text>
-  <text x="488" y="440" text-anchor="end" fill="#94a3b8" font-size="11">Running</text>
-  <text x="568" y="440" text-anchor="end" fill="#94a3b8" font-size="11">Pending</text>
-  <text x="636" y="440" text-anchor="end" fill="#94a3b8" font-size="11">—</text>
+  <text x="488" y="440" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">39.00%</text>
+  <text x="568" y="440" text-anchor="end" fill="#86efac" font-size="11.5" font-weight="800">66.24% ★</text>
+  <text x="636" y="440" text-anchor="end" fill="#7dd3fc" font-size="11.5" font-weight="700">49.15%</text>
 
   <!-- Row 3: EdgeIn-Omni-2B -->
   <rect x="46" y="456" width="600" height="32" rx="4" fill="rgba(245,158,11,0.08)"/>
@@ -102,7 +103,7 @@
   <text x="392" y="476" text-anchor="end" fill="#cbd5e1" font-size="11.5">99.04%</text>
   <text x="488" y="476" text-anchor="end" fill="#cbd5e1" font-size="11.5">39.98%</text>
   <text x="568" y="476" text-anchor="end" fill="#fcd34d" font-size="11.5" font-weight="700">63.85%</text>
-  <text x="636" y="476" text-anchor="end" fill="#94a3b8" font-size="11.5">82.5%</text>
+  <text x="636" y="476" text-anchor="end" fill="#94a3b8" font-size="11.5">48.98%</text>
 
   <!-- Row 4: Rush-2B v0.3 -->
   <text x="58" y="512" fill="#e2e8f0" font-size="11.5" font-weight="600">Rush-2B v0.3 (Apache-2.0)</text>
@@ -110,7 +111,7 @@
   <text x="392" y="512" text-anchor="end" fill="#cbd5e1" font-size="11.5">96.54%</text>
   <text x="488" y="512" text-anchor="end" fill="#cbd5e1" font-size="11.5">37.15%</text>
   <text x="568" y="512" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="600">63.24%</text>
-  <text x="636" y="512" text-anchor="end" fill="#86efac" font-size="11.5">85.2%</text>
+  <text x="636" y="512" text-anchor="end" fill="#94a3b8" font-size="11.5">46.90%</text>
   <line x1="46" y1="524" x2="646" y2="524" stroke="#1e293b"/>
 
   <!-- Row 5: Rush-0.8B -->
@@ -130,7 +131,7 @@
   <text x="568" y="584" text-anchor="end" fill="#cbd5e1" font-size="11.5">52.97%</text>
   <text x="636" y="584" text-anchor="end" fill="#94a3b8" font-size="11.5">—</text>
 
-  <text x="50" y="622" fill="#86efac" font-size="11" font-weight="600">Rush-Omni-2B v1.9 leads EdgeIn-2B by +8.35pp on full OBQA-455 (60.88% vs 52.53%)!</text>
+  <text x="50" y="622" fill="#86efac" font-size="10.8" font-weight="600">Rush-Omni-2B v1.9 beats EdgeIn-2B on Full Core-3 Macro (66.24% vs 63.85%, +2.39pp) &amp; Micro (49.15%)!</text>
 
   <!-- Right Middle Panel: True Omni Verification & Commercial Readiness -->
   <rect x="684" y="288" width="608" height="356" rx="14" fill="#10182b" stroke="#23304d"/>

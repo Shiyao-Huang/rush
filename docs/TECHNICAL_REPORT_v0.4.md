@@ -31,7 +31,7 @@ Independently audited on the full official **VoiceBench Core-3 (`n=4,049`)** and
 - **Cross-Modal Audio Projector (`1L 16384d GELU`)**: Controlled width sweeps (`4K -> 8K -> 16K -> 24K -> 32K`) show an exact inverted-U peak at `16384d` (`63.6%` `AvgMC_Ret`, `0.93 ms` latency, `46.8 MB`), outperforming iso-parametric `1L SwiGLU` (`56.6%`), `2L Res-MLP` (`35.2%`), and `4L Res-MLP` (`32.1%`) by `+7pp` to `+31.5pp`.
 - **7-Arm Audio Front-End Ablation**: Anti-aliased `6.25Hz` strided downsampling halves audio tokens (`2x` Prefill speedup, `0.5x` KV Cache, `77.4%` OBQA retention), `AudioSpecial` boundary residuals lower conditional entropy (`H_ema = 0.1890`), while `Multi-Tap` (`-3.6pp`), `MultiScaleConv` (`-4.6pp`), `Post-RMSNorm` (`-2.7pp`), and online unpretrained VQ (`-12pp`) are eliminated.
 
-## 3. Rush-Omni-2B (`v1.9`, Audio+Vision+Text, `OBQA-455 60.88%`, `47.55%` VAB-765) vs `EdgeIn-Omni-2B` (`BF16`, `100% Apache-2.0`)
+## 3. Rush-Omni-2B (`v1.9`, Audio+Vision+Text, `Core-3 66.24% [+2.39pp]`, `47.55%` VAB-765) vs `EdgeIn-Omni-2B` (`BF16`, `100% Apache-2.0`)
 
 <p align="center">
   <img src="../assets/rush_2b_v19_vs_edgein_vab765.svg" alt="Rush-Omni-2B v1.9 (47.55%) vs EdgeIn-Omni-2B (47.80%) on VoiceAgentBench-EN-Core (n=765, BF16)" width="900"/>
