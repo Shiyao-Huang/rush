@@ -118,7 +118,7 @@ async function callLargeSpeechEndpoint(audioB64, history, endpointUrl = LARGE_SP
 function createPiModel() {
   return {
     id: 'rush-2b-v06',
-    name: 'Rush-2B v0.6 (local)',
+    name: 'Rush-2B v1.9 (local)',
     api: 'openai-completions',
     provider: 'custom',
     baseUrl: RUSH_2B_URL,
@@ -271,7 +271,7 @@ async function runPiProducer(req) {
   const tools = buildTools(history, audioB64);
   const toolLogs = [];
 
-  // Custom streamFn bridging pi-agent-core Agent loop with local Rush-2B v0.6 + specialist consultants
+  // Custom streamFn bridging pi-agent-core Agent loop with local Rush-2B v1.9 + specialist consultants
   const streamFn = (_model, context) => {
     const stream = createAssistantMessageEventStream();
     (async () => {

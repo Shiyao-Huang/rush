@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -20,7 +21,7 @@ import numpy as np
 import soundfile as sf
 import torch
 
-QX = Path("/Users/copizzah/Desktop/work/qx")
+QX = Path(os.environ.get("RUSH_ROOT", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(QX / "native-duplex-pretrain" / "models"))
 sys.path.insert(0, str(QX / "native-duplex-pretrain" / "data"))
 sys.path.insert(0, str(QX / "local_weights" / "audio_pkg"))

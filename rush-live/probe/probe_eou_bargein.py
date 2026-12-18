@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ import numpy as np
 import soundfile as sf
 import torch
 
-QX = Path("/Users/copizzah/Desktop/work/qx")
+QX = Path(os.environ.get("RUSH_ROOT", Path(__file__).resolve().parents[2]))
 for p in ("native-duplex-pretrain/models", "native-duplex-pretrain/data", "local_weights/audio_pkg"):
     sys.path.insert(0, str(QX / p))
 from serve_dualffn_duplex import DualFFNRuntime, CONTROL_NAMES  # noqa: E402

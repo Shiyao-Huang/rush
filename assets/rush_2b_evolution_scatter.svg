@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgEvo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="areaEvo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="16" fill="url(#bgEvo)" stroke="#243252" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="44" fill="#f8fafc" font-size="21" font-weight="800">Rush-2B Iteration History · VoiceAgentBench-EN-Core (n=765, BF16)</text>
+  <text x="36" y="68" fill="#94a3b8" font-size="13">Transparent engineering progression from v0.3 M1 (39.79%) to v1.9 (47.55%, +7.76pp) — 100% Apache-2.0, PT_diff == 0.0</text>
+
+  <!-- Main Plot Panel -->
+  <rect x="30" y="88" width="1140" height="394" rx="14" fill="#10182b" stroke="#23304d" stroke-width="1"/>
+
+  <!-- Legend -->
+  <circle cx="58" cy="116" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.4"/>
+  <text x="72" y="120" fill="#86efac" font-size="12" font-weight="700">Rush-2B Verified Checkpoints (Apache-2.0)</text>
+  <circle cx="358" cy="116" r="6" fill="#fb7185" stroke="#fff" stroke-width="1.4"/>
+  <text x="372" y="120" fill="#fda4af" font-size="12" font-weight="600">Honest Temporary Dip (v1.6 Speech-CoT)</text>
+  <line x1="646" y1="116" x2="678" y2="116" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <text x="686" y="120" fill="#fcd34d" font-size="12" font-weight="700">EdgeIn-Omni-2B Ref (47.80%, CC-BY-NC-SA)</text>
+
+  <!-- Plot coords: x=95..1125 (w=1030, 10 points, step=114.44), y=148..428 (h=280, Y: 38%..50%, 1% = 23.333px) -->
+  <!-- Y Gridlines: 38, 40, 42, 44, 46, 48, 50 -->
+  <line x1="95" y1="428.0" x2="1125" y2="428.0" stroke="#334155" stroke-width="1.2"/>
+  <line x1="95" y1="381.3" x2="1125" y2="381.3" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="334.7" x2="1125" y2="334.7" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="288.0" x2="1125" y2="288.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="241.3" x2="1125" y2="241.3" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="194.7" x2="1125" y2="194.7" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="148.0" x2="1125" y2="148.0" stroke="#1e293b" stroke-dasharray="3,3"/>
+  <line x1="95" y1="148.0" x2="95" y2="428.0" stroke="#334155" stroke-width="1.2"/>
+
+  <text x="86" y="432" text-anchor="end" fill="#94a3b8" font-size="11">38%</text>
+  <text x="86" y="385" text-anchor="end" fill="#94a3b8" font-size="11">40%</text>
+  <text x="86" y="339" text-anchor="end" fill="#94a3b8" font-size="11">42%</text>
+  <text x="86" y="292" text-anchor="end" fill="#94a3b8" font-size="11">44%</text>
+  <text x="86" y="245" text-anchor="end" fill="#94a3b8" font-size="11">46%</text>
+  <text x="86" y="199" text-anchor="end" fill="#94a3b8" font-size="11">48%</text>
+  <text x="86" y="152" text-anchor="end" fill="#94a3b8" font-size="11">50%</text>
+  <text x="48" y="288" text-anchor="middle" fill="#94a3b8" font-size="11.5" transform="rotate(-90 48 288)">VoiceAgentBench-EN Macro (n=765)</text>
+
+  <!-- EdgeIn-Omni-2B Reference Line: 47.80% -> y = 428 - 9.80 * 23.333 = 199.3 -->
+  <line x1="95" y1="199.3" x2="1125" y2="199.3" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <text x="1115" y="186" text-anchor="end" fill="#fcd34d" font-size="11.5" font-weight="700">EdgeIn-Omni-2B: 47.80% (CC-BY-NC-SA)</text>
+
+  <!-- Data Points (x_i = 95 + i*114.44, y = 428 - (v-38)*23.333):
+    0: M1    39.79 -> (95.0,  386.2)
+    1: v0.6  44.30 -> (209.4, 281.0)
+    2: v1.3  45.67 -> (323.9, 249.0)
+    3: v1.4  44.55 -> (438.3, 275.2)
+    4: v1.5  45.60 -> (552.8, 250.7)
+    5: v1.6  41.89 -> (667.2, 337.2)
+    6: v1.7  46.39 -> (781.7, 232.2)
+    7: v1.8  45.93 -> (896.1, 243.0)
+    8: v1.85 46.98 -> (1010.6, 218.5)
+    9: v1.9  47.55 -> (1125.0, 205.2)
+  -->
+
+  <!-- Shaded area under progression -->
+  <polygon points="95.0,386.2 209.4,281.0 323.9,249.0 438.3,275.2 552.8,250.7 667.2,337.2 781.7,232.2 896.1,243.0 1010.6,218.5 1125.0,205.2 1125.0,428.0 95.0,428.0" fill="url(#areaEvo)"/>
+
+  <!-- Connecting trajectory -->
+  <polyline points="95.0,386.2 209.4,281.0 323.9,249.0 438.3,275.2 552.8,250.7 667.2,337.2 781.7,232.2 896.1,243.0 1010.6,218.5 1125.0,205.2" fill="none" stroke="#22c55e" stroke-width="3"/>
+
+  <!-- Callout for v1.6 dip -> v1.7 recovery -->
+  <rect x="572" y="362" width="236" height="48" rx="8" fill="#1e1522" stroke="#fb7185" stroke-width="1"/>
+  <text x="690" y="381" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700">v1.6 dip (41.89%): Speech-CoT intro</text>
+  <text x="690" y="399" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">v1.7 (+4.50pp): multi-turn consistency fix</text>
+
+  <!-- Scatter Dots & Labels -->
+  <circle cx="95.0" cy="386.2" r="6" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+  <text x="95.0" y="372" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">39.79%</text>
+  <text x="95.0" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v0.3 M1</text>
+
+  <circle cx="209.4" cy="281.0" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="209.4" y="267" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">44.30%</text>
+  <text x="209.4" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v0.6</text>
+
+  <circle cx="323.9" cy="249.0" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="323.9" y="235" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">45.67%</text>
+  <text x="323.9" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.3</text>
+
+  <circle cx="438.3" cy="275.2" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="438.3" y="294" text-anchor="middle" fill="#cbd5e1" font-size="11">44.55%</text>
+  <text x="438.3" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.4</text>
+
+  <circle cx="552.8" cy="250.7" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="552.8" y="236" text-anchor="middle" fill="#86efac" font-size="11" font-weight="700">45.60%</text>
+  <text x="552.8" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.5</text>
+
+  <circle cx="667.2" cy="337.2" r="6.5" fill="#fb7185" stroke="#fff" stroke-width="1.5"/>
+  <text x="667.2" y="313" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">41.89%</text>
+  <text x="667.2" y="452" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">v1.6</text>
+
+  <circle cx="781.7" cy="232.2" r="6.5" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="781.7" y="218" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">46.39%</text>
+  <text x="781.7" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.7</text>
+
+  <circle cx="896.1" cy="243.0" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="896.1" y="262" text-anchor="middle" fill="#cbd5e1" font-size="11">45.93%</text>
+  <text x="896.1" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.8</text>
+
+  <circle cx="1010.6" cy="218.5" r="7" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+  <text x="1010.6" y="242" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="700">46.98%</text>
+  <text x="1010.6" y="452" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="600">v1.85</text>
+
+  <circle cx="1125.0" cy="205.2" r="8.5" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+  <rect x="1056" y="226" width="96" height="36" rx="7" fill="#0f291e" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="1104" y="241" text-anchor="middle" fill="#86efac" font-size="12" font-weight="800">47.55% ★</text>
+  <text x="1104" y="256" text-anchor="middle" fill="#dcfce7" font-size="10.5" font-weight="700">+7.76pp</text>
+  <text x="1125.0" y="452" text-anchor="middle" fill="#86efac" font-size="12" font-weight="800">v1.9 ★</text>
+
+  <!-- Footer -->
+  <text x="36" y="512" fill="#64748b" font-size="11.5">All checkpoints evaluated under identical BF16 greedy (do_sample=False) VoiceAgentBench-EN-Core (n=765) protocol · Zero benchmark training data</text>
+  <text x="1164" y="512" text-anchor="end" fill="#64748b" font-size="11.5">Apache-2.0 · PT_diff == 0.0</text>
+</svg>

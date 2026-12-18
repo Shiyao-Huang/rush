@@ -1,32 +1,40 @@
-# Rush — Native Full-Duplex Speech LLMs (`v0.4.0 Rush-4B` · `v0.3.0 Rush-2B` · `v0.2.0 Rush-0.8B` · `v0.1.0 Rush-0.3B`)
+# Rush — Native Full-Duplex Speech LLMs (`Rush-2B v1.9 Tier-1` · `v0.4.0 Rush-4B` · `v0.2.0 Rush-0.8B` · `v0.1.0 Rush-0.3B`)
 
-> **Rush-2B: 100% Apache-2.0 Open-Source Commercial Alternative to EdgeIn-Omni-2B — Built to Surpass EdgeIn-Omni-2B with Zero Text Degradation (`PT_diff == 0.0`)**  
-> **对标 EdgeIn-Omni-2B 的 100% Apache-2.0 可商用开源版本（目标：全面超越 EdgeIn-Omni-2B）**
+> **Rush-2B `v1.9`: #1 `100% Apache-2.0` Commercial 2B Speech Agent (Zero Revenue Cap) — Tier-1 Parity with Non-Commercial `EdgeIn-Omni-2B` (`PT_diff == 0.0`)**  
+> **100% Apache-2.0 开源可商用第一梯队 2B 语音智能体（无商用营收上限，纯文本零漂移）**
 >
-> - **Already surpassing `EdgeIn-Omni-2B` on 6 hard dimensions (`BF16`)**: Safety (`100.0%` vs `95.0%`), Single-Tool Selection (`100.0%` vs `96.45%`), `OBQA-100` Retention (`81.25%` vs `77.50%`), Zero Text Degradation (`PT_diff == 0.0` vs `7/33` text degradation), Edge TTS footprint (`314 MB Kokoro` vs `870 MB Talker`), and Commercial License (**`100% Apache-2.0`** vs `CC BY-NC-SA 4.0`).
-> - **Native Edge Speed & Architecture vs `EdgeIn-Omni-2B`**: `6.25Hz` Cross-Modal Audio Projector (`1L 16384d GELU`, `0.93 ms`) halves audio tokens (`2×` Prefill speedup, `0.5×` KV Cache); native **Apple Silicon MLX 8-bit** full-duplex runs at **`TTFA 138.7 ms`**, WS first-audio **`239 ms`**, **Kokoro `RTF = 0.0316`** (`0` jank, vs CUDA-bound runtime); `314 MB` Kokoro TTS (`2.8×` lighter than `870 MB` Talker); hot-swappable orthogonal `Anchor ⊕ Safety` modules (`cos = 0.0`); **`100% Apache-2.0`** (vs `CC BY-NC-SA 4.0`).
-> - **Transparent `VoiceAgentBench-EN-Core (n=765, BF16)` progress**: `Rush-2B v0.6` has closed to **`44.30%` vs `47.80%`** (only `3.50pp` behind, already surpassing `Rush-4B B3 42.88%`); `v1.3` is actively training to surpass `EdgeIn-Omni-2B` (`> 47.80%`).
+> - **Tier-1 `VoiceAgentBench-EN-Core (n=765, BF16, do_sample=False)`**: `Rush-2B v1.9` reaches **`47.55%`** (`ST 51.06% | PA 40.00% | SQ 5.00% | MT 46.70% | Safety 95.00%`) — **Tier-1 parity** (`-0.25pp`) with non-commercial `EdgeIn-Omni-2B` (`47.80%`, `CC BY-NC-SA 4.0`), **outperforming EdgeIn on `parallel` (`40.00% vs 36.80%`, `+3.20pp`) and `seqdep` (`5.00% vs 2.50%`, `2×`)**, tying `safety` (`95.00%`), with strict **`PT_diff == 0.0`** and **`175 ms`** Apple Silicon MLX TTFA.
+> - **Strict Sample-Size Discipline (Zero `n=100` vs `n=4,049` Mixing)**:
+>   - `VoiceBench Core-3 (full n=4,049)`: **`Rush-4B B3 = 71.89%`** (`+8.04pp` vs `EdgeIn`), `EdgeIn-Omni-2B = 63.85%` (`OBQA-455 52.53% | MMSU-3074 39.98% | Adv-520 99.04%`), `Rush-2B M1 (initial) = 63.24%` (`OBQA-455 56.04%`, `+3.51pp` vs EdgeIn).
+>   - `VoiceBench n=100 Probe (explicitly n=100)`: `Rush-2B v1.9` reaches `OBQA-100 = 61.0% (Ret 92.4%)`, `MMSU-100 = 48.0% (Ret 80.0%)`.
+> - **Audio Fast-Head `v10.2` & Native Apple Silicon Runtime**: `0.92M` pure-acoustic wake (`1.7–2.7 ms`, `0/5` noise FP, `p_echo=1.000`, `0.990–0.996` ZH true barge-in); `6.25Hz` Cross-Modal Audio Projector (`1L 16384d GELU`, `0.93 ms`); native MLX Mac App in [`rush-live/`](rush-live/) (`175 ms` TTFA, `314 MB` Kokoro TTS).
+> - **Explicit Honest Scope**: `Rush-2B v1.9` is **Audio+Text** (native `Qwen/Qwen3.5-2B` vision weights remain untouched at `PT_diff == 0.0`; vision inference wrapper coming next).
 
-**Rush** is a **100% Apache-2.0** (zero commercial revenue cap, vs LFM Open License `$10M` cap) family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, `v0.3.0 Rush-2B`, and `v0.4.0 Rush-4B`) remain independently downloadable with historical weights preserved.**
+**Rush** is a **100% Apache-2.0** (zero commercial revenue cap, vs LFM Open License `$10M` cap) family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, `v0.3.0 / v1.9 Rush-2B`, and `v0.4.0 Rush-4B`) remain independently downloadable with historical weights preserved.**
 
-- **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (adds audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro / `93.65%` retention / `Volc-42 38/42 (90.48%)`, orthogonal model merging results, and RLVR stop-loss) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
+- **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro `n=4,049` / `93.65%` retention / `Volc-42 38/42 (90.48%)` + **`Rush-2B v1.9`** `47.55%` VAB-765) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
+- **Live Mac App**: [`rush-live/`](rush-live/) (native Apple Silicon MLX full-duplex voice agent, `Fast-Head v10.2`, `SpokenToolDemuxer`, `175 ms` TTFA)
 - **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenAdapter v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B / 4B` ablations)
 > **Sibling Project — [Hardware Arena](https://shiyao-huang.github.io/hardware-arena/)** ([GitHub](https://github.com/Shiyao-Huang/hardware-arena)): *LMArena for Edge AI Silicon* — live blind latency battles & acceleration leaderboard across 82 edge chips × small LLMs (Apple Silicon, RK3562, Jetson, etc.).
-> **Anti-Noise Defense Suite — [Duplex-Noise-Bench](https://huggingface.co/swmt/duplex-noise-bench-heads)** ([GitHub](https://github.com/Shiyao-Huang/duplex-noise-bench)): *100% Apache-2.0* decoupled anti-noise enhancement & full-duplex defense modules (`PreEncoderTSE`, `FastReflexHead`, `SemanticAddresseeHead`, zero backbone drift).
+> **Anti-Noise Defense Suite — [Duplex-Noise-Bench](https://huggingface.co/swmt/duplex-noise-bench-heads)** ([GitHub](https://github.com/Shiyao-Huang/duplex-noise-bench)): *100% Apache-2.0* decoupled anti-noise & full-duplex defense modules (`Fast-Head v10.2` `0.92M` `1.7–2.7 ms`, `PreEncoderTSE`, `FastReflexHead`, `SemanticAddresseeHead`, zero backbone drift).
 
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 
 <p align="center">
+  <img src="assets/rush_2b_v19_vs_edgein_vab765.svg" alt="Rush-2B v1.9 (47.55%, Apache-2.0) vs EdgeIn-Omni-2B (47.80%, CC BY-NC-SA) on VoiceAgentBench-EN-Core (n=765, BF16)" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/rush_2b_evolution_scatter.svg" alt="Rush-2B Public Iteration History on VoiceAgentBench-EN-Core (n=765): M1 (39.79%) to v1.9 (47.55%, +7.76pp) vs EdgeIn-Omni-2B (47.80%)" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/rush_tier1_overview.svg" alt="Rush Tier-1 Family Overview: VoiceBench Core-3 (full n=4,049) and VoiceAgentBench-EN-Core (n=765)" width="960"/>
+</p>
+
+<p align="center">
   <img src="assets/fig_rush_v04_pareto_scatter.svg" alt="Rush v0.4 Family vs Open Speech and Full-Duplex LLMs (VoiceBench Core-3 Pareto, Log-X)" width="960"/>
-</p>
-
-<p align="center">
-  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB, Apple Silicon MLX Speed and v0.5–v1.2 Milestones" width="960"/>
-</p>
-
-<p align="center">
-  <img src="assets/fig_rush_vs_edgein_vab765.svg" alt="Rush (v0.5–v1.2, Apache-2.0, BF16) vs EdgeIn-Omni-2B (CC BY-NC-SA) and Open Peers on VoiceAgentBench-EN" width="960"/>
 </p>
 
 <p align="center">
@@ -46,7 +54,7 @@
 | Version | Model | LLM Params | Best For | Key Audited Metrics (`pure_text_max_abs_diff == 0.0`, Apache-2.0) | Hugging Face / Assets |
 |---|---|---:|---|---|---|
 | **`v0.4.0`** *(Latest Flagship)* | **Rush-4B** (`Modular-Merge B3`) | **`4.0B`** | Flagship `4B` bilingual full-duplex SOTA (`77.66 MB` adapter, `93.65%` acoustic retention) | FULL `VoiceBench Core-3 (n=4,049)` **`71.89%`** (`OBQA 71.65% / Adv 99.62% [100% ret] / MMSU 44.40%`), **`Volc-42 38/42 (90.48%)`** (> `Sophon-32B`), `FC 8/10 (Prec 100%, FPR 0%)` | [swmt/Rush-4B](https://huggingface.co/swmt/Rush-4B) |
-| **`v0.3.0`** *(Latest 2B)* | **Rush-2B** (`Modular-Merge M1` + `TTS-Adapter v2 cap=0.10` + `Gate v9` + `MTP-4 v2`; `v0.2.0` preserved) | **`2.0B`** | Flagship `≤2B` E2E full-duplex speech + FC & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`63.24%`** (`+2.70pp`, `ret 85.22%`, `31.62/B`), **`Volc-42 37/42 (88.10%)`**, `TTS-Adapter v2` MLX `TTFA 176.4 ms / RTF 0.456` (`tool_leak=0`), `Gate v9` FDB `77.67%` (`L2 Cal 81.62%`) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
+| **`v1.9` Tier-1** *(Latest 2B)* | **Rush-2B** (`v1.9` + `Fast-Head v10.2` + `SpokenToolDemuxer`; `v0.3.0 M1` & `v0.2.0` preserved) | **`2.0B`** | Flagship `2B` Apache-2.0 speech agent & Apple Silicon MLX (`Audio+Text`, vision untouched) | **`VAB-765 (n=765)` `47.55%`** (`PA 40.00%` `+3.20pp`, `SQ 5.00%` `2×`, `Safety 95.00%`), `n=100` probe: `OBQA-100 61.0% / MMSU-100 48.0%`; `M1` init `Core-3 (n=4,049)` `63.24%` (`Volc-42 37/42`), MLX `175 ms` TTFA | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush-live/`](rush-live/) · [`rush_2b/`](rush_2b/) |
 | **`v0.2.0`** *(Preserved)* | **Rush-2B** (`v8.2-FKL` + `v10-LH`) | **`2.0B`** | Chinese open-chat (`Free-32 20/32`) & long-horizon memory (`LH-24 15/24`) | FULL `VoiceBench Core-3 60.54%`, `Volc-42 36/42 (85.71%)`, `Free-32 20/32 (62.50%)`, `LH-24 15/24 (62.50%)` | [swmt/Rush-2B (`variants/`)](https://huggingface.co/swmt/Rush-2B/tree/main/variants) |
 | **`v0.2.0`** *(Latest 0.8B)* | **Rush-0.8B** (`LS-MOPD` DualFFN; `v0.1.0` P1+DAPO preserved) | **`0.85B`** | Edge bilingual Speech-QA & safety (`2.39 GB` VRAM, zero extra inference bytes) | FULL `VoiceBench Core-3 (n=4,049)` **`57.88%`** (`92.28%` ret., `72.35/B`), **`MMSU 43.56%`** (`107.72%` ret.), **`AdvBench 94.04%`**, `ZH-80 85.0%` valid, `0.238 ms` `FastReflex` | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
 | **`v0.1.0`** *(Preserved)* | **Rush-0.3B** (`DualFFN` Stage P1+DAPO) | **`0.32B`** | Ultra-edge `1.12 GB` VRAM / `256 MB` MLX W4 & strong English `MMSU` | FULL `VoiceBench Core-3 52.97%`, **`MMSU 44.83%`** (`95% CI 43.1–46.6`), `28.47 ms` TTFT (`4090`), `0.151 ms` `FastReflex`, `0.00%` self-echo FPR | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
@@ -62,6 +70,7 @@
 | `LFM2-Audio-1.5B` (2025) | 1.2 | LFM Open (`$10M` cap) | — | 31.95% | 44.40% | 67.33% | 47.89% | — |
 | `LFM2.5-Audio-1.5B*` (2026) | 1.5 | LFM Open (`$10M` cap) | — | N/R | N/R | N/R | *9-sub\* only* | — |
 | `LFM3-Audio-2B*` (2026) | 2.0 | LFM Open (`$10M` cap) | — | N/R | N/R | N/R | 73.13%* *(9-sub)* | — |
+| `EdgeIn-Omni-2B` (2026) | 2.0 | CC BY-NC-SA 4.0 (Non-Com.) | 7/33 degraded | 39.98% | 52.53% | 99.04% | 63.85% | — |
 | `LFM3-Omni-2B*` (2026) | 2.2 | LFM Open (`$10M` cap) | — | N/R | N/R | N/R | 64.73%* *(9-sub)* | — |
 | `Sophon-Realtime-4B-Flash*` (2026) | 4.0 | Open | — | 41.30% | N/R | N/R | 62.40%* *(9-sub)* | 34/42 (80.95%) |
 | `Phi-4-Multimodal` (2025) | 5.6 | MIT | — | 42.19% | 65.93% | 100.00% | 69.37% | — |
@@ -76,7 +85,7 @@
 | `Sophon-Realtime-32B-Flash` (2026) | 32.0 | Open | — | 70.80% | N/R | N/R | — | 37/42 (88.10%) |
 | **`Rush-0.3B` (`v0.1.0`, DualFFN)** | **0.32** | **Apache-2.0 (No Cap)** | **0.0** | **44.83%** | 40.44% | 73.65% | **52.97%** | — |
 | **`Rush-0.8B` (`v0.2.0`, LS-MOPD)** | **0.85** | **Apache-2.0 (No Cap)** | **0.0** | **43.56%** | 36.04% | **94.04%** | **57.88%** | — |
-| **`Rush-2B` (`v0.3.0`, Modular-Merge M1)** | **2.0** | **Apache-2.0 (No Cap)** | **0.0** | 37.15% | 56.04% | 96.54% | **63.24%** | 37/42 (88.10%) |
+| **`Rush-2B` (`v1.9` Tier-1 / `M1` init)** | **2.0** | **Apache-2.0 (No Cap)** | **0.0** | 37.15% *(M1; v1.9 `n=100`: 48.0%)* | **56.04%** *(M1; v1.9 `n=100`: 61.0%)* | 96.54% | **63.24%** *(M1 init; `VAB-765 47.55%`)* | 37/42 (88.10%) |
 | **`Rush-4B` (`v0.4.0`, Modular-Merge B3)** | **4.0** | **Apache-2.0 (No Cap)** | **0.0** | **44.40%** | **71.65%** | **99.62%** | **71.89%** (`ret 93.65%`) | **38/42 (90.48%)** |
 
 ## `v0.2.0` (`Rush-2B` & `Rush-0.8B`) Highlights & `Sophon-Realtime` Comparison
@@ -222,7 +231,7 @@ Peer point estimates come from the project comparison table (not re-fetched from
 | FastReflex | 0.151 ms |
 | Residual TTS self-echo FPR | 0.00% (0/32) |
 
-### Apple Silicon MLX (user-stated Apple M6, 16 GB / copizza5)
+### Apple Silicon MLX (user-stated Apple M6, 16 GB)
 
 From `mlx_m6_tps_bench.json` (`compiled=true`). The JSON has no chip field; the chip label is the authors' statement. 213.0 MB is core weights, not peak memory.
 
@@ -240,7 +249,7 @@ Ten-decision P50 latency is 110.4 ms on a consumer RTX 4090, with 96.00% ten-way
 
 ## Real-World Anti-Noise Benchmark & Zero-Drift Methods (`duplex-noise-bench`)
 
-For real-room deployment (office typing/AC, cafe babble, living-room TV, street commute, acoustic self-echo, far-field bystanders, equal-loudness cocktail-party speech, and same-volume side-conversations), we release a companion commercial-safe (zero `CC-BY-NC`) dataset pipeline, frozen 5-environment World-Noise Verification Gate, and four strictly decoupled zero-drift defense modules (`PreEncoderTSE`, `FastReflexHead`, `SemanticAddresseeHead`, `Surgical Diff-LoRA`):
+For real-room deployment (office typing/AC, cafe babble, living-room TV, street commute, acoustic self-echo, far-field bystanders, equal-loudness cocktail-party speech, and same-volume side-conversations), we release a companion commercial-safe (zero `CC-BY-NC`) dataset pipeline, frozen 5-environment World-Noise Verification Gate, and strictly decoupled zero-drift defense modules (`Audio Fast-Head v10.2` `0.92M` `1.7–2.7 ms`, `PreEncoderTSE`, `FastReflexHead`, `SemanticAddresseeHead`, `Modular Audio Adapter`):
 
 - **GitHub**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 - **Hugging Face Dataset**: [swmt/duplex-noise-bench](https://huggingface.co/datasets/swmt/duplex-noise-bench)
