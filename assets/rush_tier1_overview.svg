@@ -27,7 +27,7 @@
   <text x="658" y="118" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="700">Fast-Head v10.2: 0.92M · 1.7–2.7ms</text>
 
   <text x="1266" y="64" text-anchor="end" fill="#7dd3fc" font-size="13" font-weight="700">All GPU Evals: BF16 · Greedy</text>
-  <text x="1266" y="86" text-anchor="end" fill="#94a3b8" font-size="11.5">Strict Sample-Size Separation (n=765 / 4,049 / 100)</text>
+  <text x="1266" y="86" text-anchor="end" fill="#94a3b8" font-size="11.5">Full-Scale Benchmarks Only (n=765 / n=4,049)</text>
 
   <!-- 4 Top KPI Cards -->
   <!-- Card 1 -->
@@ -51,10 +51,10 @@
   <!-- Card 3 -->
   <rect x="668" y="156" width="302" height="114" rx="12" fill="#11192e" stroke="#253352"/>
   <rect x="668" y="156" width="302" height="4" rx="2" fill="#a78bfa"/>
-  <text x="686" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Rush-2B v1.9 Probe (n=100)</text>
-  <text x="686" y="222" fill="#a78bfa" font-size="28" font-weight="800">61.0% / 48.0%</text>
-  <text x="686" y="244" fill="#cbd5e1" font-size="11.5">OBQA-100 (Ret 92.4%) · MMSU-100 (Ret 80.0%)</text>
-  <text x="686" y="260" fill="#94a3b8" font-size="11">Explicitly labeled n=100 (distinct from n=4,049)</text>
+  <text x="686" y="184" fill="#94a3b8" font-size="11.5" font-weight="600">Zero Text Drift &amp; Local MLX</text>
+  <text x="686" y="222" fill="#a78bfa" font-size="28" font-weight="800">0.0 · 175ms</text>
+  <text x="686" y="244" fill="#cbd5e1" font-size="11.5">PT_diff == 0.0 (bit-exact base LLM)</text>
+  <text x="686" y="260" fill="#94a3b8" font-size="11">Apple Silicon MLX TTFA · 100% Apache-2.0</text>
 
   <!-- Card 4 -->
   <rect x="988" y="156" width="304" height="114" rx="12" fill="#11192e" stroke="#253352"/>
@@ -147,5 +147,5 @@
   <rect x="28" y="638" width="1264" height="84" rx="12" fill="#11192e" stroke="#253352"/>
   <text x="52" y="668" fill="#f8fafc" font-size="13.5" font-weight="700">Verified Evaluation Protocol Discipline</text>
   <text x="52" y="692" fill="#94a3b8" font-size="12">• Every GPU benchmark reported in BF16 with greedy decoding (do_sample=False) and deterministic scoring — no cherry-picked multi-prompt best-of-N.</text>
-  <text x="52" y="710" fill="#94a3b8" font-size="12">• Sample sizes (n=765, n=4,049, n=455, n=520, n=3,074, n=100) are explicitly separated and never mixed across tables or charts.</text>
+  <text x="52" y="710" fill="#94a3b8" font-size="12">• 100% full-scale benchmarks only (VoiceAgentBench-EN n=765; VoiceBench Core-3 full n=4,049: OBQA-455 + AdvBench-520 + MMSU-3,074).</text>
 </svg>
