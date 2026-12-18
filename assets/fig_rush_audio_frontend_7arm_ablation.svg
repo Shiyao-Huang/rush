@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="540" fill="#fffaf7" rx="12"/>
+<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Audio Front-End Mapping Space: 7-Arm Controlled Ablation (BF16, PT_diff = 0.0)</text>
+<text x="48" y="62" font-size="13" fill="#52525b">Evaluating 6.25Hz token halving vs 12.5Hz, AudioSpecial boundary tokens, and eliminating Multi-Tap, MultiScaleConv, Post-RMSNorm &amp; Online VQ.</text>
+<rect x="44" y="80" width="710" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="64" y="104" font-size="14.5" font-weight="700" fill="#18181b">(a) 7-Arm Downstream AvgMC_Ret (%) &amp; Conditional Entropy (H_ema)</text>
+<text x="258" y="145" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="end">D2: Strided 6.25Hz ★ (2x Prefill)</text>
+<rect x="268" y="130" width="232.3" height="22" rx="4" fill="#e11d48" opacity="0.92"/>
+<text x="508.3" y="145" font-size="11.8" font-weight="700" fill="#e11d48">64.39%</text>
+<text x="562.3" y="145" font-size="10" fill="#64748b">OBQA Ret 77.4% | 0.5x KV</text>
+<text x="258" y="195" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="end">E1: AudioSpecial (12.5Hz)</text>
+<rect x="268" y="180" width="219.9" height="22" rx="4" fill="#0f766e" opacity="0.92"/>
+<text x="495.9" y="195" font-size="11.8" font-weight="700" fill="#0f766e">63.73%</text>
+<text x="549.9" y="195" font-size="10" fill="#64748b">Lowest H_ema (0.1890)</text>
+<text x="258" y="245" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">Base M0: 12.5Hz Pre-LN</text>
+<rect x="268" y="230" width="219.9" height="22" rx="4" fill="#2563eb" opacity="0.92"/>
+<text x="495.9" y="245" font-size="11.8" font-weight="700" fill="#2563eb">63.73%</text>
+<text x="549.9" y="245" font-size="10" fill="#64748b">Baseline reference</text>
+<text x="258" y="295" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">E3: Special + Post-RMSNorm</text>
+<rect x="268" y="280" width="171.7" height="22" rx="4" fill="#71717a" opacity="0.92"/>
+<text x="447.7" y="295" font-size="11.8" font-weight="700" fill="#71717a">61.16%</text>
+<text x="501.7" y="295" font-size="10" fill="#64748b">-2.6pp (eliminated)</text>
+<text x="258" y="345" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">E2: Post-RMSNorm</text>
+<rect x="268" y="330" width="169.3" height="22" rx="4" fill="#71717a" opacity="0.92"/>
+<text x="445.3" y="345" font-size="11.8" font-weight="700" fill="#71717a">61.03%</text>
+<text x="499.3" y="345" font-size="10" fill="#64748b">-2.7pp, H_ema +0.023</text>
+<text x="258" y="395" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">C1: Multi-Tap (L4/L10/L17)</text>
+<rect x="268" y="380" width="151.7" height="22" rx="4" fill="#94a3b8" opacity="0.92"/>
+<text x="427.7" y="395" font-size="11.8" font-weight="700" fill="#94a3b8">60.09%</text>
+<text x="481.7" y="395" font-size="10" fill="#64748b">-3.6pp (collapses 86% top)</text>
+<text x="258" y="445" font-size="11.5" font-weight="500" fill="#18181b" text-anchor="end">D1: MultiScaleConv (12.5Hz)</text>
+<rect x="268" y="430" width="134.2" height="22" rx="4" fill="#94a3b8" opacity="0.92"/>
+<text x="410.2" y="445" font-size="11.8" font-weight="700" fill="#94a3b8">59.16%</text>
+<text x="464.2" y="445" font-size="10" fill="#64748b">-4.6pp (breaks alignment)</text>
+<text x="64" y="496" font-size="11" fill="#52525b">Additional Negative Control: Online unpretrained Residual VQ collapsed downstream retention by -12pp (eliminated).</text>
+<rect x="770" y="80" width="386" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="790" y="104" font-size="14.5" font-weight="700" fill="#18181b">(b) Proven Front-End Design Rules</text>
+<rect x="790" y="124" width="346" height="64" rx="8" fill="#f0fdfa" stroke="#e7e5e4"/>
+<text x="802" y="145" font-size="12" font-weight="700" fill="#0f766e">KEEP: 6.25Hz Anti-Aliased Stride</text>
+<text x="802" y="163" font-size="10.4" fill="#3f3f46">Halves audio tokens -&gt; 2x Prefill speed &amp;</text>
+<text x="802" y="178" font-size="10.4" fill="#3f3f46">0.5x KV Cache; boosts OBQA retention to 77.42%.</text>
+<rect x="790" y="198" width="346" height="64" rx="8" fill="#eff6ff" stroke="#e7e5e4"/>
+<text x="802" y="219" font-size="12" font-weight="700" fill="#2563eb">KEEP: 12.5Hz for Exact Slot ASR</text>
+<text x="802" y="237" font-size="10.4" fill="#3f3f46">Preserves phoneme-level resolution for proper</text>
+<text x="802" y="252" font-size="10.4" fill="#3f3f46">nouns &amp; tool arguments (EN_WER 2.26%).</text>
+<rect x="790" y="272" width="346" height="64" rx="8" fill="#fff1f2" stroke="#e7e5e4"/>
+<text x="802" y="293" font-size="12" font-weight="700" fill="#e11d48">KEEP: AudioSpecial + Pre-LN</text>
+<text x="802" y="311" font-size="10.4" fill="#3f3f46">Zero-vocab boundary residuals drop conditional</text>
+<text x="802" y="326" font-size="10.4" fill="#3f3f46">entropy H_ema from 0.1971 to 0.1890.</text>
+<rect x="790" y="346" width="346" height="64" rx="8" fill="#f8fafc" stroke="#e7e5e4"/>
+<text x="802" y="367" font-size="12" font-weight="700" fill="#71717a">DROP: Multi-Tap &amp; MultiScaleConv</text>
+<text x="802" y="385" font-size="10.4" fill="#3f3f46">Multi-Tap softmax collapses 86% to top layer (-3.6pp);</text>
+<text x="802" y="400" font-size="10.4" fill="#3f3f46">local conv at 12.5Hz hurts (-4.6pp).</text>
+<rect x="790" y="420" width="346" height="64" rx="8" fill="#f8fafc" stroke="#e7e5e4"/>
+<text x="802" y="441" font-size="12" font-weight="700" fill="#71717a">DROP: Post-RMSNorm &amp; Online VQ</text>
+<text x="802" y="459" font-size="10.4" fill="#3f3f46">Post-RMSNorm raises entropy (-2.7pp); online</text>
+<text x="802" y="474" font-size="10.4" fill="#3f3f46">unpretrained VQ causes -12pp bottleneck.</text>
+</svg>

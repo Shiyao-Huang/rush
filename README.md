@@ -4,12 +4,13 @@
 > **对标 EdgeIn-Omni-2B 的 100% Apache-2.0 可商用开源版本（目标：全面超越 EdgeIn-Omni-2B）**
 >
 > - **Already surpassing `EdgeIn-Omni-2B` on 6 hard dimensions (`BF16`)**: Safety (`100.0%` vs `95.0%`), Single-Tool Selection (`100.0%` vs `96.45%`), `OBQA-100` Retention (`81.25%` vs `77.50%`), Zero Text Degradation (`PT_diff == 0.0` vs `7/33` text degradation), Edge TTS footprint (`314 MB Kokoro` vs `870 MB Talker`), and Commercial License (**`100% Apache-2.0`** vs `CC BY-NC-SA 4.0`).
+> - **Native Edge Speed & Architecture vs `EdgeIn-Omni-2B`**: `6.25Hz` Cross-Modal Audio Projector (`1L 16384d GELU`, `0.93 ms`) halves audio tokens (`2×` Prefill speedup, `0.5×` KV Cache); native **Apple Silicon MLX 8-bit** full-duplex runs at **`TTFA 138.7 ms`**, WS first-audio **`239 ms`**, **Kokoro `RTF = 0.0316`** (`0` jank, vs CUDA-bound runtime); `314 MB` Kokoro TTS (`2.8×` lighter than `870 MB` Talker); hot-swappable orthogonal `Anchor ⊕ Safety` modules (`cos = 0.0`); **`100% Apache-2.0`** (vs `CC BY-NC-SA 4.0`).
 > - **Transparent `VoiceAgentBench-EN-Core (n=765, BF16)` progress**: `Rush-2B v0.6` has closed to **`44.30%` vs `47.80%`** (only `3.50pp` behind, already surpassing `Rush-4B B3 42.88%`); `v1.3` is actively training to surpass `EdgeIn-Omni-2B` (`> 47.80%`).
 
 **Rush** is a **100% Apache-2.0** (zero commercial revenue cap, vs LFM Open License `$10M` cap) family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, `v0.3.0 Rush-2B`, and `v0.4.0 Rush-4B`) remain independently downloadable with historical weights preserved.**
 
-- **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (adds audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro / `93.65%` retention / `Volc-42 38/42 (90.48%)`, cross-scale `Q2 L8–15` lesion confirmation, and RLVR stop-loss) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
-- **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenBridge v2` + `SpokenToolDemuxer`)
+- **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (adds audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro / `93.65%` retention / `Volc-42 38/42 (90.48%)`, orthogonal model merging results, and RLVR stop-loss) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
+- **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenAdapter v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B / 4B` ablations)
 - **Family Collection**: [Rush Collection on Hugging Face](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5) · **Interactive Space**: [swmt/rush](https://huggingface.co/spaces/swmt/rush) · **Anti-Noise Suite**: [Shiyao-Huang/duplex-noise-bench](https://github.com/Shiyao-Huang/duplex-noise-bench)
 
@@ -18,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB, Ridge Bridge and v0.5–v1.2 Milestones" width="960"/>
+  <img src="assets/fig_rush_v04_evolution_curve.svg" alt="Rush Engineering Evolution: 5-Generation Scaling, Hybrid L1/L2 FDB, Apple Silicon MLX Speed and v0.5–v1.2 Milestones" width="960"/>
 </p>
 
 <p align="center">
@@ -26,7 +27,11 @@
 </p>
 
 <p align="center">
-  <img src="assets/fig_rush_bridge_width_depth_law.svg" alt="Bridge-NAS Law: 1L 16384d Width Inverted-U Turnover and Iso-Parametric Wide-Shallow Dominance" width="960"/>
+  <img src="assets/fig_rush_projector_width_depth_law.svg" alt="Cross-Modal Audio Projector (1L 16384d GELU) Width Inverted-U and Iso-Parametric Wide-Shallow Dominance" width="960"/>
+</p>
+
+<p align="center">
+  <img src="assets/fig_rush_audio_frontend_7arm_ablation.svg" alt="Audio Front-End Mapping Space 7-Arm Controlled Ablation (6.25Hz vs 12.5Hz, AudioSpecial, Pre-LN)" width="960"/>
 </p>
 
 <p align="center">
@@ -37,8 +42,8 @@
 
 | Version | Model | LLM Params | Best For | Key Audited Metrics (`pure_text_max_abs_diff == 0.0`, Apache-2.0) | Hugging Face / Assets |
 |---|---|---:|---|---|---|
-| **`v0.4.0`** *(Latest Flagship)* | **Rush-4B** (`8D-TIES Champion B3`) | **`4.0B`** | Flagship `4B` bilingual full-duplex SOTA (`77.66 MB` adapter, `93.65%` acoustic retention) | FULL `VoiceBench Core-3 (n=4,049)` **`71.89%`** (`OBQA 71.65% / Adv 99.62% [100% ret] / MMSU 44.40%`), **`Volc-42 38/42 (90.48%)`** (> `Sophon-32B`), `FC 8/10 (Prec 100%, FPR 0%)` | [swmt/Rush-4B](https://huggingface.co/swmt/Rush-4B) |
-| **`v0.3.0`** *(Latest 2B)* | **Rush-2B** (`TIES-Causal M1` + `Bridge v2 cap=0.10` + `Gate v9` + `MTP-4 v2`; `v0.2.0` preserved) | **`2.0B`** | Flagship `≤2B` E2E full-duplex speech + FC & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`63.24%`** (`+2.70pp`, `ret 85.22%`, `31.62/B`), **`Volc-42 37/42 (88.10%)`**, `Bridge v2` MLX `TTFA 176.4 ms / RTF 0.456` (`tool_leak=0`), `Gate v9` FDB `77.67%` (`L2 Cal 81.62%`) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
+| **`v0.4.0`** *(Latest Flagship)* | **Rush-4B** (`Modular-Merge B3`) | **`4.0B`** | Flagship `4B` bilingual full-duplex SOTA (`77.66 MB` adapter, `93.65%` acoustic retention) | FULL `VoiceBench Core-3 (n=4,049)` **`71.89%`** (`OBQA 71.65% / Adv 99.62% [100% ret] / MMSU 44.40%`), **`Volc-42 38/42 (90.48%)`** (> `Sophon-32B`), `FC 8/10 (Prec 100%, FPR 0%)` | [swmt/Rush-4B](https://huggingface.co/swmt/Rush-4B) |
+| **`v0.3.0`** *(Latest 2B)* | **Rush-2B** (`Modular-Merge M1` + `TTS-Adapter v2 cap=0.10` + `Gate v9` + `MTP-4 v2`; `v0.2.0` preserved) | **`2.0B`** | Flagship `≤2B` E2E full-duplex speech + FC & Apple Silicon MLX | FULL `VoiceBench Core-3 (n=4,049)` **`63.24%`** (`+2.70pp`, `ret 85.22%`, `31.62/B`), **`Volc-42 37/42 (88.10%)`**, `TTS-Adapter v2` MLX `TTFA 176.4 ms / RTF 0.456` (`tool_leak=0`), `Gate v9` FDB `77.67%` (`L2 Cal 81.62%`) | [swmt/Rush-2B](https://huggingface.co/swmt/Rush-2B) · [`rush_2b/`](rush_2b/) |
 | **`v0.2.0`** *(Preserved)* | **Rush-2B** (`v8.2-FKL` + `v10-LH`) | **`2.0B`** | Chinese open-chat (`Free-32 20/32`) & long-horizon memory (`LH-24 15/24`) | FULL `VoiceBench Core-3 60.54%`, `Volc-42 36/42 (85.71%)`, `Free-32 20/32 (62.50%)`, `LH-24 15/24 (62.50%)` | [swmt/Rush-2B (`variants/`)](https://huggingface.co/swmt/Rush-2B/tree/main/variants) |
 | **`v0.2.0`** *(Latest 0.8B)* | **Rush-0.8B** (`LS-MOPD` DualFFN; `v0.1.0` P1+DAPO preserved) | **`0.85B`** | Edge bilingual Speech-QA & safety (`2.39 GB` VRAM, zero extra inference bytes) | FULL `VoiceBench Core-3 (n=4,049)` **`57.88%`** (`92.28%` ret., `72.35/B`), **`MMSU 43.56%`** (`107.72%` ret.), **`AdvBench 94.04%`**, `ZH-80 85.0%` valid, `0.238 ms` `FastReflex` | [swmt/Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) |
 | **`v0.1.0`** *(Preserved)* | **Rush-0.3B** (`DualFFN` Stage P1+DAPO) | **`0.32B`** | Ultra-edge `1.12 GB` VRAM / `256 MB` MLX W4 & strong English `MMSU` | FULL `VoiceBench Core-3 52.97%`, **`MMSU 44.83%`** (`95% CI 43.1–46.6`), `28.47 ms` TTFT (`4090`), `0.151 ms` `FastReflex`, `0.00%` self-echo FPR | [swmt/Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) |
@@ -68,8 +73,8 @@
 | `Sophon-Realtime-32B-Flash` (2026) | 32.0 | Open | — | 70.80% | N/R | N/R | — | 37/42 (88.10%) |
 | **`Rush-0.3B` (`v0.1.0`, DualFFN)** | **0.32** | **Apache-2.0 (No Cap)** | **0.0** | **44.83%** | 40.44% | 73.65% | **52.97%** | — |
 | **`Rush-0.8B` (`v0.2.0`, LS-MOPD)** | **0.85** | **Apache-2.0 (No Cap)** | **0.0** | **43.56%** | 36.04% | **94.04%** | **57.88%** | — |
-| **`Rush-2B` (`v0.3.0`, TIES-Causal M1)** | **2.0** | **Apache-2.0 (No Cap)** | **0.0** | 37.15% | 56.04% | 96.54% | **63.24%** | 37/42 (88.10%) |
-| **`Rush-4B` (`v0.4.0`, 8D-TIES B3)** | **4.0** | **Apache-2.0 (No Cap)** | **0.0** | **44.40%** | **71.65%** | **99.62%** | **71.89%** (`ret 93.65%`) | **38/42 (90.48%)** |
+| **`Rush-2B` (`v0.3.0`, Modular-Merge M1)** | **2.0** | **Apache-2.0 (No Cap)** | **0.0** | 37.15% | 56.04% | 96.54% | **63.24%** | 37/42 (88.10%) |
+| **`Rush-4B` (`v0.4.0`, Modular-Merge B3)** | **4.0** | **Apache-2.0 (No Cap)** | **0.0** | **44.40%** | **71.65%** | **99.62%** | **71.89%** (`ret 93.65%`) | **38/42 (90.48%)** |
 
 ## `v0.2.0` (`Rush-2B` & `Rush-0.8B`) Highlights & `Sophon-Realtime` Comparison
 

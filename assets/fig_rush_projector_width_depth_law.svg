@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="540" fill="#fffaf7" rx="12"/>
+<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Cross-Modal Audio Projector Architecture Law: 1L 16384d Width Peak &amp; Wide-Shallow Dominance</text>
+<text x="48" y="62" font-size="13" fill="#52525b">Controlled ablation on 6.25Hz Pre-LN Cross-Modal Audio Projector (BF16, PT_diff = 0.0). Metric: AvgMC_Ret = mean(OBQA_ret, MMSU_ret) &amp; H_ema.</text>
+<rect x="44" y="80" width="556" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="64" y="104" font-size="14.5" font-weight="700" fill="#18181b">(a) 1L GELU Projector Width Sweep: Exact Inverted-U Peak at 16384d</text>
+<line x1="96" y1="428.0" x2="548" y2="428.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="432.0" font-size="11" fill="#64748b" text-anchor="end">40%</text>
+<line x1="96" y1="378.3" x2="548" y2="378.3" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="382.3" font-size="11" fill="#64748b" text-anchor="end">45%</text>
+<line x1="96" y1="328.7" x2="548" y2="328.7" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="332.7" font-size="11" fill="#64748b" text-anchor="end">50%</text>
+<line x1="96" y1="279.0" x2="548" y2="279.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="283.0" font-size="11" fill="#64748b" text-anchor="end">55%</text>
+<line x1="96" y1="229.3" x2="548" y2="229.3" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="233.3" font-size="11" fill="#64748b" text-anchor="end">60%</text>
+<line x1="96" y1="179.7" x2="548" y2="179.7" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="183.7" font-size="11" fill="#64748b" text-anchor="end">65%</text>
+<line x1="96" y1="130.0" x2="548" y2="130.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="86" y="134.0" font-size="11" fill="#64748b" text-anchor="end">70%</text>
+<rect x="284.0" y="130" width="76" height="298" fill="#fff1f2" opacity="0.88" rx="6"/>
+<text x="322.0" y="145" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">PEAK 16384d</text>
+<polyline points="122.0,372.9 222.0,216.5 322.0,193.6 422.0,231.0 522.0,251.2" fill="none" stroke="#e11d48" stroke-width="3.2"/>
+<circle cx="122.0" cy="372.9" r="5.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="122.0" y="360.9" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">45.5%</text>
+<text x="122.0" y="390.9" font-size="9.8" fill="#0f766e" text-anchor="middle">H=0.260</text>
+<text x="122.0" y="448" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="middle">4K</text>
+<text x="122.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">12.3MB | 0.87ms</text>
+<circle cx="222.0" cy="216.5" r="5.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="222.0" y="204.5" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">61.3%</text>
+<text x="222.0" y="234.5" font-size="9.8" fill="#0f766e" text-anchor="middle">H=0.217</text>
+<text x="222.0" y="448" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="middle">8K</text>
+<text x="222.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">23.8MB | 0.74ms</text>
+<circle cx="322.0" cy="193.6" r="6.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="322.0" y="181.6" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">63.6%</text>
+<text x="322.0" y="211.6" font-size="9.8" fill="#0f766e" text-anchor="middle">H=0.207</text>
+<text x="322.0" y="448" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="middle">16K ★</text>
+<text x="322.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">46.8MB | 0.93ms</text>
+<circle cx="422.0" cy="231.0" r="5.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="422.0" y="219.0" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">59.8%</text>
+<text x="422.0" y="249.0" font-size="9.8" fill="#0f766e" text-anchor="middle">H=0.198</text>
+<text x="422.0" y="448" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="middle">24K</text>
+<text x="422.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">69.8MB | 1.27ms</text>
+<circle cx="522.0" cy="251.2" r="5.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="522.0" y="239.2" font-size="12" font-weight="700" fill="#9f1239" text-anchor="middle">57.8%</text>
+<text x="522.0" y="269.2" font-size="9.8" fill="#0f766e" text-anchor="middle">H=0.209</text>
+<text x="522.0" y="448" font-size="11.5" font-weight="700" fill="#18181b" text-anchor="middle">32K</text>
+<text x="522.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">92.8MB | 1.55ms</text>
+<text x="64" y="494" font-size="11.2" fill="#52525b">Beyond 16384d, size &amp; latency double (92.8MB / 1.55ms) while downstream AvgMC_Ret drops (-5.8pp).</text>
+<rect x="616" y="80" width="540" height="432" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
+<text x="636" y="104" font-size="14.5" font-weight="700" fill="#18181b">(b) Iso-Parametric (~49M): 1L Wide Crushes 2L / 4L Deep</text>
+<line x1="668" y1="428.0" x2="1130" y2="428.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="432.0" font-size="11" fill="#64748b" text-anchor="end">0%</text>
+<line x1="668" y1="368.4" x2="1130" y2="368.4" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="372.4" font-size="11" fill="#64748b" text-anchor="end">15%</text>
+<line x1="668" y1="308.8" x2="1130" y2="308.8" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="312.8" font-size="11" fill="#64748b" text-anchor="end">30%</text>
+<line x1="668" y1="249.2" x2="1130" y2="249.2" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="253.2" font-size="11" fill="#64748b" text-anchor="end">45%</text>
+<line x1="668" y1="189.6" x2="1130" y2="189.6" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="193.6" font-size="11" fill="#64748b" text-anchor="end">60%</text>
+<line x1="668" y1="130.0" x2="1130" y2="130.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
+<text x="658" y="134.0" font-size="11" fill="#64748b" text-anchor="end">75%</text>
+<rect x="694.0" y="175.3" width="66" height="252.7" rx="6" fill="#e11d48" opacity="0.92"/>
+<text x="727.0" y="153.3" font-size="13" font-weight="700" fill="#e11d48" text-anchor="middle">63.6%</text>
+<text x="727.0" y="168.3" font-size="10.2" font-weight="600" fill="#52525b" text-anchor="middle">WINNER | H=0.21</text>
+<text x="727.0" y="448" font-size="11" font-weight="700" fill="#18181b" text-anchor="middle">1L GELU 16K</text>
+<text x="727.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">46.8MB | 0.93ms</text>
+<rect x="808.0" y="203.1" width="66" height="224.9" rx="6" fill="#2563eb" opacity="0.92"/>
+<text x="841.0" y="181.1" font-size="13" font-weight="700" fill="#2563eb" text-anchor="middle">56.6%</text>
+<text x="841.0" y="196.1" font-size="10.2" font-weight="600" fill="#52525b" text-anchor="middle">-7.0pp | H=0.23</text>
+<text x="841.0" y="448" font-size="11" font-weight="700" fill="#18181b" text-anchor="middle">1L SwiGLU 12K</text>
+<text x="841.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">45.8MB | 0.93ms</text>
+<rect x="922.0" y="288.2" width="66" height="139.8" rx="6" fill="#71717a" opacity="0.92"/>
+<text x="955.0" y="266.2" font-size="13" font-weight="700" fill="#71717a" text-anchor="middle">35.2%</text>
+<text x="955.0" y="281.2" font-size="10.2" font-weight="600" fill="#52525b" text-anchor="middle">-28.4pp | H=0.34</text>
+<text x="955.0" y="448" font-size="11" font-weight="700" fill="#18181b" text-anchor="middle">2L Res-MLP 8K</text>
+<text x="955.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">47.8MB | 1.02ms</text>
+<rect x="1036.0" y="300.5" width="66" height="127.5" rx="6" fill="#94a3b8" opacity="0.92"/>
+<text x="1069.0" y="278.5" font-size="13" font-weight="700" fill="#94a3b8" text-anchor="middle">32.1%</text>
+<text x="1069.0" y="293.5" font-size="10.2" font-weight="600" fill="#52525b" text-anchor="middle">-31.5pp | H=0.38</text>
+<text x="1069.0" y="448" font-size="11" font-weight="700" fill="#18181b" text-anchor="middle">4L Res-MLP 4K</text>
+<text x="1069.0" y="463" font-size="9.6" fill="#64748b" text-anchor="middle">48.3MB | 1.09ms</text>
+<text x="636" y="494" font-size="11.2" fill="#52525b">Cross-Modal Audio Projector (1L 16384d GELU): 0.93ms latency, +28 to +31pp over deep 2L/4L MLPs.</text>
+</svg>

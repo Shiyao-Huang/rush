@@ -21,8 +21,8 @@
 
   <!-- Header Banner -->
   <rect x="32" y="26" width="1336" height="122" rx="16" fill="url(#heroGrad)" stroke="#263556" stroke-width="1.5"/>
-  <text x="60" y="68" fill="#f8fafc" font-size="30" font-weight="800" letter-spacing="-0.5">Rush-2B v0.3.0 <tspan fill="#22c55e">(TIES-Causal M1)</tspan></text>
-  <text x="60" y="96" fill="#94a3b8" font-size="14">Zero-Whisper Native Full-Duplex Speech Model (2.0B Active) · 8D TIES Sign-Agree Merge + SpokenToolDemuxer + 5.25M HiddenBridge v2 (cap=0.10)</text>
+  <text x="60" y="68" fill="#f8fafc" font-size="30" font-weight="800" letter-spacing="-0.5">Rush-2B v0.3.0 <tspan fill="#22c55e">(Modular-Merge M1)</tspan></text>
+  <text x="60" y="96" fill="#94a3b8" font-size="14">Zero-Whisper Native Full-Duplex Speech Model (2.0B Active) · Modular Merge Sign-Agree Merge + SpokenToolDemuxer + 5.25M HiddenBprojector v2 (cap=0.10)</text>
 
   <!-- Header Badges -->
   <rect x="60" y="110" width="232" height="24" rx="12" fill="#0f291e" stroke="#22c55e" stroke-width="1"/>
@@ -61,7 +61,7 @@
   <!-- KPI 3 -->
   <rect x="572" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
   <rect x="572" y="168" width="254" height="4" rx="2" fill="#a78bfa"/>
-  <text x="588" y="196" fill="#94a3b8" font-size="12" font-weight="600">Pure-Text &amp; 8D Causal</text>
+  <text x="588" y="196" fill="#94a3b8" font-size="12" font-weight="600">Pure-Text &amp; Orthogonal</text>
   <text x="588" y="234" fill="#a78bfa" font-size="30" font-weight="800">0.000000</text>
   <text x="588" y="256" fill="#cbd5e1" font-size="11.5">max_abs_diff == 0.0 (4/4 PASS)</text>
   <text x="588" y="272" fill="#94a3b8" font-size="11">8D Probe: 0.9375 · P4_benign 0.75</text>
@@ -69,7 +69,7 @@
   <!-- KPI 4 -->
   <rect x="842" y="168" width="254" height="114" rx="14" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
   <rect x="842" y="168" width="254" height="4" rx="2" fill="#22c55e"/>
-  <text x="858" y="196" fill="#94a3b8" font-size="12" font-weight="600">Bridge v2 (cap=0.10) CER</text>
+  <text x="858" y="196" fill="#94a3b8" font-size="12" font-weight="600">Bprojector v2 (cap=0.10) CER</text>
   <text x="858" y="234" fill="#22c55e" font-size="32" font-weight="800">7.07%</text>
   <text x="962" y="234" fill="#86efac" font-size="14" font-weight="700">+1.33pp</text>
   <text x="858" y="256" fill="#cbd5e1" font-size="11.5">EVAL01–07 vs Vanilla 5.74%</text>
@@ -129,7 +129,7 @@
   <rect x="210" y="564" width="353.8" height="24" rx="5" fill="#475569"/>
   <text x="571" y="581" fill="#cbd5e1" font-size="11.5">60.41% (6.7/B)</text>
 
-  <!-- Right Panel: Core-3 Subsets & Bridge v2 Summary -->
+  <!-- Right Panel: Core-3 Subsets & Bprojector v2 Summary -->
   <rect x="720" y="302" width="648" height="346" rx="16" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
   <text x="744" y="334" fill="#f8fafc" font-size="16" font-weight="700">Detailed Verified Metrics &amp; Honest Disclosures</text>
 
@@ -167,11 +167,11 @@
   <text x="760" y="558" fill="#fef3c7" font-size="11.5">• Free-32 open ZH chat: 14/32 (+1 vs Arm A) vs v0.2.0 20/32 (retain v0.2.0 variant).</text>
   <text x="760" y="578" fill="#fef3c7" font-size="11.5">• FC 10-probe: semantic trigger 9/10 (TP 5/5), strict &lt;/tool_call&gt; close 6/10.</text>
   <text x="760" y="598" fill="#fef3c7" font-size="11.5">• MMSU 22–30s EN proper nouns &amp; CUDA TTS RTF 0.889 (MLX 4-bit achieves 0.456).</text>
-  <text x="760" y="618" fill="#94a3b8" font-size="11">• Bridge v2 cap=0.10: ZH_CER 16.84% / EN_WER 4.61% (simp-norm), tool_leak 0/17.</text>
+  <text x="760" y="618" fill="#94a3b8" font-size="11">• Bprojector v2 cap=0.10: ZH_CER 16.84% / EN_WER 4.61% (simp-norm), tool_leak 0/17.</text>
 
   <!-- Bottom Panel: Architecture Pipeline -->
   <rect x="32" y="668" width="1336" height="186" rx="16" fill="#11192e" stroke="#253352" stroke-width="1.2"/>
-  <text x="56" y="698" fill="#f8fafc" font-size="15.5" font-weight="700">End-to-End Streaming Architecture · Rush-2B M1 + SpokenToolDemuxer + HiddenBridge v2 (cap=0.10) → MLX Qwen3-TTS</text>
+  <text x="56" y="698" fill="#f8fafc" font-size="15.5" font-weight="700">End-to-End Streaming Architecture · Rush-2B M1 + SpokenToolDemuxer + HiddenBprojector v2 (cap=0.10) → MLX Qwen3-TTS</text>
 
   <!-- Arch Box 1 -->
   <rect x="56" y="718" width="215" height="112" rx="10" fill="#142038" stroke="#38bdf8" stroke-width="1.5"/>
@@ -202,7 +202,7 @@
 
   <!-- Arch Box 4 -->
   <rect x="884" y="718" width="225" height="112" rx="10" fill="#132533" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="996" y="744" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">HiddenBridge v2</text>
+  <text x="996" y="744" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">HiddenBprojector v2</text>
   <text x="996" y="766" text-anchor="middle" fill="#cbd5e1" font-size="11.5">5.25M SwiGLU · L2 Soft-Cap</text>
   <text x="996" y="786" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">cap = 0.10 (c45c8b29)</text>
   <text x="996" y="806" text-anchor="middle" fill="#94a3b8" font-size="10.5">base_tts_zero_mutation=true</text>
@@ -217,6 +217,6 @@
   <text x="1247" y="806" text-anchor="middle" fill="#94a3b8" font-size="10.5">24 kHz PCM · Rush Live</text>
 
   <!-- Footer -->
-  <text x="36" y="902" fill="#64748b" font-size="11.5">SHA-256: connector=e3820825… · audio_lora=30ec6b2a… · llm_lora=e36ca3ec… · bridge_5m_v2=c45c8b29…</text>
+  <text x="36" y="902" fill="#64748b" font-size="11.5">SHA-256: connector=e3820825… · audio_lora=30ec6b2a… · llm_lora=e36ca3ec… · bprojector_5m_v2=c45c8b29…</text>
   <text x="1364" y="902" text-anchor="end" fill="#64748b" font-size="11.5">Apache-2.0 · Official Evidence: #3982 / #3992 / #3995</text>
 </svg>

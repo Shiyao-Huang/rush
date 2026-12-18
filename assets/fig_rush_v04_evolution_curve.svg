@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 565" width="1200" height="565" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="1200" height="565" fill="#fffaf7" rx="12"/>
-<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Rush Engineering Evolution: 5-Gen Core-3, Hybrid L1/L2 FDB, Ridge Bridge &amp; v0.5–v1.2 Milestones</text>
+<text x="48" y="38" font-size="21" font-weight="700" fill="#18181b">Rush Engineering Evolution: 5-Gen Core-3, Hybrid L1/L2 FDB &amp; Apple Silicon MLX Speed</text>
 <text x="48" y="62" font-size="13" fill="#52525b">All metrics audited on frozen benchmarks (BF16, do_sample=False, 100% Apache-2.0, PT_diff = 0.0, zero benchmark synthesis).</text>
 <rect x="44" y="80" width="552" height="416" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
 <text x="64" y="102" font-size="14.5" font-weight="700" fill="#18181b">(a) 5-Generation VoiceBench Full Core-3 Leap (n=4,049)</text>
@@ -58,7 +58,7 @@
 <line x1="278" y1="468" x2="298" y2="468" stroke="#2563eb" stroke-width="2.5"/><text x="304" y="472" font-size="11.5" fill="#1d4ed8">OpenBookQA (+31.2pp)</text>
 <line x1="454" y1="468" x2="474" y2="468" stroke="#0f766e" stroke-width="2.5"/><text x="480" y="472" font-size="11.5" fill="#115e59">MMSU (n=3,074)</text>
 <rect x="612" y="80" width="544" height="416" rx="10" fill="#ffffff" stroke="#e7e5e4"/>
-<text x="632" y="102" font-size="14.5" font-weight="700" fill="#18181b">(b) Hybrid L1/L2 Full-Duplex-Bench &amp; 2B-&gt;4B Ridge Bridge</text>
+<text x="632" y="102" font-size="14.5" font-weight="700" fill="#18181b">(b) Hybrid L1/L2 Full-Duplex-Bench &amp; Native Edge Speed</text>
 <line x1="654" y1="277.0" x2="1132" y2="277.0" stroke="#f1f5f9" stroke-dasharray="3,3"/>
 <text x="648" y="281.0" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
 <line x1="654" y1="238.2" x2="1132" y2="238.2" stroke="#f1f5f9" stroke-dasharray="3,3"/>
@@ -101,22 +101,12 @@
 <rect x="798" y="304" width="10" height="10" rx="2" fill="#e11d48"/><text x="812" y="313" font-size="10.8" fill="#9f1239">6-Dim Ext. (77.9%, +28pp)</text>
 <rect x="974" y="304" width="10" height="10" rx="2" fill="#0f766e"/><text x="988" y="313" font-size="10.8" fill="#115e59">Backchannel (100%)</text>
 <rect x="632" y="330" width="504" height="150" rx="8" fill="#fffaf7" stroke="#f3e8e2"/>
-<text x="646" y="350" font-size="12.5" font-weight="700" fill="#18181b">2B-&gt;4B Ridge Bridge Ablation (10,505 ASR Pool, 500 Steps / 11 min)</text>
-<line x1="676" y1="458.0" x2="914" y2="458.0" stroke="#e7e5e4" stroke-dasharray="2,2"/>
-<text x="670" y="461.0" font-size="9.5" fill="#64748b" text-anchor="end">0</text>
-<line x1="676" y1="414.6" x2="914" y2="414.6" stroke="#e7e5e4" stroke-dasharray="2,2"/>
-<text x="670" y="417.6" font-size="9.5" fill="#64748b" text-anchor="end">3</text>
-<line x1="676" y1="371.2" x2="914" y2="371.2" stroke="#e7e5e4" stroke-dasharray="2,2"/>
-<text x="670" y="374.2" font-size="9.5" fill="#64748b" text-anchor="end">6</text>
-<polyline points="676.5,368.0 699.8,389.6 723.6,391.8 771.2,394.9 866.4,394.8 914.0,394.2" fill="none" stroke="#71717a" stroke-width="2.2" stroke-dasharray="4,3"/>
-<polyline points="676.5,373.0 699.8,394.5 723.6,432.0 771.2,451.6 866.4,453.2 914.0,453.8" fill="none" stroke="#e11d48" stroke-width="2.8"/>
-<text x="914" y="389.2" font-size="10" fill="#52525b" text-anchor="end">Random: 4.41</text>
-<text x="914" y="447.8" font-size="10.5" font-weight="700" fill="#9f1239" text-anchor="end">Ridge: 0.29 (15.2x)</text>
-<text x="940" y="382" font-size="11.5" font-weight="700" fill="#9f1239">Step-500 Blind ASR Gate:</text>
-<text x="940" y="402" font-size="11" fill="#18181b">EN WER: 160.1% -&gt; 10.29%</text>
-<text x="940" y="422" font-size="11" fill="#18181b">ZH CER:  98.0% -&gt;  6.80%</text>
-<text x="940" y="442" font-size="11" fill="#115e59" font-weight="600">Gate &lt;15%: PASS in 11 min</text>
-<text x="940" y="462" font-size="10.5" fill="#52525b">Closed-form R2=0.32, cos=0.65</text>
+<text x="646" y="352" font-size="12.5" font-weight="700" fill="#18181b">Native Apple Silicon MLX 8-bit Full-Duplex Speed &amp; Edge Footprint</text>
+<rect x="646" y="366" width="150" height="46" rx="6" fill="#ffffff" stroke="#e7e5e4"/><text x="721" y="385" font-size="14" font-weight="700" fill="#e11d48" text-anchor="middle">138.7 ms</text><text x="721" y="403" font-size="10.2" fill="#52525b" text-anchor="middle">MLX 8-bit TTFA</text>
+<rect x="808" y="366" width="150" height="46" rx="6" fill="#ffffff" stroke="#e7e5e4"/><text x="883" y="385" font-size="14" font-weight="700" fill="#2563eb" text-anchor="middle">239 ms</text><text x="883" y="403" font-size="10.2" fill="#52525b" text-anchor="middle">WS First-Audio (0 Jank)</text>
+<rect x="970" y="366" width="152" height="46" rx="6" fill="#ffffff" stroke="#e7e5e4"/><text x="1046" y="385" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">RTF 0.0316</text><text x="1046" y="403" font-size="10.2" fill="#52525b" text-anchor="middle">314MB Kokoro (2.8x light)</text>
+<text x="646" y="436" font-size="11" fill="#18181b">• 6.25Hz Cross-Modal Audio Projector (1L 16384d GELU): 2x Prefill, 0.5x KV, 0.93ms</text>
+<text x="646" y="456" font-size="11" fill="#18181b">• Orthogonal Hot-Swap Modules (Anchor + Safety, cos=0.0) &amp; 100% Apache-2.0</text>
 <rect x="44" y="508" width="1112" height="42" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
 <text x="60" y="534" font-size="12" font-weight="700" fill="#9f1239">v0.5–v1.2 Verified 2B Milestones (BF16, Apache-2.0):</text>
 <text x="394" y="534" font-size="11.8" fill="#18181b">v0.6 VAB-765 44.30% (Safety 100%) | v1.1 ST 48.23% (EN_WER 2.35%) | v0.9 MMSU-100 59.0% / PA 32.0% | v0.8 MT 44.33% | v1.2 ACC_WER 12.12%</text>
