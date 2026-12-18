@@ -12,7 +12,7 @@
 **Rush** is a **100% Apache-2.0** (zero commercial revenue cap, vs LFM Open License `$10M` cap) family of zero-forgetting (`pure_text_max_abs_diff == 0.0`) native full-duplex speech language models for consumer GPUs and Apple Silicon MLX. **All releases (`v0.1.0 Rush-0.3B`, `v0.2.0 Rush-0.8B / Rush-2B`, `v0.3.0 / v1.9 Rush-2B`, and `v0.4.0 Rush-4B`) remain independently downloadable with historical weights preserved.**
 
 - **Technical Report v0.4**: [docs/TECHNICAL_REPORT_v0.4.md](docs/TECHNICAL_REPORT_v0.4.md) (audited **`Rush-4B v0.4.0 B3`** `71.89%` Core-3 Macro `n=4,049` / `93.65%` retention / `Volc-42 38/42 (90.48%)` + **`Rush-2B v1.9`** `47.55%` VAB-765) · [Technical Report v0.3](docs/TECHNICAL_REPORT_v0.3.md) (preserved)
-- **Live Mac App**: [`rush-live/`](rush-live/) (native Apple Silicon MLX full-duplex voice agent, `Fast-Head v10.2`, `SpokenToolDemuxer`, `175 ms` TTFA)
+- **Live Mac App**: [`rush-live/`](rush-live/) (native Apple Silicon MLX full-duplex voice agent, `Fast-Head v10.2`, `SpokenToolDemuxer`, `175 ms` TTFA) · [Download macOS DMG](https://huggingface.co/swmt/Rush-0.3B/resolve/main/macos/RushLive-0.3B-0.1.0.dmg) (Apple Silicon, macOS 15+; not notarized → System Settings → Privacy & Security → Open Anyway)
 - **End-to-End Speech + Function Call Guide**: [docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md](docs/E2E_SPOKEN_TOOL_DEMUX_GUIDE.md) (`ZeroInitHiddenAdapter v2` + `SpokenToolDemuxer`)
 - **Training & Engineering Methodology**: [docs/TRAINING_PLAYBOOK.md](docs/TRAINING_PLAYBOOK.md) (6 universal pillars backed by controlled `0.3B / 0.8B / 2B / 4B` ablations)
 > **Sibling Project — [Hardware Arena](https://shiyao-huang.github.io/hardware-arena/)** ([GitHub](https://github.com/Shiyao-Huang/hardware-arena)): *LMArena for Edge AI Silicon* — live blind latency battles & acceleration leaderboard across 82 edge chips × small LLMs (Apple Silicon, RK3562, Jetson, etc.).
@@ -285,4 +285,12 @@ Apache License 2.0. The text backbone MNN-Pocket-0.3B is also Apache 2.0.
 
 ## 中文摘要
 
-Rush-0.3B 是一个 0.32B 的端侧原生全双工语音模型，架构为 residual DualFFN。本仓库是 v0.1.0 的公开页，默认英文。上图和表格只公布 VoiceBench MMSU 全集：44.83（n=3,074，95% Wilson 区间 43.08–46.59）。权重与 Hugging Face 页面会随后补上。文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）。 结构上，它在冻结的 MNN-Pocket-0.3B（28 层 GQA）上接入 residual DualFFN：音频 token 走 `text_mlp + audio_mlp`，纯文本只走冻结的 `text_mlp`，因此 `pure_text_max_abs_diff == 0.0`。前端是冻结的 185M Qwen3-ASR 编码器，12.5 Hz 再 stack 到 6.25 Hz（每 160 ms 一拍）。双工语音头包含双通道 `[mic; tts]` 投影，以及约 0.8M 的 FastReflexHead——不经过 28 层 LLM，每拍输出 end-of-utterance、插话、紧急停止、回声/静音四个反射通道（4090 上 p50 为 0.151 ms）。帕里托可视化现含 MMSU 与延迟两张图。延迟图中 Rush-0.3B 为 RTX 4090 上的 Audio TTFT p50（28.47 ms）；同行全双工点来自项目对照图（Moshi 1,160 ms 与 Freeze-Omni 1,420 ms 为 FDB 停说延迟，与 TTFT 不是同一口径；PersonaPlex 205 ms 与 Sophon-Realtime 280 ms 为该图上的报告延迟），本页未重测。
+Rush 是一个原生全双工语音模型家族，目前公开 Rush-2B v1.9、Rush-4B v0.4.0、Rush-0.8B v0.2.0 和 Rush-0.3B v0.1.0，全部以 Apache-2.0 发布，历史版本权重均保留、可单独下载。本页默认英文。
+
+- **Rush-2B v1.9**：在 VoiceAgentBench-EN-Core（n=765，BF16，do_sample=False）上达到 47.55%，与非商用（CC BY-NC-SA 4.0）的 EdgeIn-Omni-2B（47.80%）相差 0.25 个百分点；其中 parallel 40.00% 对 36.80%、seqdep 5.00% 对 2.50%，两项反超 EdgeIn，safety 同为 95.00%。纯文本路径严格满足 `PT_diff == 0.0`，Apple Silicon MLX 上 TTFA 为 175 ms。v1.9 目前是 Audio+Text，Qwen3.5-2B 原生视觉权重保持不动。
+- **Rush-4B v0.4.0**：VoiceBench Core-3 全集（n=4,049）71.89%，Volc-42 38/42。
+- **Rush-0.3B v0.1.0**：VoiceBench MMSU 全集 44.83%（n=3,074，95% Wilson 区间 43.08–46.59）。
+- **许可证**：Rush 家族以 Apache-2.0 发布。
+- **macOS 快速体验**：[RushLive-0.3B-0.1.0.dmg](https://huggingface.co/swmt/Rush-0.3B/resolve/main/macos/RushLive-0.3B-0.1.0.dmg)，需要 Apple 芯片和 macOS 15+。该版本尚未公证，第一次打开请到「系统设置 → 隐私与安全性」点「仍要打开」。
+- **模型下载**：[Rush-2B](https://huggingface.co/swmt/Rush-2B) · [Rush-4B](https://huggingface.co/swmt/Rush-4B) · [Rush-0.8B](https://huggingface.co/swmt/Rush-0.8B) · [Rush-0.3B](https://huggingface.co/swmt/Rush-0.3B) · [Rush Collection](https://huggingface.co/collections/swmt/rush-6b0ba4b69a8f4ab29e8cf9d5)
+- **基座**：Rush-0.3B 的文本基座是阿里巴巴淘天集团 MNN Team 的 MNN-Pocket-0.3B（Apache 2.0，[arXiv:2611.12311](https://arxiv.org/abs/2611.12311)）；Rush-2B 和 Rush-4B 基于冻结的 Qwen3.5 文本基座。
